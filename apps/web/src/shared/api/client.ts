@@ -21,15 +21,17 @@ async function errorMessage(res: Response): Promise<string> {
 }
 
 /** fetch fino para /api: JSON de ida e volta, erros viram ApiError. */
-export async function request<T>(path: string, init?: { method?: "GET" | "POST"; body?: unknown }): Promise<T> {
+export async function request<T>(path: string, init?: { method?: "GET" | "POST"; body?: unknown; signal?: AbortSignal }): Promise<T> {
   let res: Response;
   try {
     res = await fetch(`/api${path}`, {
       method: init?.method ?? "GET",
       headers: init?.body === undefined ? undefined : { "content-type": "application/json" },
       body: init?.body === undefined ? undefined : JSON.stringify(init.body),
+      signal: init?.signal,
     });
-  } catch {
+  } catch (e) {
+    if (init?.signal?.aborted) throw e;
     throw new ApiError(OFFLINE, 0);
   }
   // O proxy do Vite responde 502/503/504 quando o servidor está fora do ar.

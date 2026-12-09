@@ -115,7 +115,7 @@ API:
 - [x] Persistência em SQLite (adaptador para as portas existentes)
 - [x] Conectores de modelo: Anthropic, OpenAI, Ollama e qualquer endpoint OpenAI-compatível
 - [x] Web consumindo a API local em vez do seed
-- [ ] Tela para rodar tarefas com o modelo do agente (a API já existe)
+- [x] Tela para rodar tarefas com o modelo do agente (painel "Executar" na Mesa do agente)
 - [ ] Telas restantes: Mapa de agentes, Audit log, Configurações, Integrações, Onboarding
 - [ ] Empacotamento desktop com Tauri
 
