@@ -1,6 +1,7 @@
 export * from "./activity.ts";
 export * from "./agent.ts";
 export * from "./approval.ts";
+export * from "./audit.ts";
 export * from "./errors.ts";
 export * from "./execution.ts";
 export * from "./ports.ts";

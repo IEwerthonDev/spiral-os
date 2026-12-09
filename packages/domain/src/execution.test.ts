@@ -6,6 +6,7 @@ import {
   InMemoryActivityRepository,
   InMemoryAgentRepository,
   InMemoryApprovalRepository,
+  InMemoryAuditRepository,
   InMemoryTaskRepository,
   InMemoryWorkloadRepository,
   makeUseCases,
@@ -38,16 +39,18 @@ function setup() {
     }),
   ]);
   const approvals = new InMemoryApprovalRepository();
+  const audit = new InMemoryAuditRepository();
   const useCases = makeUseCases({
     agents,
     approvals,
     tasks: new InMemoryTaskRepository(),
     activity: new InMemoryActivityRepository(),
+    audit,
     workload: new InMemoryWorkloadRepository(),
     models: new ModelRegistry([provider]),
     newId: () => "ap-new",
   });
-  return { provider, approvals, useCases };
+  return { provider, approvals, audit, useCases };
 }
 
 describe("execução de agente respeitando permissões", () => {
@@ -114,6 +117,7 @@ describe("execução de agente respeitando permissões", () => {
       ]),
       tasks: new InMemoryTaskRepository(),
       activity: new InMemoryActivityRepository(),
+      audit: new InMemoryAuditRepository(),
       workload: new InMemoryWorkloadRepository(),
       models: new ModelRegistry([]),
     });

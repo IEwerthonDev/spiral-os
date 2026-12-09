@@ -8,6 +8,7 @@ import {
   InMemoryActivityRepository,
   InMemoryAgentRepository,
   InMemoryApprovalRepository,
+  InMemoryAuditRepository,
   InMemoryTaskRepository,
   InMemoryWorkloadRepository,
   makeUseCases,
@@ -68,6 +69,7 @@ describe("approval", () => {
 describe("use cases", () => {
   function setup() {
     const activity = new InMemoryActivityRepository();
+    const audit = new InMemoryAuditRepository();
     const workload = new InMemoryWorkloadRepository();
     const tasks = new InMemoryTaskRepository([task]);
     const uc = makeUseCases({
@@ -75,10 +77,11 @@ describe("use cases", () => {
       tasks,
       approvals: new InMemoryApprovalRepository(),
       activity,
+      audit,
       workload,
       newId: () => "id-fixo",
     });
-    return { uc, activity, workload, tasks };
+    return { uc, activity, audit, workload, tasks };
   }
 
   it("faz handoff via repositórios e registra no feed", async () => {

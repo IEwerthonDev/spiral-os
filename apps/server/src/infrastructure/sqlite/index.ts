@@ -2,6 +2,7 @@ import type {
   ActivityRepository,
   AgentRepository,
   ApprovalRepository,
+  AuditRepository,
   TaskRepository,
   WorkloadRepository,
 } from "@spiral/domain";
@@ -9,6 +10,7 @@ import type { DatabaseSync } from "node:sqlite";
 import { SqliteActivityRepository } from "./activity-repository.ts";
 import { SqliteAgentRepository } from "./agent-repository.ts";
 import { SqliteApprovalRepository } from "./approval-repository.ts";
+import { SqliteAuditRepository } from "./audit-repository.ts";
 import { SqliteTaskRepository } from "./task-repository.ts";
 import { SqliteWorkloadRepository } from "./workload-repository.ts";
 
@@ -19,6 +21,7 @@ export interface Repositories {
   tasks: TaskRepository;
   approvals: ApprovalRepository;
   activity: ActivityRepository;
+  audit: AuditRepository;
   workload: WorkloadRepository;
 }
 
@@ -28,6 +31,7 @@ export function createSqliteRepositories(db: DatabaseSync): Repositories {
     tasks: new SqliteTaskRepository(db),
     approvals: new SqliteApprovalRepository(db),
     activity: new SqliteActivityRepository(db),
+    audit: new SqliteAuditRepository(db),
     workload: new SqliteWorkloadRepository(db),
   };
 }

@@ -1,6 +1,7 @@
 import { DomainError, ModelProviderError, ModelRegistry, type UseCases } from "@spiral/domain";
 import { Hono, type Context } from "hono";
 import { cors } from "hono/cors";
+import { auditQuery } from "./http/audit-query.ts";
 import { asBody, BadRequest, createAgentInput, str } from "./http/body.ts";
 import type { Repositories } from "./infrastructure/sqlite/index.ts";
 import { registerModelRoutes } from "./model-routes.ts";
@@ -49,6 +50,7 @@ export function createApp(deps: Repositories & { useCases: UseCases; models?: Mo
   });
 
   app.get("/api/activity", async (c) => c.json(await deps.activity.recent()));
+  app.get("/api/audit", async (c) => c.json(await deps.audit.list(auditQuery((name) => c.req.query(name)))));
   app.get("/api/workload", async (c) => c.json(await deps.workload.all()));
 
   registerModelRoutes(app, { useCases: deps.useCases, models: deps.models ?? new ModelRegistry() });

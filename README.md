@@ -13,6 +13,7 @@ Camada de orquestração **local, open source e sem mensalidade** que transforma
 | Mesa do agente | `/agentes/:id` | Responsabilidades, tarefas, timeline e handoff explícito |
 | Fluxos (kanban) | `/fluxos` | Pipeline Lead → Cliente com o agente dono de cada etapa |
 | Criar agente | `/agentes/novo` | Papel, modelo, instruções e permissões (autônomo / aprovação / bloqueado) |
+| Audit Log | `/audit` | Timeline por dia de tudo que cada agente fez, com raciocínio e detalhes (modelo, duração, tokens); filtros por agente e tipo |
 
 Referências de design em [`docs/design`](docs/design).
 
@@ -46,6 +47,7 @@ A web não guarda estado próprio: carrega tudo de `/api` (o Vite faz proxy para
 | `POST /api/tasks/:id/stage` | Move a tarefa uma etapa (`{ stage }`) |
 | `GET /api/approvals` · `POST /api/approvals/:id/approved\|rejected` | Aprovações pendentes e decisão |
 | `GET /api/activity` · `GET /api/workload` | Feed de atividade e carga por agente |
+| `GET /api/audit?agent=&kind=&from=&to=&cursor=&limit=` | Audit log, mais recentes primeiro: `{ items, nextCursor? }` (`limit` 1 a 100, padrão 30) |
 
 Regra de negócio violada responde `422`; corpo malformado, `400`.
 
@@ -71,8 +73,8 @@ apps/web             ← adaptador de UI (React), organizado por feature
 docs/design          ← brief, guia de efeitos, telas de referência
 ```
 
-- **Domínio** (`packages/domain`): `Agent`, `Task`, `Handoff`, `Approval`. Factories (`createAgent`) garantem que só existem objetos válidos; regras como "handoff exige contexto" e "tarefa avança uma etapa por vez" vivem aqui, uma vez só.
-- **Portas** (`ports.ts`): interfaces `AgentRepository`, `TaskRepository`, `ApprovalRepository`, `ActivityRepository`, `WorkloadRepository`. O domínio não sabe se os dados estão em memória, SQLite ou outro lugar.
+- **Domínio** (`packages/domain`): `Agent`, `Task`, `Handoff`, `Approval`, `AuditEvent`. Factories (`createAgent`) garantem que só existem objetos válidos; regras como "handoff exige contexto" e "tarefa avança uma etapa por vez" vivem aqui, uma vez só.
+- **Portas** (`ports.ts`): interfaces `AgentRepository`, `TaskRepository`, `ApprovalRepository`, `ActivityRepository`, `WorkloadRepository`, `AuditRepository`. O domínio não sabe se os dados estão em memória, SQLite ou outro lugar.
 - **Casos de uso** (`use-cases.ts`): orquestram entidades e portas (`registerAgent`, `handoff`, `moveTask`, `decideApproval`).
 - **Adaptadores**: `in-memory.ts` (testes), SQLite em `apps/server/src/infrastructure/sqlite`, servidor HTTP em `apps/server`, UI em `apps/web` (cliente da API em `src/shared/api`).
 - **Web por feature** (`apps/web/src/features/*`): cada tela é dona dos seus componentes; o que é compartilhado mora em `src/shared` (estado, UI base, utilitários).
@@ -118,7 +120,8 @@ API:
 - [x] Conectores de modelo: Anthropic, OpenAI, Ollama e qualquer endpoint OpenAI-compatível
 - [x] Web consumindo a API local em vez do seed
 - [x] Tela para rodar tarefas com o modelo do agente (painel "Executar" na Mesa do agente)
-- [ ] Telas restantes: Mapa de agentes, Audit log, Configurações, Integrações, Onboarding
+- [x] Audit log: todo caso de uso (criar agente, handoff, mover etapa, execução, aprovação) registra um `AuditEvent` (tipos `run`, `handoff`, `approval_requested`, `approval_decided`, `agent_created`, `stage_moved`, `error`)
+- [ ] Telas restantes: Mapa de agentes, Configurações, Integrações, Onboarding
 - [ ] Empacotamento desktop com Tauri
 
 ## Contribuindo
