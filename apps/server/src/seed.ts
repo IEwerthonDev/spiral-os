@@ -1,4 +1,4 @@
-import { changeStatus, createAgent, type Agent, type Task } from "@spiral/domain";
+import { changeStatus, createAgent, type Agent, type AuditEvent, type Task } from "@spiral/domain";
 import type { Repositories } from "./infrastructure/sqlite/index.ts";
 
 /** Dados de exemplo do primeiro uso. Só entram quando o banco está vazio. */
@@ -37,6 +37,12 @@ function sampleData(now: Date) {
       { id: "h2", agentId: atendimento.id, text: "Ticket requer ajuste na fatura de Março → Operações", at: minutesAgo(28) },
       { id: "h3", agentId: conteudo.id, text: "Case study pronto para enviar ao lead → Vendas", at: minutesAgo(51) },
     ],
+    audit: [
+      { id: "au1", agentId: conteudo.id, kind: "handoff", summary: "Handoff para Vendas: case study Acme", reasoning: "Case study concluído a partir do briefing aprovado. Material pronto para uso comercial.", at: minutesAgo(51) },
+      { id: "au2", agentId: atendimento.id, kind: "error", summary: "Erro de memória ao processar o ticket #847", reasoning: "O modelo excedeu o limite de contexto ao processar um histórico de 47 mensagens.", detail: { model: "ollama/llama3.2", durationMs: 8400 }, at: minutesAgo(35) },
+      { id: "au3", agentId: vendas.id, kind: "approval_requested", summary: "Pediu aprovação: enviar follow-up para 12 leads inativos", reasoning: "3 leads não responderam há 7 dias, 2 abriram a proposta sem retorno.", at: minutesAgo(12) },
+      { id: "au4", agentId: vendas.id, kind: "handoff", summary: "Handoff para Operações: lead qualificado", reasoning: "Lead passou todos os critérios: budget confirmado, decisor identificado, prazo menor que 30 dias.", at: minutesAgo(4) },
+    ] satisfies AuditEvent[],
     workload: [
       [vendas, { current: "Qualificando lead da Acme Corp", startedAt: minutesAgo(12), queue: 3, progress: 0.4 }],
       [atendimento, { current: "Ticket #847: dúvida sobre fatura de Março", startedAt: minutesAgo(5), queue: 1, progress: 0.2 }],
@@ -54,6 +60,7 @@ export async function seedIfEmpty(repos: Repositories, now = new Date()): Promis
   for (const t of data.tasks) await repos.tasks.save(t);
   for (const a of data.approvals) await repos.approvals.save(a);
   for (const item of data.activity) await repos.activity.add(item);
+  for (const e of data.audit) await repos.audit.append(e);
   for (const [a, w] of data.workload) await repos.workload.save(a.id, w);
   return true;
 }

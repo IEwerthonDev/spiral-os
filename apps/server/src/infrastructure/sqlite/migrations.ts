@@ -59,6 +59,21 @@ const MIGRATIONS: readonly string[] = [
   // Padrão local: modelos legados sem prefixo (openbot-local, claude-*, gpt-*) passam para o Ollama.
   `UPDATE agents SET model = 'ollama/llama3.2'
    WHERE model = 'openbot-local' OR (model NOT LIKE '%/%' AND (model LIKE 'claude-%' OR model LIKE 'gpt-%'));`,
+  // Audit log: timeline append-only do que cada agente fez, com o raciocínio.
+  `
+  CREATE TABLE IF NOT EXISTS audit_events (
+    id TEXT PRIMARY KEY,
+    agent_id TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    summary TEXT NOT NULL,
+    reasoning TEXT,
+    detail TEXT,
+    at TEXT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS audit_at ON audit_events(at DESC, id DESC);
+  CREATE INDEX IF NOT EXISTS audit_agent ON audit_events(agent_id, at DESC);
+  CREATE INDEX IF NOT EXISTS audit_kind ON audit_events(kind, at DESC);
+  `,
 ];
 
 export function migrate(db: DatabaseSync): void {

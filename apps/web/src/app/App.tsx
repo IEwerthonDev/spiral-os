@@ -1,5 +1,6 @@
 import { createBrowserRouter, RouterProvider } from "react-router";
 import { AgentDeskPage } from "../features/agent-desk/AgentDeskPage.tsx";
+import { AuditPage } from "../features/audit/AuditPage.tsx";
 import { CreateAgentPage } from "../features/create-agent/CreateAgentPage.tsx";
 import { FlowPage } from "../features/flow/FlowPage.tsx";
 import { HomePage } from "../features/home/HomePage.tsx";
@@ -17,6 +18,7 @@ const router = createBrowserRouter([
       { path: "/agentes/novo", element: <CreateAgentPage /> },
       { path: "/agentes/:id", element: <AgentDeskPage /> },
       { path: "/fluxos", element: <FlowPage /> },
+      { path: "/audit", element: <AuditPage /> },
     ],
   },
 ]);

@@ -1,10 +1,12 @@
 import type { ActivityItem, AgentWorkload } from "./activity.ts";
 import type { Agent, AgentId } from "./agent.ts";
 import type { Approval } from "./approval.ts";
+import { clampAuditLimit, decodeAuditCursor, encodeAuditCursor, type AuditEvent, type AuditPage, type AuditQuery } from "./audit.ts";
 import type {
   ActivityRepository,
   AgentRepository,
   ApprovalRepository,
+  AuditRepository,
   TaskRepository,
   WorkloadRepository,
 } from "./ports.ts";
@@ -49,4 +51,27 @@ export class InMemoryWorkloadRepository implements WorkloadRepository {
   constructor(seed: Record<string, AgentWorkload> = {}) { Object.entries(seed).forEach(([id, w]) => this.items.set(id, w)); }
   async all() { return Object.fromEntries(this.items); }
   async save(agentId: AgentId, workload: AgentWorkload) { this.items.set(agentId, workload); }
+}
+
+export class InMemoryAuditRepository implements AuditRepository {
+  private items: AuditEvent[] = [];
+  async append(event: AuditEvent) { this.items = [...this.items, event]; }
+  async list(query: AuditQuery = {}): Promise<AuditPage> {
+    const limit = clampAuditLimit(query.limit);
+    const after = query.cursor ? decodeAuditCursor(query.cursor) : undefined;
+    const ordered = this.items
+      .filter((e) => query.agentId === undefined || e.agentId === query.agentId)
+      .filter((e) => query.kind === undefined || e.kind === query.kind)
+      .filter((e) => query.from === undefined || e.at >= query.from)
+      .filter((e) => query.to === undefined || e.at < query.to)
+      .sort((a, b) => b.at.getTime() - a.at.getTime() || (a.id < b.id ? 1 : a.id > b.id ? -1 : 0))
+      .filter((e) => {
+        if (!after) return true;
+        const iso = e.at.toISOString();
+        return iso < after.at || (iso === after.at && e.id < after.id);
+      });
+    const items = ordered.slice(0, limit);
+    const last = items[items.length - 1];
+    return ordered.length > limit && last ? { items, nextCursor: encodeAuditCursor(last) } : { items };
+  }
 }
