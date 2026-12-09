@@ -1,4 +1,4 @@
-import { useSearchParams } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { Button } from "../../shared/ui/Button.tsx";
 import { IntegrationsTab } from "./IntegrationsTab.tsx";
 import { ModelsTab } from "./ModelsTab.tsx";
@@ -74,6 +74,16 @@ export function ConfigPage() {
           <IntegrationsTab views={data.views} models={data.models} onConfigure={(id) => go("modelos", id)} />
         )}
       </div>
+
+      <section aria-labelledby="onboarding-title" className="mt-10 flex flex-col gap-2 border-t border-border-subtle pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 id="onboarding-title" className="text-sm font-semibold text-primary">Onboarding</h2>
+          <p className="text-xs text-secondary">Escolha de novo um modelo de time. Só entram os agentes que ainda não existem.</p>
+        </div>
+        <Link to="/onboarding" className="text-sm text-accent hover:underline">
+          Refazer onboarding
+        </Link>
+      </section>
     </div>
   );
 }

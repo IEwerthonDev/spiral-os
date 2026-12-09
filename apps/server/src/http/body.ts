@@ -1,4 +1,4 @@
-import { CAPABILITIES, type AgentRole, type CreateAgentInput, type MapPosition, type PermissionLevel, type Permissions, type ProviderPatch } from "@spiral/domain";
+import { CAPABILITIES, type AgentRole, type CreateAgentInput, type MapPosition, type PermissionLevel, type Permissions, type ProviderPatch, type UpdateAgentInput } from "@spiral/domain";
 
 /** Corpo de requisição malformado (tipos errados, campo faltando). Vira 400; regra de negócio continua no domínio (422). */
 export class BadRequest extends Error {
@@ -50,6 +50,30 @@ export function createAgentInput(raw: unknown): CreateAgentInput {
     ...(instructions !== undefined && { instructions }),
     ...(perms !== undefined && { permissions: perms }),
   };
+}
+
+/** Corpo de PUT /api/agents/:id: só os campos enviados mudam; papel inválido passa adiante e o domínio recusa (422). */
+export function updateAgentInput(raw: unknown): UpdateAgentInput {
+  const body = asBody(raw);
+  const name = optionalStr(body, "name");
+  const role = optionalStr(body, "role");
+  const model = optionalStr(body, "model");
+  const instructions = optionalStr(body, "instructions");
+  const perms = permissions(body.permissions);
+  return {
+    ...(name !== undefined && { name }),
+    ...(role !== undefined && { role: role as AgentRole }),
+    ...(model !== undefined && { model }),
+    ...(instructions !== undefined && { instructions }),
+    ...(perms !== undefined && { permissions: perms }),
+  };
+}
+
+/** Corpo de POST /api/onboarding/template: `{ template, model? }`. */
+export function teamTemplateInput(raw: unknown): { template: string; model?: string } {
+  const body = asBody(raw);
+  const model = optionalStr(body, "model");
+  return { template: str(body, "template"), ...(model !== undefined && { model }) };
 }
 
 /** Corpo de PUT /api/map/positions: `{ positions: { [agentId]: { x, y } } }`. Limites e existência dos agentes ficam no domínio. */

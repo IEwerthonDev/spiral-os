@@ -33,6 +33,7 @@ export class InMemoryTaskRepository implements TaskRepository {
   async byOwner(ownerId: AgentId) { return [...this.items.values()].filter((t) => t.ownerId === ownerId); }
   async get(id: string) { return this.items.get(id); }
   async save(task: Task) { this.items.set(task.id, task); }
+  async remove(id: string) { this.items.delete(id); }
 }
 
 export class InMemoryApprovalRepository implements ApprovalRepository {
@@ -55,6 +56,7 @@ export class InMemoryWorkloadRepository implements WorkloadRepository {
   constructor(seed: Record<string, AgentWorkload> = {}) { Object.entries(seed).forEach(([id, w]) => this.items.set(id, w)); }
   async all() { return Object.fromEntries(this.items); }
   async save(agentId: AgentId, workload: AgentWorkload) { this.items.set(agentId, workload); }
+  async remove(agentId: AgentId) { this.items.delete(agentId); }
 }
 
 export class InMemoryAuditRepository implements AuditRepository {
@@ -84,6 +86,7 @@ export class InMemoryMapPositionRepository implements MapPositionRepository {
   private items: Record<string, MapPosition> = {};
   async all() { return { ...this.items }; }
   async save(positions: Readonly<Record<string, MapPosition>>) { this.items = { ...this.items, ...positions }; }
+  async remove(agentId: AgentId) { this.items = Object.fromEntries(Object.entries(this.items).filter(([id]) => id !== agentId)); }
 }
 
 export class InMemorySettingsRepository implements SettingsRepository {

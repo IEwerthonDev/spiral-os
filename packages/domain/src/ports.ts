@@ -19,6 +19,7 @@ export interface TaskRepository {
   byOwner(ownerId: AgentId): Promise<Task[]>;
   get(id: string): Promise<Task | undefined>;
   save(task: Task): Promise<void>;
+  remove(id: string): Promise<void>;
 }
 
 export interface ApprovalRepository {
@@ -37,6 +38,7 @@ export interface WorkloadRepository {
   /** Carga por id de agente. */
   all(): Promise<Record<string, AgentWorkload>>;
   save(agentId: AgentId, workload: AgentWorkload): Promise<void>;
+  remove(agentId: AgentId): Promise<void>;
 }
 
 export interface AuditRepository {
@@ -50,6 +52,7 @@ export interface MapPositionRepository {
   all(): Promise<Record<string, MapPosition>>;
   /** Grava (ou atualiza) só as posições informadas. */
   save(positions: Readonly<Record<string, MapPosition>>): Promise<void>;
+  remove(agentId: AgentId): Promise<void>;
 }
 
 export interface SettingsRepository {

@@ -59,4 +59,8 @@ export class SqliteTaskRepository implements TaskRepository {
       )
       .run(task.id, task.title, task.ownerId, task.stage, task.status, encodeHandoffs(task.handoffs));
   }
+
+  async remove(id: string): Promise<void> {
+    this.db.prepare("DELETE FROM tasks WHERE id = ?").run(id);
+  }
 }

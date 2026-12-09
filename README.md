@@ -36,7 +36,7 @@ Tudo fica num arquivo SQLite na sua máquina, usando o `node:sqlite` embutido no
 
 - Padrão: `~/.spiral-os/spiral.db` (a pasta é criada na primeira execução).
 - Para usar outro arquivo: `SPIRAL_DB=/caminho/meu.db pnpm dev`. Com `SPIRAL_DB=:memory:` nada é gravado em disco (os testes usam assim).
-- Na primeira execução, com o banco vazio, o servidor cria um time de exemplo (4 agentes, tarefas, aprovações). Para recomeçar do zero, apague o arquivo.
+- Com o banco vazio, a Home leva para o **onboarding** (`/onboarding`), onde você escolhe um modelo de time. Para popular um banco vazio com um time de exemplo (4 agentes, tarefas, aprovações), suba o servidor com `SPIRAL_SEED=1`. Para recomeçar do zero, apague o arquivo.
 - O schema é criado por migrações simples em `apps/server/src/infrastructure/sqlite/migrations.ts` (versão em `PRAGMA user_version`).
 
 A web não guarda estado próprio: carrega tudo de `/api` (o Vite faz proxy para `127.0.0.1:4317`) e, se o servidor estiver fora do ar, mostra um aviso com botão para tentar de novo.
@@ -44,6 +44,9 @@ A web não guarda estado próprio: carrega tudo de `/api` (o Vite faz proxy para
 | Endpoint | O que faz |
 |---|---|
 | `GET /api/agents` · `POST /api/agents` | Lista e cria agentes |
+| `PUT /api/agents/:id` | Edita nome, papel, modelo, instruções e permissões (`{ name?, role?, model?, instructions?, permissions? }`); registra `agent_updated` |
+| `DELETE /api/agents/:id?reassignTo=` | Exclui o agente. Com tarefas abertas, `reassignTo` (outro agente) é obrigatório (422 sem ele): cada tarefa vira um handoff registrado na tarefa e no audit, aprovações pendentes dele são rejeitadas e as concluídas acompanham quem recebe. Registra `agent_deleted` |
+| `POST /api/onboarding/template` | Cria o time de um modelo (`{ template: "agencia" \| "freelancer" \| "ecommerce" \| "zero", model? }`); sem `model`, usa `ollama/llama3.2`. Agentes que já existem são mantidos: `{ created, skipped }` |
 | `GET /api/tasks` | Lista tarefas |
 | `POST /api/tasks/:id/handoff` | Transfere a tarefa (`{ to, context }`) |
 | `POST /api/tasks/:id/stage` | Move a tarefa uma etapa (`{ stage }`) |
@@ -82,7 +85,7 @@ docs/design          ← brief, guia de efeitos, telas de referência
 
 - **Domínio** (`packages/domain`): `Agent`, `Task`, `Handoff`, `Approval`, `AuditEvent`. Factories (`createAgent`) garantem que só existem objetos válidos; regras como "handoff exige contexto" e "tarefa avança uma etapa por vez" vivem aqui, uma vez só.
 - **Portas** (`ports.ts`): interfaces `AgentRepository`, `TaskRepository`, `ApprovalRepository`, `ActivityRepository`, `WorkloadRepository`, `AuditRepository`, `SettingsRepository`. O domínio não sabe se os dados estão em memória, SQLite ou outro lugar.
-- **Casos de uso** (`use-cases.ts`): orquestram entidades e portas (`registerAgent`, `handoff`, `moveTask`, `decideApproval`).
+- **Casos de uso** (`use-cases.ts`): orquestram entidades e portas (`registerAgent`, `applyTeamTemplate`, `updateAgent`, `deleteAgent`, `handoff`, `moveTask`, `decideApproval`). Os modelos de time vivem no domínio (`team-templates.ts`), com instruções e permissões por papel.
 - **Adaptadores**: `in-memory.ts` (testes), SQLite em `apps/server/src/infrastructure/sqlite`, servidor HTTP em `apps/server`, UI em `apps/web` (cliente da API em `src/shared/api`).
 - **Web por feature** (`apps/web/src/features/*`): cada tela é dona dos seus componentes; o que é compartilhado mora em `src/shared` (estado, UI base, utilitários).
 
@@ -129,10 +132,10 @@ API:
 - [x] Conectores de modelo: Anthropic, OpenAI, Ollama e qualquer endpoint OpenAI-compatível
 - [x] Web consumindo a API local em vez do seed
 - [x] Tela para rodar tarefas com o modelo do agente (painel "Executar" na Mesa do agente)
-- [x] Audit log: todo caso de uso (criar agente, handoff, mover etapa, execução, aprovação) registra um `AuditEvent` (tipos `run`, `handoff`, `approval_requested`, `approval_decided`, `agent_created`, `stage_moved`, `error`)
+- [x] Audit log: todo caso de uso (criar, editar e excluir agente, handoff, mover etapa, execução, aprovação) registra um `AuditEvent` (tipos `run`, `handoff`, `approval_requested`, `approval_decided`, `agent_created`, `agent_updated`, `agent_deleted`, `stage_moved`, `error`)
+- [x] Onboarding com modelos de time (Agência, Freelancer, E-commerce, do zero), edição de agente (`/agentes/:id/editar`) e exclusão com confirmação e reatribuição das tarefas abertas
 - [x] Config e Integrações: provedores de modelo configuráveis pela interface (chave, URL, testar conexão) e preferências de notificação (os avisos em si ainda não disparam)
 - [x] Mapa de agentes: canvas com nós, conexões derivadas dos handoffs reais (tarefas + audit log), posições salvas no SQLite, painel de conversa e handoff por arraste
-- [ ] Telas restantes: Onboarding
 - [ ] Empacotamento desktop com Tauri
 
 ## Contribuindo

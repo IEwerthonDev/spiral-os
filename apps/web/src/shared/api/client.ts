@@ -21,7 +21,7 @@ async function errorMessage(res: Response): Promise<string> {
 }
 
 /** fetch fino para /api: JSON de ida e volta, erros viram ApiError. */
-export async function request<T>(path: string, init?: { method?: "GET" | "POST" | "PUT"; body?: unknown; signal?: AbortSignal }): Promise<T> {
+export async function request<T>(path: string, init?: { method?: "GET" | "POST" | "PUT" | "DELETE"; body?: unknown; signal?: AbortSignal }): Promise<T> {
   let res: Response;
   try {
     res = await fetch(`/api${path}`, {

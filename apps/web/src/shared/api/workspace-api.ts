@@ -1,4 +1,14 @@
-import type { ActivityItem, Agent, AgentWorkload, Approval, CreateAgentInput, FlowStage, Task } from "@spiral/domain";
+import type {
+  ActivityItem,
+  Agent,
+  AgentDeletion,
+  AgentWorkload,
+  Approval,
+  CreateAgentInput,
+  FlowStage,
+  Task,
+  UpdateAgentInput,
+} from "@spiral/domain";
 import { request } from "./client.ts";
 import { reviveActivity, reviveAgent, reviveApproval, reviveTask, reviveWorkload, type Wire } from "./revive.ts";
 
@@ -33,6 +43,22 @@ export const fetchActivity = async (): Promise<ActivityItem[]> =>
 
 export const createAgent = async (input: Omit<CreateAgentInput, "now">): Promise<Agent> =>
   reviveAgent(await request<Wire<Agent>>("/agents", { method: "POST", body: input }));
+
+export const updateAgent = async (id: string, patch: UpdateAgentInput): Promise<Agent> =>
+  reviveAgent(await request<Wire<Agent>>(`/agents/${encodeURIComponent(id)}`, { method: "PUT", body: patch }));
+
+export const deleteAgent = (id: string, reassignTo?: string): Promise<AgentDeletion> =>
+  request<AgentDeletion>(`/agents/${encodeURIComponent(id)}${reassignTo ? `?reassignTo=${encodeURIComponent(reassignTo)}` : ""}`, {
+    method: "DELETE",
+  });
+
+export const applyTeamTemplate = async (template: string, model?: string): Promise<{ created: Agent[]; skipped: string[] }> => {
+  const out = await request<{ created: Wire<Agent>[]; skipped: string[] }>("/onboarding/template", {
+    method: "POST",
+    body: model ? { template, model } : { template },
+  });
+  return { created: out.created.map(reviveAgent), skipped: out.skipped };
+};
 
 export const handoff = async (taskId: string, to: string, context: string): Promise<Task> =>
   reviveTask(await request<Wire<Task>>(`/tasks/${encodeURIComponent(taskId)}/handoff`, { method: "POST", body: { to, context } }));

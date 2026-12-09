@@ -1,4 +1,4 @@
-import type { MapPosition, MapPositionRepository } from "@spiral/domain";
+import type { AgentId, MapPosition, MapPositionRepository } from "@spiral/domain";
 import type { DatabaseSync } from "node:sqlite";
 import { num, text } from "./rows.ts";
 
@@ -22,5 +22,9 @@ export class SqliteMapPositionRepository implements MapPositionRepository {
       this.db.exec("ROLLBACK");
       throw err;
     }
+  }
+
+  async remove(agentId: AgentId): Promise<void> {
+    this.db.prepare("DELETE FROM map_positions WHERE agent_id = ?").run(agentId);
   }
 }

@@ -16,6 +16,11 @@ export function modelOptions(providers: readonly ProviderModels[]): string[] {
   return unique.length > 0 ? unique : [...FALLBACK_MODELS];
 }
 
+/** Modelo padrão de um time novo: `ollama/llama3.2` se estiver disponível; senão o primeiro da lista. */
+export function pickDefaultModel(options: readonly string[]): string {
+  return options.includes(DEFAULT_MODEL) ? DEFAULT_MODEL : (options[0] ?? DEFAULT_MODEL);
+}
+
 export function useModelOptions(): string[] {
   const [options, setOptions] = useState<string[]>([...FALLBACK_MODELS]);
   const version = useModelsVersion();

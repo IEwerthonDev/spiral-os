@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Navigate } from "react-router";
 import { useWorkspace } from "../../shared/state/workspace.tsx";
 import { minutesSince } from "../../shared/lib/time.ts";
 import { ApprovalsBanner } from "./ApprovalsBanner.tsx";
@@ -21,6 +22,9 @@ export function HomePage() {
       document.removeEventListener("visibilitychange", onVisible);
     };
   }, [refreshApprovals]);
+  // Primeiro uso: sem agentes não há central para mostrar, segue para o onboarding.
+  if (agents.length === 0) return <Navigate to="/onboarding" replace />;
+
   const pending = approvals.filter((a) => a.state === "pending");
   const last = activity[0];
   const lastAgent = last && agentById(last.agentId);

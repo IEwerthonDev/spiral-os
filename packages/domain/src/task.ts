@@ -42,6 +42,22 @@ export function handoffTask(task: Task, from: Agent, to: Agent, context: string,
   };
 }
 
+/**
+ * Reatribui uma tarefa porque o dono vai ser excluído. Fica registrada como handoff na tarefa, mas não
+ * exige a permissão de handoff (a decisão é do humano). Tarefa aberta volta para a fila do novo dono;
+ * tarefa concluída continua concluída.
+ */
+export function reassignTask(task: Task, from: Agent, to: Agent, reason: string, now = new Date()): Task {
+  if (task.ownerId !== from.id) throw new DomainError("Só o agente dono pode ter a tarefa reatribuída");
+  if (from.id === to.id) throw new DomainError("O agente que recebe precisa ser outro");
+  return {
+    ...task,
+    ownerId: to.id,
+    status: task.status === "done" ? "done" : "todo",
+    handoffs: [...task.handoffs, { from: from.id, to: to.id, context: reason.trim(), at: now }],
+  };
+}
+
 export function moveToStage(task: Task, stage: FlowStage): Task {
   const current = FLOW_STAGES.indexOf(task.stage);
   const next = FLOW_STAGES.indexOf(stage);

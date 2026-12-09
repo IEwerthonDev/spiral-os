@@ -1,4 +1,4 @@
-import { EMPTY_WORKLOAD, type Agent, type CreateAgentInput, type FlowStage, type Task } from "@spiral/domain";
+import { EMPTY_WORKLOAD, type Agent, type AgentDeletion, type CreateAgentInput, type FlowStage, type Task, type UpdateAgentInput } from "@spiral/domain";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import * as api from "../api/workspace-api.ts";
 import type { WorkspaceData } from "../api/workspace-api.ts";
@@ -73,6 +73,39 @@ function useWorkspaceState() {
     return agent;
   }, []);
 
+  /** Recarrega tudo sem voltar ao skeleton (depois de mudanças que mexem em tarefas, aprovações e carga). */
+  const refresh = useCallback(async () => {
+    try {
+      setData(await api.fetchWorkspace());
+    } catch {
+      // A mudança já foi salva; a próxima carga corrige a tela.
+    }
+  }, []);
+
+  const updateAgent = useCallback(async (id: string, patch: UpdateAgentInput): Promise<Agent> => {
+    const agent = await api.updateAgent(id, patch);
+    setData((d) => ({ ...d, agents: d.agents.map((a) => (a.id === agent.id ? agent : a)) }));
+    return agent;
+  }, []);
+
+  const removeAgent = useCallback(
+    async (id: string, reassignTo?: string): Promise<AgentDeletion> => {
+      const result = await api.deleteAgent(id, reassignTo);
+      await refresh();
+      return result;
+    },
+    [refresh],
+  );
+
+  const applyTemplate = useCallback(
+    async (template: string, model?: string) => {
+      const result = await api.applyTeamTemplate(template, model);
+      await refresh();
+      return result;
+    },
+    [refresh],
+  );
+
   const handoff = useCallback(async (taskId: string, toId: string, context: string) => {
     setData(withTask(await api.handoff(taskId, toId, context)));
     try {
@@ -88,8 +121,8 @@ function useWorkspaceState() {
   }, []);
 
   return useMemo(
-    () => ({ ...data, status, error, reload, agentById, decideApproval, refreshApprovals, addAgent, handoff, moveTask }),
-    [data, status, error, reload, agentById, decideApproval, refreshApprovals, addAgent, handoff, moveTask],
+    () => ({ ...data, status, error, reload, agentById, decideApproval, refreshApprovals, addAgent, updateAgent, removeAgent, applyTemplate, handoff, moveTask }),
+    [data, status, error, reload, agentById, decideApproval, refreshApprovals, addAgent, updateAgent, removeAgent, applyTemplate, handoff, moveTask],
   );
 }
 
