@@ -3,10 +3,13 @@ import {
   createAgent,
   decide,
   DomainError,
+  EMPTY_WORKLOAD,
   handoffTask,
+  InMemoryActivityRepository,
   InMemoryAgentRepository,
   InMemoryApprovalRepository,
   InMemoryTaskRepository,
+  InMemoryWorkloadRepository,
   makeUseCases,
   moveToStage,
   urgency,
@@ -63,13 +66,44 @@ describe("approval", () => {
 });
 
 describe("use cases", () => {
-  it("faz handoff via repositórios", async () => {
+  function setup() {
+    const activity = new InMemoryActivityRepository();
+    const workload = new InMemoryWorkloadRepository();
+    const tasks = new InMemoryTaskRepository([task]);
     const uc = makeUseCases({
       agents: new InMemoryAgentRepository([vendas, atendimento]),
-      tasks: new InMemoryTaskRepository([task]),
+      tasks,
       approvals: new InMemoryApprovalRepository(),
+      activity,
+      workload,
+      newId: () => "id-fixo",
     });
+    return { uc, activity, workload, tasks };
+  }
+
+  it("faz handoff via repositórios e registra no feed", async () => {
+    const { uc, activity } = setup();
     const out = await uc.handoff("t1", "a2", "Contrato assinado, iniciar onboarding");
     expect(out.ownerId).toBe("a2");
+    const [item] = await activity.recent();
+    expect(item).toMatchObject({ id: "id-fixo", agentId: "a1", text: "Contrato assinado, iniciar onboarding → Atendimento" });
+  });
+
+  it("move a tarefa uma etapa e persiste", async () => {
+    const { uc, tasks } = setup();
+    await uc.moveTask("t1", "contrato");
+    expect((await tasks.get("t1"))?.stage).toBe("contrato");
+  });
+
+  it("rejeita etapa inexistente ou salto de etapa", async () => {
+    const { uc } = setup();
+    await expect(uc.moveTask("t1", "nada")).rejects.toThrow(DomainError);
+    await expect(uc.moveTask("t1", "lead")).rejects.toThrow(DomainError);
+  });
+
+  it("registra agente com carga vazia", async () => {
+    const { uc, workload } = setup();
+    await uc.registerAgent({ id: "a9", name: "Novo", role: "operacoes", model: "m" });
+    expect((await workload.all()).a9).toEqual(EMPTY_WORKLOAD);
   });
 });

@@ -1,4 +1,4 @@
-import type { ActivityItem } from "../../shared/state/seed.ts";
+import type { ActivityItem } from "@spiral/domain";
 import { AgentTag } from "../../shared/ui/agent.tsx";
 import { minutesSince } from "../../shared/lib/time.ts";
 import { useWorkspace } from "../../shared/state/workspace.tsx";

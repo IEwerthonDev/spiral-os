@@ -1,0 +1,44 @@
+import type { ActivityItem, Agent, AgentWorkload, Approval, CreateAgentInput, FlowStage, Task } from "@spiral/domain";
+import { request } from "./client.ts";
+import { reviveActivity, reviveAgent, reviveApproval, reviveTask, reviveWorkload, type Wire } from "./revive.ts";
+
+/** Tudo que as telas leem, já com datas revividas. */
+export interface WorkspaceData {
+  agents: Agent[];
+  tasks: Task[];
+  approvals: Approval[];
+  activity: ActivityItem[];
+  workload: Record<string, AgentWorkload>;
+}
+
+export async function fetchWorkspace(): Promise<WorkspaceData> {
+  const [agents, tasks, approvals, activity, workload] = await Promise.all([
+    request<Wire<Agent>[]>("/agents"),
+    request<Wire<Task>[]>("/tasks"),
+    request<Wire<Approval>[]>("/approvals"),
+    request<Wire<ActivityItem>[]>("/activity"),
+    request<Record<string, Wire<AgentWorkload>>>("/workload"),
+  ]);
+  return {
+    agents: agents.map(reviveAgent),
+    tasks: tasks.map(reviveTask),
+    approvals: approvals.map(reviveApproval),
+    activity: activity.map(reviveActivity),
+    workload: Object.fromEntries(Object.entries(workload).map(([id, w]) => [id, reviveWorkload(w)])),
+  };
+}
+
+export const fetchActivity = async (): Promise<ActivityItem[]> =>
+  (await request<Wire<ActivityItem>[]>("/activity")).map(reviveActivity);
+
+export const createAgent = async (input: Omit<CreateAgentInput, "now">): Promise<Agent> =>
+  reviveAgent(await request<Wire<Agent>>("/agents", { method: "POST", body: input }));
+
+export const handoff = async (taskId: string, to: string, context: string): Promise<Task> =>
+  reviveTask(await request<Wire<Task>>(`/tasks/${encodeURIComponent(taskId)}/handoff`, { method: "POST", body: { to, context } }));
+
+export const moveTask = async (taskId: string, stage: FlowStage): Promise<Task> =>
+  reviveTask(await request<Wire<Task>>(`/tasks/${encodeURIComponent(taskId)}/stage`, { method: "POST", body: { stage } }));
+
+export const decideApproval = async (id: string, decision: "approved" | "rejected"): Promise<Approval> =>
+  reviveApproval(await request<Wire<Approval>>(`/approvals/${encodeURIComponent(id)}/${decision}`, { method: "POST" }));

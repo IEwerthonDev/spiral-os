@@ -1,35 +1,52 @@
-import { DomainError, type UseCases, type AgentRepository, type TaskRepository, type ApprovalRepository } from "@spiral/domain";
-import { Hono } from "hono";
+import { DomainError, type UseCases } from "@spiral/domain";
+import { Hono, type Context } from "hono";
 import { cors } from "hono/cors";
+import { asBody, BadRequest, createAgentInput, str } from "./http/body.ts";
+import type { Repositories } from "./infrastructure/sqlite/index.ts";
+
+async function readBody(c: Context): Promise<unknown> {
+  try {
+    return await c.req.json();
+  } catch {
+    throw new BadRequest("Corpo JSON inválido");
+  }
+}
 
 /** Camada HTTP fina: traduz request → caso de uso → JSON. Nenhuma regra de negócio aqui. */
-export function createApp(deps: {
-  useCases: UseCases;
-  agents: AgentRepository;
-  tasks: TaskRepository;
-  approvals: ApprovalRepository;
-}) {
+export function createApp(deps: Repositories & { useCases: UseCases }) {
   const app = new Hono();
   app.use("/api/*", cors({ origin: (o) => (o?.startsWith("http://localhost") ? o : null) }));
 
   app.onError((err, c) => {
     if (err instanceof DomainError) return c.json({ error: err.message }, 422);
+    if (err instanceof BadRequest) return c.json({ error: err.message }, 400);
     console.error(err);
     return c.json({ error: "Erro interno" }, 500);
   });
 
   app.get("/api/health", (c) => c.json({ ok: true }));
+
   app.get("/api/agents", async (c) => c.json(await deps.agents.list()));
-  app.post("/api/agents", async (c) => c.json(await deps.useCases.registerAgent(await c.req.json()), 201));
+  app.post("/api/agents", async (c) => c.json(await deps.useCases.registerAgent(createAgentInput(await readBody(c))), 201));
+
   app.get("/api/tasks", async (c) => c.json(await deps.tasks.list()));
   app.post("/api/tasks/:id/handoff", async (c) => {
-    const { to, context } = await c.req.json<{ to: string; context: string }>();
-    return c.json(await deps.useCases.handoff(c.req.param("id"), to, context));
+    const body = asBody(await readBody(c));
+    return c.json(await deps.useCases.handoff(c.req.param("id"), str(body, "to"), str(body, "context")));
   });
+  app.post("/api/tasks/:id/stage", async (c) => {
+    const body = asBody(await readBody(c));
+    return c.json(await deps.useCases.moveTask(c.req.param("id"), str(body, "stage")));
+  });
+
   app.get("/api/approvals", async (c) => c.json(await deps.approvals.pending()));
-  app.post("/api/approvals/:id/:decision{approved|rejected}", async (c) =>
-    c.json(await deps.useCases.decideApproval(c.req.param("id"), c.req.param("decision") as "approved" | "rejected")),
-  );
+  app.post("/api/approvals/:id/:decision{approved|rejected}", async (c) => {
+    const decision = c.req.param("decision") === "approved" ? "approved" : "rejected";
+    return c.json(await deps.useCases.decideApproval(c.req.param("id"), decision));
+  });
+
+  app.get("/api/activity", async (c) => c.json(await deps.activity.recent()));
+  app.get("/api/workload", async (c) => c.json(await deps.workload.all()));
 
   return app;
 }

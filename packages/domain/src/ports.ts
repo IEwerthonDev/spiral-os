@@ -1,3 +1,4 @@
+import type { ActivityItem, AgentWorkload } from "./activity.ts";
 import type { Agent, AgentId } from "./agent.ts";
 import type { Approval } from "./approval.ts";
 import type { Task } from "./task.ts";
@@ -21,4 +22,16 @@ export interface ApprovalRepository {
   pending(): Promise<Approval[]>;
   get(id: string): Promise<Approval | undefined>;
   save(approval: Approval): Promise<void>;
+}
+
+export interface ActivityRepository {
+  /** Mais recentes primeiro. */
+  recent(limit?: number): Promise<ActivityItem[]>;
+  add(item: ActivityItem): Promise<void>;
+}
+
+export interface WorkloadRepository {
+  /** Carga por id de agente. */
+  all(): Promise<Record<string, AgentWorkload>>;
+  save(agentId: AgentId, workload: AgentWorkload): Promise<void>;
 }

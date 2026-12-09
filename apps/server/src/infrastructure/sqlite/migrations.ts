@@ -1,0 +1,68 @@
+import type { DatabaseSync } from "node:sqlite";
+
+/**
+ * Migrações em ordem. Cada uma roda uma vez, controlada por `PRAGMA user_version`.
+ * Para mudar o schema, adicione uma nova entrada no fim; nunca edite as antigas.
+ */
+const MIGRATIONS: readonly string[] = [
+  `
+  CREATE TABLE IF NOT EXISTS agents (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    role TEXT NOT NULL,
+    model TEXT NOT NULL,
+    instructions TEXT NOT NULL,
+    status TEXT NOT NULL,
+    permissions TEXT NOT NULL,
+    last_activity_at TEXT NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS tasks (
+    id TEXT PRIMARY KEY,
+    title TEXT NOT NULL,
+    owner_id TEXT NOT NULL,
+    stage TEXT NOT NULL,
+    status TEXT NOT NULL,
+    handoffs TEXT NOT NULL DEFAULT '[]'
+  );
+  CREATE INDEX IF NOT EXISTS tasks_owner ON tasks(owner_id);
+  CREATE TABLE IF NOT EXISTS approvals (
+    id TEXT PRIMARY KEY,
+    agent_id TEXT NOT NULL,
+    action TEXT NOT NULL,
+    reasoning TEXT NOT NULL,
+    impact TEXT NOT NULL,
+    requested_at TEXT NOT NULL,
+    state TEXT NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS activity (
+    id TEXT PRIMARY KEY,
+    agent_id TEXT NOT NULL,
+    text TEXT NOT NULL,
+    at TEXT NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS activity_at ON activity(at);
+  CREATE TABLE IF NOT EXISTS workload (
+    agent_id TEXT PRIMARY KEY,
+    current TEXT,
+    started_at TEXT,
+    queue INTEGER NOT NULL DEFAULT 0,
+    progress REAL NOT NULL DEFAULT 0
+  );
+  `,
+];
+
+export function migrate(db: DatabaseSync): void {
+  const row = db.prepare("PRAGMA user_version").get();
+  const current = Number(row?.user_version ?? 0);
+  MIGRATIONS.slice(current).forEach((sql, i) => {
+    db.exec("BEGIN");
+    try {
+      db.exec(sql);
+      db.exec(`PRAGMA user_version = ${current + i + 1}`);
+      db.exec("COMMIT");
+    } catch (err) {
+      db.exec("ROLLBACK");
+      throw err;
+    }
+  });
+}

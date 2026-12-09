@@ -1,56 +1,84 @@
-import {
-  createAgent,
-  decide,
-  handoffTask,
-  moveToStage,
-  type Agent,
-  type CreateAgentInput,
-  type FlowStage,
-} from "@spiral/domain";
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
-import { seed, type WorkspaceData } from "./seed.ts";
+import { EMPTY_WORKLOAD, type Agent, type CreateAgentInput, type FlowStage, type Task } from "@spiral/domain";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import * as api from "../api/workspace-api.ts";
+import type { WorkspaceData } from "../api/workspace-api.ts";
+
+export type LoadStatus = "loading" | "ready" | "error";
+
+const EMPTY: WorkspaceData = { agents: [], tasks: [], approvals: [], activity: [], workload: {} };
+
+const withTask = (task: Task) => (d: WorkspaceData): WorkspaceData => ({
+  ...d,
+  tasks: d.tasks.map((t) => (t.id === task.id ? task : t)),
+});
 
 /**
- * Estado da aplicação no cliente. Toda mutação passa por uma função do domínio,
- * então as regras (ex: handoff exige contexto) valem igual na UI e no servidor.
- * Erros de domínio sobem como exceção para a tela mostrar no toast.
+ * Estado da aplicação no cliente, carregado da API local (SQLite no servidor).
+ * Mutações chamam a API (que aplica as regras do domínio) e só então atualizam o estado.
+ * Erros sobem como exceção com mensagem em português para a tela mostrar no toast.
  */
 function useWorkspaceState() {
-  const [data, setData] = useState<WorkspaceData>(seed);
+  const [data, setData] = useState<WorkspaceData>(EMPTY);
+  const [status, setStatus] = useState<LoadStatus>("loading");
+  const [error, setError] = useState<string | null>(null);
+
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    api.fetchWorkspace().then(
+      (loaded) => {
+        if (!active) return;
+        setData(loaded);
+        setError(null);
+        setStatus("ready");
+      },
+      (e: unknown) => {
+        if (!active) return;
+        setError(e instanceof Error ? e.message : "Falha ao carregar os dados");
+        setStatus("error");
+      },
+    );
+    return () => {
+      active = false;
+    };
+  }, [attempt]);
+
+  const reload = useCallback(() => {
+    setStatus("loading");
+    setAttempt((n) => n + 1);
+  }, []);
 
   const agentById = useCallback((id: string) => data.agents.find((a) => a.id === id), [data.agents]);
 
-  const decideApproval = useCallback((id: string, decision: "approved" | "rejected") => {
-    setData((d) => ({ ...d, approvals: d.approvals.map((a) => (a.id === id ? decide(a, decision) : a)) }));
+  const decideApproval = useCallback(async (id: string, decision: "approved" | "rejected") => {
+    const updated = await api.decideApproval(id, decision);
+    setData((d) => ({ ...d, approvals: d.approvals.map((a) => (a.id === id ? updated : a)) }));
   }, []);
 
-  const addAgent = useCallback((input: CreateAgentInput): Agent => {
-    const agent = createAgent(input);
-    if (data.agents.some((a) => a.id === agent.id)) throw new Error("Já existe um agente com este nome");
-    setData((d) => ({ ...d, agents: [...d.agents, agent], workload: { ...d.workload, [agent.id]: { queue: 0, progress: 0 } } }));
+  const addAgent = useCallback(async (input: Omit<CreateAgentInput, "now">): Promise<Agent> => {
+    const agent = await api.createAgent(input);
+    setData((d) => ({ ...d, agents: [...d.agents, agent], workload: { ...d.workload, [agent.id]: EMPTY_WORKLOAD } }));
     return agent;
-  }, [data.agents]);
+  }, []);
 
-  const handoff = useCallback((taskId: string, toId: string, context: string) => {
-    const task = data.tasks.find((t) => t.id === taskId);
-    const from = task && agentById(task.ownerId);
-    const to = agentById(toId);
-    if (!task || !from || !to) throw new Error("Tarefa ou agente não encontrado");
-    const updated = handoffTask(task, from, to, context);
-    setData((d) => ({
-      ...d,
-      tasks: d.tasks.map((t) => (t.id === taskId ? updated : t)),
-      activity: [{ id: crypto.randomUUID(), agentId: from.id, text: `${context} → ${to.name}`, at: new Date() }, ...d.activity],
-    }));
-  }, [data.tasks, agentById]);
+  const handoff = useCallback(async (taskId: string, toId: string, context: string) => {
+    setData(withTask(await api.handoff(taskId, toId, context)));
+    try {
+      const activity = await api.fetchActivity();
+      setData((d) => ({ ...d, activity }));
+    } catch {
+      // O handoff já foi salvo; o feed se atualiza no próximo carregamento.
+    }
+  }, []);
 
-  const moveTask = useCallback((taskId: string, stage: FlowStage) => {
-    setData((d) => ({ ...d, tasks: d.tasks.map((t) => (t.id === taskId ? moveToStage(t, stage) : t)) }));
+  const moveTask = useCallback(async (taskId: string, stage: FlowStage) => {
+    setData(withTask(await api.moveTask(taskId, stage)));
   }, []);
 
   return useMemo(
-    () => ({ ...data, agentById, decideApproval, addAgent, handoff, moveTask }),
-    [data, agentById, decideApproval, addAgent, handoff, moveTask],
+    () => ({ ...data, status, error, reload, agentById, decideApproval, addAgent, handoff, moveTask }),
+    [data, status, error, reload, agentById, decideApproval, addAgent, handoff, moveTask],
   );
 }
 
