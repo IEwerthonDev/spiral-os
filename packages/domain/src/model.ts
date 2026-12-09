@@ -108,6 +108,12 @@ export class ModelRegistry {
     providers.forEach((p) => this.byId.set(p.id, p));
   }
 
+  /** Troca todos os provedores de uma vez (config mudou); quem já tem esta instância passa a ver os novos. */
+  replace(providers: readonly ModelProvider[]): void {
+    this.byId.clear();
+    providers.forEach((p) => this.byId.set(p.id, p));
+  }
+
   providers(): ModelProvider[] {
     return [...this.byId.values()];
   }

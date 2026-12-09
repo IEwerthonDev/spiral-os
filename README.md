@@ -13,6 +13,7 @@ Camada de orquestração **local, open source e sem mensalidade** que transforma
 | Mesa do agente | `/agentes/:id` | Responsabilidades, tarefas, timeline e handoff explícito |
 | Fluxos (kanban) | `/fluxos` | Pipeline Lead → Cliente com o agente dono de cada etapa |
 | Criar agente | `/agentes/novo` | Papel, modelo, instruções e permissões (autônomo / aprovação / bloqueado) |
+| Config | `/config` | Abas **Modelos** (provedores com status, modelos disponíveis, chave/URL e "Testar conexão"), **Integrações** (conectados, disponíveis e "em breve") e **Notificações** (quando avisar) |
 | Audit Log | `/audit` | Timeline por dia de tudo que cada agente fez, com raciocínio e detalhes (modelo, duração, tokens); filtros por agente e tipo |
 
 Referências de design em [`docs/design`](docs/design).
@@ -47,6 +48,9 @@ A web não guarda estado próprio: carrega tudo de `/api` (o Vite faz proxy para
 | `POST /api/tasks/:id/stage` | Move a tarefa uma etapa (`{ stage }`) |
 | `GET /api/approvals` · `POST /api/approvals/:id/approved\|rejected` | Aprovações pendentes e decisão |
 | `GET /api/activity` · `GET /api/workload` | Feed de atividade e carga por agente |
+| `GET /api/settings/providers` · `PUT /api/settings/providers/:id` | Config dos 4 provedores (`{ enabled?, baseUrl?, apiKey? }`; `null` remove). A chave nunca volta inteira: só `hasKey` e `keyMask` (`sk-…abcd`) |
+| `POST /api/settings/providers/:id/test` | Lista os modelos para validar a conexão (aceita `{ baseUrl?, apiKey? }` do formulário, ainda não salvos): `{ ok, models }` ou `{ ok: false, error }` |
+| `GET/PUT /api/settings/notifications` | Preferências de aviso: `approvalPending`, `agentError`, `handoff` |
 | `GET /api/audit?agent=&kind=&from=&to=&cursor=&limit=` | Audit log, mais recentes primeiro: `{ items, nextCursor? }` (`limit` 1 a 100, padrão 30) |
 
 Regra de negócio violada responde `422`; corpo malformado, `400`.
@@ -74,7 +78,7 @@ docs/design          ← brief, guia de efeitos, telas de referência
 ```
 
 - **Domínio** (`packages/domain`): `Agent`, `Task`, `Handoff`, `Approval`, `AuditEvent`. Factories (`createAgent`) garantem que só existem objetos válidos; regras como "handoff exige contexto" e "tarefa avança uma etapa por vez" vivem aqui, uma vez só.
-- **Portas** (`ports.ts`): interfaces `AgentRepository`, `TaskRepository`, `ApprovalRepository`, `ActivityRepository`, `WorkloadRepository`, `AuditRepository`. O domínio não sabe se os dados estão em memória, SQLite ou outro lugar.
+- **Portas** (`ports.ts`): interfaces `AgentRepository`, `TaskRepository`, `ApprovalRepository`, `ActivityRepository`, `WorkloadRepository`, `AuditRepository`, `SettingsRepository`. O domínio não sabe se os dados estão em memória, SQLite ou outro lugar.
 - **Casos de uso** (`use-cases.ts`): orquestram entidades e portas (`registerAgent`, `handoff`, `moveTask`, `decideApproval`).
 - **Adaptadores**: `in-memory.ts` (testes), SQLite em `apps/server/src/infrastructure/sqlite`, servidor HTTP em `apps/server`, UI em `apps/web` (cliente da API em `src/shared/api`).
 - **Web por feature** (`apps/web/src/features/*`): cada tela é dona dos seus componentes; o que é compartilhado mora em `src/shared` (estado, UI base, utilitários).
@@ -105,6 +109,8 @@ O domínio define a porta `ModelProvider` (`packages/domain/src/model.ts`); os a
 
 Copie [`.env.example`](.env.example) para `.env` (ou exporte as variáveis) antes de `pnpm dev`. As chaves nunca são logadas.
 
+Também dá para configurar tudo pela interface, em **Config > Modelos** (sem reiniciar o servidor). A config salva fica no SQLite local (tabela `provider_configs`, chave em texto, no mesmo nível de confiança do `.env`) e **tem prioridade sobre o ambiente**, campo a campo: o `.env` preenche o que a salva não define, e um provedor desligado na interface some mesmo que o `.env` o configure. O registry de modelos é recriado a cada alteração, e o painel Executar e o Criar agente recarregam `/api/models` na hora.
+
 Modelos legados sem prefixo são mapeados: `claude-sonnet`/`claude-opus`/`claude-haiku` → versão atual na Anthropic, `claude-*` → `anthropic/`, `gpt-*`/`o1..o9*` → `openai/`, qualquer outro → `ollama/`.
 
 API:
@@ -121,7 +127,8 @@ API:
 - [x] Web consumindo a API local em vez do seed
 - [x] Tela para rodar tarefas com o modelo do agente (painel "Executar" na Mesa do agente)
 - [x] Audit log: todo caso de uso (criar agente, handoff, mover etapa, execução, aprovação) registra um `AuditEvent` (tipos `run`, `handoff`, `approval_requested`, `approval_decided`, `agent_created`, `stage_moved`, `error`)
-- [ ] Telas restantes: Mapa de agentes, Configurações, Integrações, Onboarding
+- [x] Config e Integrações: provedores de modelo configuráveis pela interface (chave, URL, testar conexão) e preferências de notificação (os avisos em si ainda não disparam)
+- [ ] Telas restantes: Mapa de agentes, Onboarding
 - [ ] Empacotamento desktop com Tauri
 
 ## Contribuindo

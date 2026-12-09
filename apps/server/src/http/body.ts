@@ -1,4 +1,4 @@
-import { CAPABILITIES, type AgentRole, type CreateAgentInput, type PermissionLevel, type Permissions } from "@spiral/domain";
+import { CAPABILITIES, type AgentRole, type CreateAgentInput, type PermissionLevel, type Permissions, type ProviderPatch } from "@spiral/domain";
 
 /** Corpo de requisição malformado (tipos errados, campo faltando). Vira 400; regra de negócio continua no domínio (422). */
 export class BadRequest extends Error {
@@ -49,5 +49,22 @@ export function createAgentInput(raw: unknown): CreateAgentInput {
     model: str(body, "model"),
     ...(instructions !== undefined && { instructions }),
     ...(perms !== undefined && { permissions: perms }),
+  };
+}
+
+/** Texto, `null` (remover) ou ausente (manter). */
+function nullableStr(body: Body, key: string): string | null | undefined {
+  return body[key] === null ? null : optionalStr(body, key);
+}
+
+export function providerPatch(raw: unknown): ProviderPatch {
+  const body = asBody(raw);
+  if (body.enabled !== undefined && typeof body.enabled !== "boolean") throw new BadRequest('Campo "enabled" deve ser verdadeiro ou falso');
+  const baseUrl = nullableStr(body, "baseUrl");
+  const apiKey = nullableStr(body, "apiKey");
+  return {
+    ...(body.enabled !== undefined && { enabled: body.enabled }),
+    ...(baseUrl !== undefined && { baseUrl }),
+    ...(apiKey !== undefined && { apiKey }),
   };
 }

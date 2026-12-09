@@ -1,15 +1,17 @@
 import type { ProviderModels } from "@spiral/domain";
 import { useEffect, useState } from "react";
 import { fetchModels } from "../../../shared/api/model-api.ts";
+import { useModelsVersion } from "../../../shared/state/models-version.ts";
 
 export type ProvidersState =
   | { status: "loading" }
   | { status: "ready"; providers: ProviderModels[] }
   | { status: "failed"; message: string };
 
-/** Carrega GET /api/models uma vez ao montar o painel. */
+/** Carrega GET /api/models ao montar o painel e de novo sempre que a config de provedores muda. */
 export function useProviders(): ProvidersState {
   const [state, setState] = useState<ProvidersState>({ status: "loading" });
+  const version = useModelsVersion();
   useEffect(() => {
     let alive = true;
     fetchModels().then(
@@ -19,6 +21,6 @@ export function useProviders(): ProvidersState {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [version]);
   return state;
 }

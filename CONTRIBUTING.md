@@ -9,6 +9,15 @@ Obrigado por querer ajudar o Spiral OS.
 3. `pnpm dev` para subir web e API.
 4. Crie uma branch a partir de `main`: `feat/mapa-de-agentes`, `fix/handoff-sem-contexto`.
 
+### Rodando em portas próprias
+
+Com o `pnpm dev` principal já aberto (5173/4317), dá para subir uma segunda instância, por exemplo para testar uma branch no navegador. O servidor lê `PORT` (padrão 4317), o Vite lê `SPIRAL_API_PORT` (a porta da API para onde faz proxy, padrão 4317), e `SPIRAL_DB` aponta para um banco separado:
+
+```bash
+PORT=4318 SPIRAL_DB=/tmp/teste.db pnpm --filter @spiral/server dev
+SPIRAL_API_PORT=4318 pnpm --filter @spiral/web dev --port 5174
+```
+
 ## Antes de abrir o PR
 
 ```bash

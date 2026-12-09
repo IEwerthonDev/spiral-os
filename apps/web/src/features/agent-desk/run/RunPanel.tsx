@@ -1,5 +1,6 @@
 import type { Agent, Approval, Capability } from "@spiral/domain";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { Link } from "react-router";
 import { runAgent } from "../../../shared/api/model-api.ts";
 import { useWorkspace } from "../../../shared/state/workspace.tsx";
 import { Button } from "../../../shared/ui/Button.tsx";
@@ -111,7 +112,12 @@ export function RunPanel({ agent }: { agent: Agent }) {
       {providers.status === "failed" && (
         <p className="text-xs text-tertiary">Não foi possível verificar os provedores ({providers.message}). Você ainda pode tentar executar.</p>
       )}
-      {status?.state === "unavailable" && <p role="alert" className="text-sm text-error">{status.hint}</p>}
+      {status?.state === "unavailable" && (
+        <p role="alert" className="text-sm text-error">
+          {status.hint}{" "}
+          <Link to="/config?aba=modelos" className="underline">Abrir Config</Link>
+        </p>
+      )}
       {status?.state === "available" && status.warning && <p className="text-xs text-tertiary">Aviso do provedor: {status.warning}</p>}
 
       <label htmlFor="run-input" className="sr-only">Instrução para {agent.name}</label>
