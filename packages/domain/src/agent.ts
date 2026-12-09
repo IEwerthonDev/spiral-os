@@ -56,12 +56,53 @@ export interface CreateAgentInput {
   now?: Date;
 }
 
+function validateProfile(name: string, role: AgentRole, model: string): void {
+  if (name.length < 2) throw new DomainError("Nome do agente precisa de ao menos 2 caracteres");
+  if (!AGENT_ROLES.includes(role)) throw new DomainError(`Papel inválido: ${role}`);
+  if (!model) throw new DomainError("Modelo é obrigatório");
+}
+
+/** Campos que a edição pode mudar; o que não vier fica como está. O id e o status nunca mudam por aqui. */
+export interface UpdateAgentInput {
+  name?: string;
+  role?: AgentRole;
+  model?: string;
+  instructions?: string;
+  permissions?: Partial<Permissions>;
+}
+
+/** Aplica uma edição validando com as mesmas regras da criação. */
+export function updateAgent(agent: Agent, patch: UpdateAgentInput): Agent {
+  const name = patch.name === undefined ? agent.name : patch.name.trim();
+  const role = patch.role ?? agent.role;
+  const model = patch.model === undefined ? agent.model : patch.model.trim();
+  validateProfile(name, role, model);
+  return {
+    ...agent,
+    name,
+    role,
+    model,
+    instructions: patch.instructions === undefined ? agent.instructions : patch.instructions.trim(),
+    permissions: { ...agent.permissions, ...patch.permissions },
+  };
+}
+
+/** Nomes (em português) dos campos que diferem entre duas versões do agente. */
+export function changedAgentFields(before: Agent, after: Agent): string[] {
+  const samePermissions = CAPABILITIES.every((c) => before.permissions[c] === after.permissions[c]);
+  return [
+    before.name !== after.name && "nome",
+    before.role !== after.role && "papel",
+    before.model !== after.model && "modelo",
+    before.instructions !== after.instructions && "instruções",
+    !samePermissions && "permissões",
+  ].filter((field): field is string => field !== false);
+}
+
 /** Factory: única porta de entrada para um Agent válido. */
 export function createAgent(input: CreateAgentInput): Agent {
   const name = input.name.trim();
-  if (name.length < 2) throw new DomainError("Nome do agente precisa de ao menos 2 caracteres");
-  if (!AGENT_ROLES.includes(input.role)) throw new DomainError(`Papel inválido: ${input.role}`);
-  if (!input.model.trim()) throw new DomainError("Modelo é obrigatório");
+  validateProfile(name, input.role, input.model.trim());
 
   return {
     id: AgentId(input.id),

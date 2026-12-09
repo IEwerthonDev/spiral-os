@@ -6,6 +6,8 @@ export const KIND_LABEL: Record<AuditKind, string> = {
   approval_requested: "aprovação pedida",
   approval_decided: "decisão",
   agent_created: "agente criado",
+  agent_updated: "agente editado",
+  agent_deleted: "agente excluído",
   stage_moved: "etapa movida",
   error: "erro",
 };
@@ -17,6 +19,8 @@ export const KIND_FILTER_LABEL: Record<AuditKind, string> = {
   approval_requested: "Aprovações",
   approval_decided: "Decisões",
   agent_created: "Agentes",
+  agent_updated: "Edições",
+  agent_deleted: "Exclusões",
   stage_moved: "Etapas",
   error: "Erros",
 };

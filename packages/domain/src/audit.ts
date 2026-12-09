@@ -7,6 +7,8 @@ export const AUDIT_KINDS = [
   "approval_requested",
   "approval_decided",
   "agent_created",
+  "agent_updated",
+  "agent_deleted",
   "stage_moved",
   "error",
 ] as const;

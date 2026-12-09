@@ -1,5 +1,6 @@
-import { EMPTY_WORKLOAD, handoffActivity } from "./activity.ts";
-import { AgentId, createAgent, type Agent, type Capability, type CreateAgentInput } from "./agent.ts";
+import { handoffActivity } from "./activity.ts";
+import { makeAgentLifecycle } from "./agent-lifecycle.ts";
+import { AgentId, type Agent, type Capability } from "./agent.ts";
 import { decide, type Approval } from "./approval.ts";
 import type { AuditDetail, AuditEvent, AuditKind, AuditPage, AuditQuery } from "./audit.ts";
 import { DomainError } from "./errors.ts";
@@ -11,6 +12,7 @@ import type {
   AgentRepository,
   ApprovalRepository,
   AuditRepository,
+  MapPositionRepository,
   TaskRepository,
   WorkloadRepository,
 } from "./ports.ts";
@@ -23,6 +25,8 @@ export interface UseCaseDeps {
   activity: ActivityRepository;
   audit: AuditRepository;
   workload: WorkloadRepository;
+  /** Posições do mapa; se informado, excluir um agente também limpa a posição dele. */
+  mapPositions?: MapPositionRepository;
   /** Provedores de modelo; sem eles, execuções de agente não funcionam. */
   models?: ModelRegistry;
   /** Gerador de ids e relógio injetáveis (testes determinísticos). */
@@ -159,16 +163,16 @@ export function makeUseCases(deps: UseCaseDeps) {
       return approval;
     },
 
-    async registerAgent(input: CreateAgentInput): Promise<Agent> {
-      const agent = createAgent({ ...input, now: input.now ?? now() });
-      if (await deps.agents.get(agent.id)) throw new DomainError("Já existe um agente com este id");
-      await deps.agents.save(agent);
-      await deps.workload.save(agent.id, EMPTY_WORKLOAD);
-      await record(agent.id, "agent_created", `Agente ${agent.name} criado`, {
-        detail: { model: agent.model },
-      });
-      return agent;
-    },
+    ...makeAgentLifecycle({
+      agents: deps.agents,
+      tasks: deps.tasks,
+      approvals: deps.approvals,
+      workload: deps.workload,
+      ...(deps.mapPositions ? { mapPositions: deps.mapPositions } : {}),
+      now,
+      findAgent,
+      record,
+    }),
 
     async handoff(taskId: string, toId: string, context: string): Promise<Task> {
       const task = await findTask(taskId);

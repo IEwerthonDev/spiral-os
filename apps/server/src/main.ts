@@ -15,7 +15,8 @@ try {
 const dbPath = resolveDbPath();
 const db = openDatabase(dbPath);
 const repos = createSqliteRepositories(db);
-if (await seedIfEmpty(repos)) console.log("Banco vazio: dados de exemplo criados");
+// Banco vazio abre o onboarding na web. Os dados de exemplo só entram se pedidos (SPIRAL_SEED=1).
+if (process.env.SPIRAL_SEED === "1" && (await seedIfEmpty(repos))) console.log("Banco vazio: dados de exemplo criados");
 
 // Provedores = ambiente + config salva na interface (a salva tem prioridade). Recriados quando a config muda.
 const settingsUseCases = makeSettingsUseCases({ settings: repos.settings, envProviders: () => envProviderConfigs(process.env) });

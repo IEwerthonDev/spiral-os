@@ -22,11 +22,13 @@ interface AgentCardProps {
 
 export function AgentCard({ agent, taskCount, current }: AgentCardProps) {
   return (
-    <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.25 }}>
-      <Link
-        to={`/agentes/${agent.id}`}
-        className="status-transition group relative block overflow-hidden rounded-lg border border-border bg-surface p-4 hover:border-accent/40 hover:bg-elevated"
-      >
+    <motion.div
+      initial={{ opacity: 0, y: 6 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.25 }}
+      className="status-transition group relative flex flex-col overflow-hidden rounded-lg border border-border bg-surface hover:border-accent/40 hover:bg-elevated"
+    >
+      <Link to={`/agentes/${agent.id}`} className="block p-4 pb-3">
         <span className="absolute inset-y-0 left-0 w-0.5" style={{ background: ROLE_COLOR[agent.role] }} aria-hidden />
         <div className="flex items-start gap-3">
           <AgentAvatar name={agent.name} role={agent.role} status={agent.status} size={40} />
@@ -50,15 +52,23 @@ export function AgentCard({ agent, taskCount, current }: AgentCardProps) {
             <dd className="font-mono text-secondary">{relativeTime(agent.lastActivityAt)}</dd>
           </div>
         </dl>
-
-        <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-200 ease-out group-hover:grid-rows-[1fr] group-focus-visible:grid-rows-[1fr]">
-          <p className="overflow-hidden text-xs text-secondary">
-            <span className="mt-3 block border-t border-border-subtle pt-3">
-              {current ?? "Sem tarefa em andamento"}
-            </span>
-          </p>
-        </div>
       </Link>
+      <div className="flex justify-end border-t border-border-subtle px-4 py-2">
+        <Link
+          to={`/agentes/${encodeURIComponent(agent.id)}/editar`}
+          aria-label={`Editar ${agent.name}`}
+          className="rounded-[4px] px-2 py-1 text-xs text-secondary hover:bg-hover hover:text-primary"
+        >
+          Editar
+        </Link>
+      </div>
+
+      {/* Abaixo do Editar, para a revelação ao passar o mouse não mover o botão. */}
+      <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-200 ease-out group-focus-within:grid-rows-[1fr] group-hover:grid-rows-[1fr]">
+        <p className="overflow-hidden px-4 text-xs text-secondary">
+          <span className="block border-t border-border-subtle py-3">{current ?? "Sem tarefa em andamento"}</span>
+        </p>
+      </div>
     </motion.div>
   );
 }

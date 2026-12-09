@@ -36,4 +36,8 @@ export class SqliteWorkloadRepository implements WorkloadRepository {
         workload.progress,
       );
   }
+
+  async remove(agentId: AgentId): Promise<void> {
+    this.db.prepare("DELETE FROM workload WHERE agent_id = ?").run(agentId);
+  }
 }

@@ -11,7 +11,7 @@ import {
 import { Hono, type Context } from "hono";
 import { cors } from "hono/cors";
 import { auditQuery } from "./http/audit-query.ts";
-import { asBody, BadRequest, createAgentInput, str } from "./http/body.ts";
+import { asBody, BadRequest, createAgentInput, str, teamTemplateInput, updateAgentInput } from "./http/body.ts";
 import { envProviderConfigs } from "./infrastructure/models/registry.ts";
 import type { Repositories } from "./infrastructure/sqlite/index.ts";
 import { registerMapRoutes } from "./map-routes.ts";
@@ -45,6 +45,15 @@ export function createApp(
 
   app.get("/api/agents", async (c) => c.json(await deps.agents.list()));
   app.post("/api/agents", async (c) => c.json(await deps.useCases.registerAgent(createAgentInput(await readBody(c))), 201));
+  app.put("/api/agents/:id", async (c) => c.json(await deps.useCases.updateAgent(c.req.param("id"), updateAgentInput(await readBody(c)))));
+  app.delete("/api/agents/:id", async (c) =>
+    c.json(await deps.useCases.deleteAgent(c.req.param("id"), { reassignTo: c.req.query("reassignTo") ?? "" })),
+  );
+
+  app.post("/api/onboarding/template", async (c) => {
+    const { template, model } = teamTemplateInput(await readBody(c));
+    return c.json(await deps.useCases.applyTeamTemplate(template, model !== undefined ? { model } : {}), 201);
+  });
 
   app.get("/api/tasks", async (c) => c.json(await deps.tasks.list()));
   app.post("/api/tasks/:id/handoff", async (c) => {

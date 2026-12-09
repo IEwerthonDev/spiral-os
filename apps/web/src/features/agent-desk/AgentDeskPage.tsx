@@ -7,6 +7,7 @@ import { useWorkspace } from "../../shared/state/workspace.tsx";
 import { AgentAvatar, ROLE_COLOR, ROLE_LABEL, StatusBadge } from "../../shared/ui/agent.tsx";
 import { Button } from "../../shared/ui/Button.tsx";
 import { useToast } from "../../shared/ui/Toast.tsx";
+import { DangerZone } from "./DangerZone.tsx";
 import { HandoffModal } from "./HandoffModal.tsx";
 import { RunPanel } from "./run/RunPanel.tsx";
 
@@ -84,9 +85,14 @@ export function AgentDeskPage() {
             <span className="font-mono text-xs text-tertiary">{agent.model}</span>
           </div>
         </div>
-        <Button variant="secondary" disabled={!canHandoff} onClick={() => setHandoffTaskId(openTasks[0]?.id ?? null)}>
-          Fazer handoff
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Link to={`/agentes/${encodeURIComponent(agent.id)}/editar`} tabIndex={-1}>
+            <Button variant="secondary">Editar</Button>
+          </Link>
+          <Button variant="secondary" disabled={!canHandoff} onClick={() => setHandoffTaskId(openTasks[0]?.id ?? null)}>
+            Fazer handoff
+          </Button>
+        </div>
       </header>
 
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
@@ -145,6 +151,8 @@ export function AgentDeskPage() {
               </ul>
             )}
           </section>
+
+          <DangerZone agent={agent} />
         </div>
 
         <aside className="flex flex-col gap-6">
