@@ -20,7 +20,7 @@ if (await seedIfEmpty(repos)) console.log("Banco vazio: dados de exemplo criados
 const models = createModelRegistry(process.env);
 console.log(`Provedores de modelo: ${models.providers().map((p) => p.id).join(", ")}`);
 
-const app = createApp({ ...repos, models, useCases: makeUseCases({ ...repos, newId: () => crypto.randomUUID() }) });
+const app = createApp({ ...repos, models, useCases: makeUseCases({ ...repos, models, newId: () => crypto.randomUUID() }) });
 const port = Number(process.env.PORT ?? 4317);
 
 const server = serve({ fetch: app.fetch, port, hostname: "127.0.0.1" }, () => {

@@ -1,7 +1,10 @@
 import { EMPTY_WORKLOAD, handoffActivity } from "./activity.ts";
-import { AgentId, createAgent, type Agent, type CreateAgentInput } from "./agent.ts";
+import { AgentId, createAgent, type Agent, type Capability, type CreateAgentInput } from "./agent.ts";
 import { decide, type Approval } from "./approval.ts";
 import { DomainError } from "./errors.ts";
+import { requestAgentRun, type RunRequestOutcome } from "./execution.ts";
+import { ModelRegistry, type AbortSignalLike } from "./model.ts";
+import { runAgentTask } from "./run-agent.ts";
 import type {
   ActivityRepository,
   AgentRepository,
@@ -17,6 +20,8 @@ export interface UseCaseDeps {
   approvals: ApprovalRepository;
   activity: ActivityRepository;
   workload: WorkloadRepository;
+  /** Provedores de modelo; sem eles, execuções de agente não funcionam. */
+  models?: ModelRegistry;
   /** Gerador de ids e relógio injetáveis (testes determinísticos). */
   newId?: () => string;
   now?: () => Date;
@@ -35,7 +40,51 @@ export function makeUseCases(deps: UseCaseDeps) {
     return task;
   }
 
+  const models = deps.models ?? new ModelRegistry();
+
+  async function findAgent(id: string): Promise<Agent> {
+    const agent = await deps.agents.get(AgentId(id));
+    if (!agent) throw new DomainError("Agente não encontrado");
+    return agent;
+  }
+
+  /** Executa o run guardado numa aprovação já aprovada e guarda resultado ou erro. */
+  async function executeApprovedRun(approval: Approval): Promise<Approval> {
+    const run = approval.run;
+    if (!run) return approval;
+    try {
+      const agent = await findAgent(approval.agentId);
+      const result = await runAgentTask(agent, run.input, { models });
+      return { ...approval, run: { ...run, result } };
+    } catch (err) {
+      if (!(err instanceof Error)) throw err;
+      return { ...approval, run: { ...run, error: err.message } };
+    }
+  }
+
   return {
+    async runAgent(
+      agentId: string,
+      input: string,
+      action?: Capability,
+      signal?: AbortSignalLike,
+    ): Promise<RunRequestOutcome> {
+      const agent = await findAgent(agentId);
+      return requestAgentRun(agent, input, action, {
+        models,
+        approvals: deps.approvals,
+        newId,
+        now,
+        ...(signal ? { signal } : {}),
+      });
+    },
+
+    async getApproval(id: string): Promise<Approval> {
+      const approval = await deps.approvals.get(id);
+      if (!approval) throw new DomainError("Aprovação não encontrada");
+      return approval;
+    },
+
     async registerAgent(input: CreateAgentInput): Promise<Agent> {
       const agent = createAgent({ ...input, now: input.now ?? now() });
       if (await deps.agents.get(agent.id)) throw new DomainError("Já existe um agente com este id");
@@ -66,8 +115,12 @@ export function makeUseCases(deps: UseCaseDeps) {
       const approval = await deps.approvals.get(id);
       if (!approval) throw new DomainError("Aprovação não encontrada");
       const updated = decide(approval, decision);
+      // Grava a decisão antes de executar: uma segunda aprovação concorrente já cai em "já decidida".
       await deps.approvals.save(updated);
-      return updated;
+      if (decision !== "approved" || !updated.run) return updated;
+      const executed = await executeApprovedRun(updated);
+      await deps.approvals.save(executed);
+      return executed;
     },
   };
 }

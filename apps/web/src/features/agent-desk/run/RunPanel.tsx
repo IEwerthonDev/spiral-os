@@ -1,9 +1,12 @@
-import type { Agent } from "@spiral/domain";
+import type { Agent, Approval, Capability } from "@spiral/domain";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { runAgent } from "../../../shared/api/model-api.ts";
+import { useWorkspace } from "../../../shared/state/workspace.tsx";
 import { Button } from "../../../shared/ui/Button.tsx";
 import { useToast } from "../../../shared/ui/Toast.tsx";
+import { ActionSelect } from "./ActionSelect.tsx";
 import { useRunHistory } from "./history.ts";
+import { PendingApproval } from "./PendingApproval.tsx";
 import { providerStatus } from "./providers.ts";
 import { RunHistory } from "./RunHistory.tsx";
 import { RunResult } from "./RunResult.tsx";
@@ -17,6 +20,11 @@ export function RunPanel({ agent }: { agent: Agent }) {
   const [input, setInput] = useState("");
   const [running, setRunning] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [action, setAction] = useState<Capability | "">("");
+  const [awaiting, setAwaiting] = useState<Approval | null>(null);
+  const [rejected, setRejected] = useState(false);
+  const settled = useRef<string | null>(null);
+  const { refreshApprovals } = useWorkspace();
   const controller = useRef<AbortController | null>(null);
 
   // Cancela uma execução em andamento ao sair da página.
@@ -33,9 +41,18 @@ export function RunPanel({ agent }: { agent: Agent }) {
     controller.current = ctl;
     setRunning(true);
     setError(null);
+    setRejected(false);
+    setAwaiting(null);
     try {
-      const result = await runAgent(agent.id, text, ctl.signal);
-      add(text, result);
+      const outcome = await runAgent(agent.id, text, action || undefined, ctl.signal);
+      if (outcome.kind === "approval") {
+        settled.current = null;
+        setAwaiting(outcome.approval);
+        void refreshApprovals(); // a Home passa a listar o pedido
+        toast("Pedido enviado para aprovação", "info");
+      } else {
+        add(text, outcome.result);
+      }
     } catch (e) {
       if (ctl.signal.aborted) {
         toast("Execução cancelada", "info");
@@ -46,6 +63,27 @@ export function RunPanel({ agent }: { agent: Agent }) {
       }
     } finally {
       setRunning(false);
+    }
+  }
+
+  /** A aprovação foi decidida na Home: mostra o resultado, o erro ou a rejeição. */
+  function onApprovalChange(approval: Approval) {
+    if (approval.state === "pending") return;
+    const run = approval.run;
+    if (approval.state === "approved" && !run?.result && !run?.error) {
+      setAwaiting(approval); // aprovada, o servidor ainda está executando
+      return;
+    }
+    if (settled.current === approval.id) return;
+    settled.current = approval.id;
+    setAwaiting(null);
+    if (approval.state === "rejected") {
+      setRejected(true);
+    } else if (run?.result) {
+      add(run.input, run.result);
+      toast("Aprovada: resultado disponível", "success");
+    } else if (run?.error) {
+      setError(run.error);
     }
   }
 
@@ -87,6 +125,7 @@ export function RunPanel({ agent }: { agent: Agent }) {
         placeholder={`Descreva a tarefa para ${agent.name}…`}
         className="w-full resize-y rounded-md border border-border bg-elevated p-3 text-sm focus:outline-2 focus:outline-accent disabled:opacity-60"
       />
+      <ActionSelect agent={agent} value={action} onChange={setAction} disabled={running} />
       <div className="flex flex-wrap items-center gap-2">
         <Button disabled={!canRun} onClick={() => void run()}>{running ? "Executando…" : "Executar"}</Button>
         {running && (
@@ -103,8 +142,10 @@ export function RunPanel({ agent }: { agent: Agent }) {
         </div>
       )}
       {error && !running && <p role="alert" className="rounded-md border border-error/40 p-3 text-sm text-error">{error}</p>}
-      {latest && !running && !error && <RunResult result={latest.result} />}
-      <RunHistory entries={error || running ? entries : older} />
+      {awaiting && !running && <PendingApproval approval={awaiting} onChange={onApprovalChange} />}
+      {rejected && !running && <p role="status" className="rounded-md border border-border p-3 text-sm text-secondary">Pedido rejeitado na Home: nada foi executado.</p>}
+      {latest && !running && !error && !awaiting && !rejected && <RunResult result={latest.result} />}
+      <RunHistory entries={error || running || awaiting || rejected ? entries : older} />
     </section>
   );
 }

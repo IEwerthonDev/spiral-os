@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { useWorkspace } from "../../shared/state/workspace.tsx";
 import { minutesSince } from "../../shared/lib/time.ts";
 import { ApprovalsBanner } from "./ApprovalsBanner.tsx";
@@ -6,7 +7,20 @@ import { StationCard } from "./StationCard.tsx";
 import { StatusStrip } from "./StatusStrip.tsx";
 
 export function HomePage() {
-  const { agents, tasks, approvals, activity, workload, agentById } = useWorkspace();
+  const { agents, tasks, approvals, activity, workload, agentById, refreshApprovals } = useWorkspace();
+
+  // Aprovações novas (pedidos de execução dos agentes): atualiza ao abrir e ao voltar para a janela.
+  useEffect(() => {
+    void refreshApprovals();
+    const onFocus = () => void refreshApprovals();
+    const onVisible = () => { if (document.visibilityState === "visible") onFocus(); };
+    window.addEventListener("focus", onFocus);
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      window.removeEventListener("focus", onFocus);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
+  }, [refreshApprovals]);
   const pending = approvals.filter((a) => a.state === "pending");
   const last = activity[0];
   const lastAgent = last && agentById(last.agentId);

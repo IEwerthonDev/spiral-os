@@ -28,7 +28,7 @@ async function setup() {
   await repos.agents.save(createAgent({ id: "a2", name: "Local", role: "operacoes", model: "ollama/llama3" }));
   await repos.agents.save(createAgent({ id: "a3", name: "Sem provedor", role: "operacoes", model: "openai/gpt-4.1" }));
   const models = new ModelRegistry([new FakeProvider("anthropic"), new FakeProvider("ollama", true)]);
-  return createApp({ ...repos, models, useCases: makeUseCases({ ...repos, newId: () => crypto.randomUUID() }) });
+  return createApp({ ...repos, models, useCases: makeUseCases({ ...repos, models, newId: () => crypto.randomUUID() }) });
 }
 
 const run = async (id: string, body: unknown) =>

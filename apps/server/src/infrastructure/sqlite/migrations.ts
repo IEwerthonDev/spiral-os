@@ -49,6 +49,16 @@ const MIGRATIONS: readonly string[] = [
     progress REAL NOT NULL DEFAULT 0
   );
   `,
+  // Aprovações que guardam uma execução de agente pendente e, depois de aprovada, o resultado.
+  `
+  ALTER TABLE approvals ADD COLUMN run_input TEXT;
+  ALTER TABLE approvals ADD COLUMN run_capability TEXT;
+  ALTER TABLE approvals ADD COLUMN run_result TEXT;
+  ALTER TABLE approvals ADD COLUMN run_error TEXT;
+  `,
+  // Padrão local: modelos legados sem prefixo (openbot-local, claude-*, gpt-*) passam para o Ollama.
+  `UPDATE agents SET model = 'ollama/llama3.2'
+   WHERE model = 'openbot-local' OR (model NOT LIKE '%/%' AND (model LIKE 'claude-%' OR model LIKE 'gpt-%'));`,
 ];
 
 export function migrate(db: DatabaseSync): void {

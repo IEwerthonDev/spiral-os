@@ -1,7 +1,16 @@
-import type { AgentId } from "./agent.ts";
+import type { AgentId, Capability } from "./agent.ts";
 import { DomainError } from "./errors.ts";
+import type { AgentRunResult } from "./run-agent.ts";
 
 export type ApprovalState = "pending" | "approved" | "rejected";
+
+/** Execução de agente guardada até o humano decidir; ao aprovar, recebe `result` ou `error`. */
+export interface ApprovalRun {
+  readonly input: string;
+  readonly capability: Capability;
+  readonly result?: AgentRunResult;
+  readonly error?: string;
+}
 
 /** Ação de um agente que precisa do humano antes de acontecer. */
 export interface Approval {
@@ -12,6 +21,8 @@ export interface Approval {
   readonly impact: string;
   readonly requestedAt: Date;
   readonly state: ApprovalState;
+  /** Presente quando a aprovação nasceu de um pedido de execução (POST /api/agents/:id/run). */
+  readonly run?: ApprovalRun;
 }
 
 export function decide(approval: Approval, decision: "approved" | "rejected"): Approval {
