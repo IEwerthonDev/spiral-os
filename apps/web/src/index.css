@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+/* Design tokens (docs/design/implementation-brief.md). Use via classes: bg-surface, text-secondary, border-border... */
+@theme {
+  --color-root: #0b0a10;
+  --color-surface: #13111c;
+  --color-elevated: #1b1726;
+  --color-hover: #231e30;
+  --color-border: #2a2537;
+  --color-border-subtle: #1e1a28;
+  --color-primary: #f4f0ff;
+  --color-secondary: #a8a1ba;
+  --color-tertiary: #655e76;
+  --color-on-accent: #0b0a10;
+  --color-accent: #a855f7;
+  --color-accent-dim: #2d1854;
+  --color-accent-muted: #1a1030;
+  --color-working: #a855f7;
+  --color-idle: #655e76;
+  --color-approval: #fbbf24;
+  --color-error: #f43f5e;
+  --color-vendas: #a855f7;
+  --color-atendimento: #60a5fa;
+  --color-conteudo: #f472b6;
+  --color-operacoes: #c084fc;
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background: var(--color-root);
+  color: var(--color-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Efeitos (docs/design/visual-effects.md). Cada um comunica estado. ---- */
+
+/* P0 Agent glow: respira só quando o agente trabalha */
+@keyframes agent-breathe {
+  0%, 100% { opacity: 0.15; transform: scale(1); }
+  50% { opacity: 0.25; transform: scale(1.05); }
+}
+.agent-glow { opacity: 0.05; pointer-events: none; }
+.agent-glow[data-status="working"] { animation: agent-breathe 3s ease-in-out infinite; }
+.agent-glow[data-status="error"] { animation: agent-breathe 1.5s ease-in-out infinite; }
+
+/* P0 Status transitions */
+.status-transition {
+  transition: background-color 300ms ease-out, border-color 300ms ease-out, opacity 300ms ease-out,
+    transform 200ms ease-out;
+}
+@keyframes task-complete {
+  0% { background: var(--color-elevated); }
+  30% { background: rgb(168 85 247 / 0.08); }
+  100% { background: var(--color-surface); opacity: 0.6; }
+}
+.task-row[data-completing] { animation: task-complete 500ms ease-out forwards; }
+@keyframes task-error {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-3px); }
+  40% { transform: translateX(3px); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(1px); }
+}
+.task-row[data-error] { animation: task-error 400ms ease-out; }
+
+/* P0 Button feedback */
+.btn { transition: transform 150ms var(--ease-out-expo), background-color 200ms ease-out, opacity 200ms; }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* P1 Approval pulse: varredura mais rápida quanto mais tempo a aprovação espera */
+@keyframes approval-sweep {
+  0% { transform: translateX(-100%); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateX(100%); opacity: 0; }
+}
+.approval-banner { position: relative; overflow: hidden; }
+.approval-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-approval), transparent);
+  animation: approval-sweep 4s ease-in-out infinite;
+}
+.approval-banner[data-urgency="medium"]::before { animation-duration: 3s; }
+.approval-banner[data-urgency="high"]::before { animation-duration: 2s; }
+
+/* P1 Skeleton */
+@keyframes shimmer { to { background-position: -200% 0; } }
+.skeleton {
+  background: linear-gradient(90deg, var(--color-elevated) 25%, var(--color-hover) 50%, var(--color-elevated) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* P2 Connection flow */
+@keyframes flow-dash { to { stroke-dashoffset: -20; } }
+.connection-active { stroke-dasharray: 6 4; animation: flow-dash 1s linear infinite; }
+
+/* P2 Focus ring */
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

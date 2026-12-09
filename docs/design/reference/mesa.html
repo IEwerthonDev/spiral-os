@@ -1,0 +1,864 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      tailwind = { config: { corePlugins: { preflight: false } } };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter%3Awght%40100..900&family=JetBrains+Mono%3Awght%40100..800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *, ::before, ::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body style="background-color: #0B0A10">
+    <div
+      data-pencil-name="Mesa do Agente"
+      class="box-border w-[1440px] h-[900px] flex flex-col gap-0 justify-start items-start bg-[#0B0A10] overflow-hidden"
+    >
+      <div
+        data-pencil-name="Top Bar"
+        class="[box-sizing:content-box] w-[1440px] h-[47.5px] shrink-0 flex flex-row gap-0 p-[0px_32px] justify-start items-center [border-width:0px_0px_1px_0px] [border-style:solid] [border-color:#1E1A28] [margin:0px_0px_-0.5px_0px]"
+      >
+        <div
+          data-pencil-name="Logo"
+          class="box-border w-fit shrink-0 h-fit flex flex-row gap-[7px] justify-start items-center"
+        >
+          <div
+            data-pencil-name="Mark"
+            class="box-border w-[16px] shrink-0 h-[16px] bg-[#A855F7] rounded-[4px]"
+          ></div>
+          <div
+            data-pencil-name="Wordmark"
+            class="text-[13px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-bold text-left [white-space:nowrap]"
+          >
+            Spiral OS
+          </div>
+        </div>
+        <div
+          data-pencil-name="S1"
+          class="box-border w-[32px] shrink-0 h-[1px] flex flex-row gap-0 justify-start items-start"
+        ></div>
+        <div
+          data-pencil-name="Nav"
+          class="box-border w-fit shrink-0 h-full flex flex-row gap-0 justify-start items-center"
+        >
+          <div
+            data-pencil-name="Tab Home"
+            class="box-border w-fit shrink-0 h-full flex flex-row gap-0 p-[0px_14px] justify-center items-center"
+          >
+            <div
+              data-pencil-name="Home"
+              class="text-[12px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Home
+            </div>
+          </div>
+          <div
+            data-pencil-name="Tab Agentes"
+            class="[box-sizing:content-box] w-[76px] shrink-0 h-[47px] flex flex-row gap-0 p-[0px_14px] justify-center items-center [border-width:0px_0px_2px_0px] [border-style:solid] [border-color:#A855F7] [margin:0px_0px_-1px_0px]"
+          >
+            <div
+              data-pencil-name="Agentes"
+              class="text-[12px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+            >
+              Agentes
+            </div>
+          </div>
+          <div
+            data-pencil-name="Tab Fluxos"
+            class="box-border w-fit shrink-0 h-full flex flex-row gap-0 p-[0px_14px] justify-center items-center"
+          >
+            <div
+              data-pencil-name="Fluxos"
+              class="text-[12px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Fluxos
+            </div>
+          </div>
+          <div
+            data-pencil-name="Tab Config"
+            class="box-border w-fit shrink-0 h-full flex flex-row gap-0 p-[0px_14px] justify-center items-center"
+          >
+            <div
+              data-pencil-name="Config"
+              class="text-[12px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Config
+            </div>
+          </div>
+        </div>
+        <div
+          data-pencil-name="S2"
+          class="box-border [flex:1_1_0] h-[1px] flex flex-row gap-0 justify-start items-start"
+        ></div>
+        <div
+          data-pencil-name="Clock"
+          class="text-[10px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+        >
+          10:42
+        </div>
+      </div>
+      <div
+        data-pencil-name="Agent Hero"
+        class="[box-sizing:content-box] w-[1440px] h-[83.5px] shrink-0 flex flex-row gap-0 p-[20px_32px] justify-start items-center [background-image:linear-gradient(180deg,_#A855F712_0%,_#0B0A10_100%)] bg-no-repeat bg-[length:100%_100%] [border-width:0px_0px_1px_0px] [border-style:solid] [border-color:#1E1A28] [margin:0px_0px_-0.5px_0px]"
+      >
+        <div
+          data-pencil-name="Hero Avatar"
+          class="box-border w-[44px] shrink-0 h-[44px] flex flex-col gap-0 justify-center items-center bg-[#A855F7] rounded-[22px]"
+        >
+          <div
+            data-pencil-name="Hero Init"
+            class="text-[17px]/[normal] box-border text-[#0B0A10] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+          >
+            V
+          </div>
+        </div>
+        <div
+          data-pencil-name="HG1"
+          class="box-border w-[14px] shrink-0 h-[1px] flex flex-row gap-0 justify-start items-start"
+        ></div>
+        <div
+          data-pencil-name="Hero Info"
+          class="box-border w-fit shrink-0 h-fit flex flex-col gap-[2px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Hero Top"
+            class="box-border w-fit h-fit shrink-0 flex flex-row gap-[10px] justify-start items-center"
+          >
+            <div
+              data-pencil-name="Hero Name"
+              class="text-[20px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-bold text-left [white-space:nowrap]"
+            >
+              Vendas
+            </div>
+            <div
+              data-pencil-name="Hero Status"
+              class="box-border w-fit shrink-0 h-fit flex flex-row gap-[6px] justify-start items-center"
+            >
+              <div
+                data-pencil-name="Status Bar"
+                class="box-border w-[2px] shrink-0 h-[10px] bg-[#A855F7] rounded-[1px]"
+              ></div>
+              <div
+                data-pencil-name="Status Text"
+                class="text-[10px]/[normal] box-border text-[#A855F7] font-['JetBrains_Mono',system-ui,sans-serif] font-normal tracking-[0.5px] text-left [white-space:nowrap]"
+              >
+                trabalhando
+              </div>
+            </div>
+          </div>
+          <div
+            data-pencil-name="Hero Model"
+            class="text-[11px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            claude-sonnet · criado há 14 dias
+          </div>
+        </div>
+        <div
+          data-pencil-name="HS"
+          class="box-border [flex:1_1_0] h-[1px] flex flex-row gap-0 justify-start items-start"
+        ></div>
+        <div
+          data-pencil-name="Hero Actions"
+          class="box-border w-fit shrink-0 h-fit flex flex-row gap-[8px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Handoff Btn"
+            class="box-border w-fit shrink-0 h-fit flex flex-row gap-[6px] p-[7px_14px] justify-start items-center bg-[#A855F7] rounded-[5px]"
+          >
+            <svg
+              data-pencil-name="HO Icon"
+              viewBox="0 0 13 13"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="arrow-right-left"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[13px] shrink-0 h-[13px] overflow-visible"
+            >
+              <path
+                d="M8.477 1.117q-.092 .041-.177 .121-.083 .076-.124 .162-.038 .082-.038 .212v.026q0 .117 .025 .184 .026 .063 .172 .219 .088 .104 .466 .469l.727 .74h-3.704q-3.691 0-3.777 .019-.086 .019-.171 .073-.083 .051-.146 .13-.118 .156-.105 .359 .013 .2 .168 .343 .118 .117 .273 .142 .105 .026 3.771 .026h3.678l-.65 .638q-.416 .428-.54 .558-.121 .13-.149 .194-.102 .222-.013 .432 .092 .206 .298 .298 .21 .089 .432-.013 .064-.028 .27-.222 .209-.194 .977-.974 1.143-1.146 1.181-1.229 .041-.085 .041-.228v-.038q.013-.105-.025-.184-.067-.089-.286-.324-.158-.156-.742-.755l-.181-.169q-1.146-1.155-1.232-1.193-.082-.041-.212-.041-.13 0-.207 .025zM4.199 6.513q-.079 .025-.156 .079-.104 .076-.352 .336l-.831 .819q-1.143 1.146-1.184 1.232-.038 .082-.038 .225v.038q-.013 .105 .025 .184 .067 .089 .286 .324 .158 .168 .755 .755l.181 .181q.819 .819 1 .997 .184 .174 .251 .2 .193 .063 .393-.013 .203-.079 .295-.26 .038-.092 .038-.222v-.026q0-.117-.025-.181-.025-.066-.171-.222-.089-.104-.467-.469l-.727-.74h6.63q.648-.013 .832-.025 .13-.013 .181-.054l.025-.026q.197-.13 .229-.342 .031-.216-.092-.404-.124-.19-.356-.215-.105-.026-3.77-.026h-3.666l.651-.638q.415-.428 .536-.558 .124-.13 .152-.194 .089-.209 .01-.416-.076-.209-.283-.301-.066-.038-.177-.045-.112-.006-.175 .007z"
+                fill="#0b0a10"
+              />
+            </svg>
+            <div
+              data-pencil-name="HO Lbl"
+              class="text-[12px]/[normal] box-border text-[#0B0A10] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+            >
+              Fazer handoff
+            </div>
+          </div>
+          <div
+            data-pencil-name="Delegate Btn"
+            class="box-border w-fit shrink-0 h-fit flex flex-row gap-[6px] p-[7px_14px] justify-start items-center bg-[#1B1726] [outline:1px_solid_#2A2537] [outline-offset:-0.5px] rounded-[5px]"
+          >
+            <svg
+              data-pencil-name="Del Icon"
+              viewBox="0 0 13 13"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="forward"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[13px] shrink-0 h-[13px] overflow-visible"
+            >
+              <path
+                d="M7.995 3.263q-.118 .025-.222 .123-.102 .099-.156 .216-.063 .194 0 .387 .026 .067 .168 .216 .146 .149 .807 .826l.936 .936h-4.783q-.571 0-.768 .025-.143 .013-.324 .054l-.013 .013q-.482 .117-.891 .409-.41 .292-.683 .721-.155 .247-.26 .52-.118 .311-.149 .578-.032 .266-.032 .917l.013 .689 .038 .092q.117 .247 .39 .292 .273 .044 .47-.137 .076-.079 .13-.168l.038-.105 .013-.742q0-.597 .019-.74 .019-.143 .098-.339 .105-.273 .318-.492 .215-.222 .476-.346 .26-.124 .571-.149 .181-.026 2.755-.026h2.574l-.936 .936q-.661 .677-.807 .826-.142 .149-.168 .216-.063 .193 .013 .396 .079 .2 .26 .292 .092 .038 .235 .038h.038q.105 .013 .184-.038 .102-.066 .375-.339 .209-.194 .923-.911l.222-.219q.883-.886 1.162-1.171 .283-.286 .308-.337 .025-.079 .025-.222 0-.143-.025-.222-.025-.051-.308-.33-.279-.28-1.162-1.178-1.418-1.415-1.498-1.453-.076-.042-.18-.054-.102-.013-.194 0z"
+                fill="#a8a1ba"
+              />
+            </svg>
+            <div
+              data-pencil-name="Del Lbl"
+              class="text-[12px]/[normal] box-border text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+            >
+              Delegar tarefa
+            </div>
+          </div>
+          <div
+            data-pencil-name="Edit Btn"
+            class="box-border w-fit shrink-0 h-fit flex flex-row gap-[6px] p-[7px_14px] justify-start items-center bg-[#1B1726] [outline:1px_solid_#2A2537] [outline-offset:-0.5px] rounded-[5px]"
+          >
+            <svg
+              data-pencil-name="Edit Icon"
+              viewBox="0 0 13 13"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="settings"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[13px] shrink-0 h-[13px] overflow-visible"
+            >
+              <path
+                d="M6.319 .559q-.028 .012-.143 .025-.301 .054-.593 .222-.292 .168-.473 .403-.184 .222-.27 .432-.082 .206-.146 .53-.028 .168-.067 .266-.038 .099-.123 .185-.083 .082-.194 .142-.111 .058-.228 .083-.181 .025-.454-.079-.184-.077-.315-.102-.126-.029-.336-.029-.26-.012-.416 .029-.508 .102-.873 .448-.361 .345-.504 .822-.143 .472-.013 .964 .156 .572 .676 .987 .168 .146 .245 .283 .079 .136 .079 .33 0 .194-.079 .33-.077 .137-.245 .283-.378 .298-.546 .647-.197 .39-.197 .813 0 .422 .197 .812 .181 .352 .492 .6 .314 .247 .689 .336 .559 .143 1.171-.104 .235-.089 .441-.058 .21 .032 .384 .197 .175 .162 .216 .46 .051 .35 .194 .638 .209 .429 .625 .695 .416 .267 .895 .292 .574 .026 1.06-.279 .489-.305 .708-.838 .079-.209 .117-.476 .042-.266 .156-.409 .117-.143 .273-.222 .289-.131 .638 0 .209 .092 .365 .127 .155 .031 .349 .031 .301 0 .574-.092 .403-.13 .702-.428 .428-.416 .517-.987 .092-.575-.168-1.108-.168-.349-.533-.635-.181-.143-.261-.285-.076-.146-.076-.34 0-.194 .076-.33 .08-.137 .248-.283 .286-.219 .444-.479 .273-.403 .299-.876 .025-.476-.191-.904-.213-.429-.609-.695-.397-.267-.851-.296-.235-.025-.444 .01-.206 .032-.454 .136-.194 .077-.33 .077-.137 0-.295-.077-.156-.079-.273-.222-.114-.143-.156-.409-.038-.267-.117-.476-.168-.403-.514-.695-.343-.292-.784-.384-.08-.026-.295-.038-.213-.013-.264 0zM6.786 1.704q.142 .064 .247 .169 .105 .104 .143 .234 .025 .064 .051 .245 .105 .625 .52 1.041 .34 .352 .819 .482 .118 .038 .187 .045 .073 .006 .27 .006 .232 0 .368-.025 .137-.026 .359-.118 .194-.079 .343-.079 .152 0 .32 .092 .077 .038 .175 .13 .098 .092 .136 .168 .08 .156 .08 .333 0 .175-.08 .331-.038 .092-.092 .152-.05 .057-.168 .146-.714 .574-.714 1.444 0 .87 .714 1.444 .143 .118 .213 .216 .073 .095 .101 .225 .064 .286-.054 .521-.038 .076-.136 .174-.098 .099-.175 .137-.181 .079-.327 .079-.142 0-.358-.086-.213-.085-.375-.117-.162-.032-.384-.019-.39 .013-.701 .156-.429 .209-.695 .568-.267 .355-.346 .838-.026 .193-.051 .257-.038 .13-.143 .234-.105 .105-.235 .169-.076 .041-.123 .047-.045 .007-.175 .007-.13 0-.178-.007-.044-.006-.108-.047-.285-.13-.39-.388-.025-.066-.051-.222-.054-.339-.158-.558-.169-.378-.48-.638-.311-.26-.701-.365-.118-.038-.191-.045-.069-.006-.266-.006-.232 0-.368 .025-.137 .026-.359 .118-.194 .079-.346 .079-.149 0-.317-.079-.076-.038-.175-.137-.098-.098-.136-.174-.118-.235-.054-.521 .028-.13 .098-.225 .073-.098 .216-.216 .558-.444 .689-1.12 .025-.115 .025-.324 0-.209-.025-.324-.131-.663-.676-1.12-.131-.089-.184-.146-.051-.06-.089-.152-.105-.219-.067-.442 .041-.222 .197-.39 .155-.168 .39-.209 .118-.013 .219 .003 .105 .012 .26 .076 .21 .079 .378 .111 .168 .032 .387 .019 .222-.013 .378-.044 .159-.035 .352-.137 .286-.143 .508-.365 .39-.403 .495-1.016 .026-.193 .051-.272 .038-.102 .136-.213 .099-.111 .194-.156 .098-.047 .168-.066 .073-.019 .191-.013 .117 .006 .162 .013 .047 .006 .123 .047zM6.164 4.367q-.835 .143-1.34 .768-.171 .207-.27 .416-.095 .209-.174 .482-.025 .102-.032 .181-.006 .077-.006 .286 0 .26 .025 .403 .026 .143 .105 .352 .155 .442 .492 .781 .339 .337 .781 .492 .209 .079 .352 .105 .143 .025 .403 .025 .26 0 .403-.025 .143-.026 .352-.105 .442-.155 .778-.492 .34-.339 .495-.781 .079-.209 .105-.352 .025-.143 .025-.403 0-.26-.025-.403-.026-.143-.105-.352-.193-.518-.619-.883-.422-.365-.968-.482-.13-.026-.397-.032-.266-.006-.38 .019zM6.773 5.446q.26 .067 .486 .295 .228 .226 .295 .486 .025 .117 .025 .273 0 .156-.025 .26-.067 .273-.283 .495-.212 .219-.498 .299-.105 .025-.273 .025-.168 0-.273-.025-.286-.08-.501-.299-.213-.222-.28-.495-.025-.104-.025-.26 0-.156 .025-.273 .054-.209 .21-.403 .155-.194 .377-.298 .324-.169 .74-.08z"
+                fill="#a8a1ba"
+              />
+            </svg>
+            <div
+              data-pencil-name="Edit Lbl"
+              class="text-[12px]/[normal] box-border text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+            >
+              Editar
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        data-pencil-name="Mesa Body"
+        class="box-border w-full [flex:1_1_0] flex flex-row gap-0 justify-start items-start"
+      >
+        <div
+          data-pencil-name="Col Responsibilities"
+          class="[box-sizing:content-box] w-[299.5px] shrink-0 h-[768px] flex flex-col gap-[16px] p-[16px_20px] justify-start items-start [border-width:0px_1px_0px_0px] [border-style:solid] [border-color:#1E1A28] [margin:0px_-0.5px_0px_0px]"
+        >
+          <div
+            data-pencil-name="Resp Title"
+            class="text-[10px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal tracking-[1px] text-left [white-space:nowrap]"
+          >
+            RESPONSABILIDADES
+          </div>
+          <div
+            data-pencil-name="Resp: Qualificar leads inb"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] justify-start items-center"
+          >
+            <svg
+              data-pencil-name="Check"
+              viewBox="0 0 12 12"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="check"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[12px] shrink-0 h-[12px] overflow-visible"
+            >
+              <path
+                d="M9.841 2.531q-.062 .012-.111 .05-.047 .035-2.637 2.628l-2.593 2.578-1.104-1.104q-1.105-1.102-1.184-1.137-.076-.038-.191-.038-.114 0-.199 .032-.082 .029-.161 .097-.076 .064-.114 .146-.024 .062-.029 .097-.006 .035-.006 .12v.035q-.012 .097 .035 .17 .061 .094 .313 .346 .167 .181 .829 .841l1.284 1.271q.24 .229 .334 .29 .061 .047 .158 .035l.082 .012q.061 0 .12-.023 .073-.062 .275-.247 .205-.187 .686-.653l1.957-1.957q1.787-1.799 2.314-2.326 .528-.53 .554-.589 .035-.073 .035-.205 0-.085-.006-.12-.005-.035-.029-.097-.038-.07-.117-.14-.076-.074-.155-.103-.076-.032-.179-.032-.103 0-.161 .023z"
+                fill="#a855f7"
+              />
+            </svg>
+            <div
+              data-pencil-name="Resp Text"
+              class="text-[12px]/[normal] box-border [flex:1_1_0] text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left"
+            >
+              Qualificar leads inbound
+            </div>
+          </div>
+          <div
+            data-pencil-name="Resp: Enviar propostas com"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] justify-start items-center"
+          >
+            <svg
+              data-pencil-name="Check"
+              viewBox="0 0 12 12"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="check"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[12px] shrink-0 h-[12px] overflow-visible"
+            >
+              <path
+                d="M9.841 2.531q-.062 .012-.111 .05-.047 .035-2.637 2.628l-2.593 2.578-1.104-1.104q-1.105-1.102-1.184-1.137-.076-.038-.191-.038-.114 0-.199 .032-.082 .029-.161 .097-.076 .064-.114 .146-.024 .062-.029 .097-.006 .035-.006 .12v.035q-.012 .097 .035 .17 .061 .094 .313 .346 .167 .181 .829 .841l1.284 1.271q.24 .229 .334 .29 .061 .047 .158 .035l.082 .012q.061 0 .12-.023 .073-.062 .275-.247 .205-.187 .686-.653l1.957-1.957q1.787-1.799 2.314-2.326 .528-.53 .554-.589 .035-.073 .035-.205 0-.085-.006-.12-.005-.035-.029-.097-.038-.07-.117-.14-.076-.074-.155-.103-.076-.032-.179-.032-.103 0-.161 .023z"
+                fill="#a855f7"
+              />
+            </svg>
+            <div
+              data-pencil-name="Resp Text"
+              class="text-[12px]/[normal] box-border [flex:1_1_0] text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left"
+            >
+              Enviar propostas comerciais
+            </div>
+          </div>
+          <div
+            data-pencil-name="Resp: Fazer follow-up de o"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] justify-start items-center"
+          >
+            <svg
+              data-pencil-name="Check"
+              viewBox="0 0 12 12"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="check"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[12px] shrink-0 h-[12px] overflow-visible"
+            >
+              <path
+                d="M9.841 2.531q-.062 .012-.111 .05-.047 .035-2.637 2.628l-2.593 2.578-1.104-1.104q-1.105-1.102-1.184-1.137-.076-.038-.191-.038-.114 0-.199 .032-.082 .029-.161 .097-.076 .064-.114 .146-.024 .062-.029 .097-.006 .035-.006 .12v.035q-.012 .097 .035 .17 .061 .094 .313 .346 .167 .181 .829 .841l1.284 1.271q.24 .229 .334 .29 .061 .047 .158 .035l.082 .012q.061 0 .12-.023 .073-.062 .275-.247 .205-.187 .686-.653l1.957-1.957q1.787-1.799 2.314-2.326 .528-.53 .554-.589 .035-.073 .035-.205 0-.085-.006-.12-.005-.035-.029-.097-.038-.07-.117-.14-.076-.074-.155-.103-.076-.032-.179-.032-.103 0-.161 .023z"
+                fill="#a855f7"
+              />
+            </svg>
+            <div
+              data-pencil-name="Resp Text"
+              class="text-[12px]/[normal] box-border [flex:1_1_0] text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left"
+            >
+              Fazer follow-up de oportunidades
+            </div>
+          </div>
+          <div
+            data-pencil-name="Resp: Agendar calls de dis"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] justify-start items-center"
+          >
+            <svg
+              data-pencil-name="Check"
+              viewBox="0 0 12 12"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="check"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[12px] shrink-0 h-[12px] overflow-visible"
+            >
+              <path
+                d="M9.841 2.531q-.062 .012-.111 .05-.047 .035-2.637 2.628l-2.593 2.578-1.104-1.104q-1.105-1.102-1.184-1.137-.076-.038-.191-.038-.114 0-.199 .032-.082 .029-.161 .097-.076 .064-.114 .146-.024 .062-.029 .097-.006 .035-.006 .12v.035q-.012 .097 .035 .17 .061 .094 .313 .346 .167 .181 .829 .841l1.284 1.271q.24 .229 .334 .29 .061 .047 .158 .035l.082 .012q.061 0 .12-.023 .073-.062 .275-.247 .205-.187 .686-.653l1.957-1.957q1.787-1.799 2.314-2.326 .528-.53 .554-.589 .035-.073 .035-.205 0-.085-.006-.12-.005-.035-.029-.097-.038-.07-.117-.14-.076-.074-.155-.103-.076-.032-.179-.032-.103 0-.161 .023z"
+                fill="#a855f7"
+              />
+            </svg>
+            <div
+              data-pencil-name="Resp Text"
+              class="text-[12px]/[normal] box-border [flex:1_1_0] text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left"
+            >
+              Agendar calls de discovery
+            </div>
+          </div>
+          <div
+            data-pencil-name="RG"
+            class="box-border w-[1px] h-[8px] shrink-0 flex flex-row gap-0 justify-start items-start"
+          ></div>
+          <div
+            data-pencil-name="Perm Title"
+            class="text-[10px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal tracking-[1px] text-left [white-space:nowrap]"
+          >
+            PRECISA DE APROVAÇÃO
+          </div>
+          <div
+            data-pencil-name="Perm: Enviar e-mails em ma"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] justify-start items-center"
+          >
+            <svg
+              data-pencil-name="Shield"
+              viewBox="0 0 12 12"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="shield-alert"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[12px] shrink-0 h-[12px] overflow-visible"
+            >
+              <path
+                d="M5.868 .516q-.299 .023-.589 .263-.442 .361-.858 .601-.413 .24-.87 .407-.264 .097-.504 .147-.24 .046-.574 .07-.205 .012-.314 .061-.167 .059-.325 .191-.155 .132-.226 .299l-.011 .026q-.062 .108-.074 .19-.011 .132-.023 .516v1.526q0 1.931 .012 2.11 .12 1.418 .949 2.473 .12 .143 .372 .395 .252 .252 .419 .384 .791 .636 1.957 1.093 .396 .155 .563 .205 .205 .047 .372 .011 .143-.023 .457-.131 1.163-.446 1.954-1.032 .325-.228 .612-.518 1.178-1.175 1.321-2.892 .012-.202 .012-2.109 0-1.91-.023-2.019-.062-.275-.273-.483-.208-.211-.472-.273-.084-.023-.325-.035-.419-.023-.826-.155-.697-.229-1.333-.662-.228-.155-.551-.419-.36-.287-.829-.24zM6.24 1.667q.551 .445 1.14 .744 1.043 .53 1.931 .589h.181l-.011 3.697q0 .287-.024 .431-.193 1.151-.978 1.951-.786 .797-2.286 1.348l-.181 .073-.156-.047q-1.992-.732-2.771-1.91-.41-.612-.542-1.403-.023-.156-.023-.431l-.012-3.709h.167q.744-.047 1.585-.413 .841-.366 1.573-.967 .144-.12 .167-.12 .023 0 .24 .167zM5.915 3.516q-.082 .011-.149 .044-.065 .029-.132 .108-.065 .076-.097 .144-.029 .064-.029 .219v2.113l.035 .073q.038 .058 .108 .132 .074 .07 .138 .108 .067 .035 .211 .035 .144 0 .208-.035 .067-.038 .138-.108 .073-.074 .111-.132l.035-.073v-2.004q0-.229-.017-.293-.018-.068-.068-.138l-.011-.012q-.085-.108-.211-.155-.126-.05-.27-.026zM5.868 7.523q-.179 .05-.275 .194-.097 .143-.085 .319 .012 .173 .132 .305 .073 .07 .132 .108 .181 .082 .36 .03 .179-.056 .287-.211 .108-.156 .073-.349-.012-.094-.044-.152-.029-.062-.102-.121-.071-.061-.138-.096-.064-.038-.167-.044-.1-.006-.173 .017z"
+                fill="#fbbf24"
+              />
+            </svg>
+            <div
+              data-pencil-name="Perm Text"
+              class="text-[12px]/[normal] box-border [flex:1_1_0] text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left"
+            >
+              Enviar e-mails em massa
+            </div>
+          </div>
+          <div
+            data-pencil-name="Perm: Descontos acima de 1"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] justify-start items-center"
+          >
+            <svg
+              data-pencil-name="Shield"
+              viewBox="0 0 12 12"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="shield-alert"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[12px] shrink-0 h-[12px] overflow-visible"
+            >
+              <path
+                d="M5.868 .516q-.299 .023-.589 .263-.442 .361-.858 .601-.413 .24-.87 .407-.264 .097-.504 .147-.24 .046-.574 .07-.205 .012-.314 .061-.167 .059-.325 .191-.155 .132-.226 .299l-.011 .026q-.062 .108-.074 .19-.011 .132-.023 .516v1.526q0 1.931 .012 2.11 .12 1.418 .949 2.473 .12 .143 .372 .395 .252 .252 .419 .384 .791 .636 1.957 1.093 .396 .155 .563 .205 .205 .047 .372 .011 .143-.023 .457-.131 1.163-.446 1.954-1.032 .325-.228 .612-.518 1.178-1.175 1.321-2.892 .012-.202 .012-2.109 0-1.91-.023-2.019-.062-.275-.273-.483-.208-.211-.472-.273-.084-.023-.325-.035-.419-.023-.826-.155-.697-.229-1.333-.662-.228-.155-.551-.419-.36-.287-.829-.24zM6.24 1.667q.551 .445 1.14 .744 1.043 .53 1.931 .589h.181l-.011 3.697q0 .287-.024 .431-.193 1.151-.978 1.951-.786 .797-2.286 1.348l-.181 .073-.156-.047q-1.992-.732-2.771-1.91-.41-.612-.542-1.403-.023-.156-.023-.431l-.012-3.709h.167q.744-.047 1.585-.413 .841-.366 1.573-.967 .144-.12 .167-.12 .023 0 .24 .167zM5.915 3.516q-.082 .011-.149 .044-.065 .029-.132 .108-.065 .076-.097 .144-.029 .064-.029 .219v2.113l.035 .073q.038 .058 .108 .132 .074 .07 .138 .108 .067 .035 .211 .035 .144 0 .208-.035 .067-.038 .138-.108 .073-.074 .111-.132l.035-.073v-2.004q0-.229-.017-.293-.018-.068-.068-.138l-.011-.012q-.085-.108-.211-.155-.126-.05-.27-.026zM5.868 7.523q-.179 .05-.275 .194-.097 .143-.085 .319 .012 .173 .132 .305 .073 .07 .132 .108 .181 .082 .36 .03 .179-.056 .287-.211 .108-.156 .073-.349-.012-.094-.044-.152-.029-.062-.102-.121-.071-.061-.138-.096-.064-.038-.167-.044-.1-.006-.173 .017z"
+                fill="#fbbf24"
+              />
+            </svg>
+            <div
+              data-pencil-name="Perm Text"
+              class="text-[12px]/[normal] box-border [flex:1_1_0] text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left"
+            >
+              Descontos acima de 15%
+            </div>
+          </div>
+          <div
+            data-pencil-name="Perm: Alterar termos de co"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] justify-start items-center"
+          >
+            <svg
+              data-pencil-name="Shield"
+              viewBox="0 0 12 12"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="shield-alert"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[12px] shrink-0 h-[12px] overflow-visible"
+            >
+              <path
+                d="M5.868 .516q-.299 .023-.589 .263-.442 .361-.858 .601-.413 .24-.87 .407-.264 .097-.504 .147-.24 .046-.574 .07-.205 .012-.314 .061-.167 .059-.325 .191-.155 .132-.226 .299l-.011 .026q-.062 .108-.074 .19-.011 .132-.023 .516v1.526q0 1.931 .012 2.11 .12 1.418 .949 2.473 .12 .143 .372 .395 .252 .252 .419 .384 .791 .636 1.957 1.093 .396 .155 .563 .205 .205 .047 .372 .011 .143-.023 .457-.131 1.163-.446 1.954-1.032 .325-.228 .612-.518 1.178-1.175 1.321-2.892 .012-.202 .012-2.109 0-1.91-.023-2.019-.062-.275-.273-.483-.208-.211-.472-.273-.084-.023-.325-.035-.419-.023-.826-.155-.697-.229-1.333-.662-.228-.155-.551-.419-.36-.287-.829-.24zM6.24 1.667q.551 .445 1.14 .744 1.043 .53 1.931 .589h.181l-.011 3.697q0 .287-.024 .431-.193 1.151-.978 1.951-.786 .797-2.286 1.348l-.181 .073-.156-.047q-1.992-.732-2.771-1.91-.41-.612-.542-1.403-.023-.156-.023-.431l-.012-3.709h.167q.744-.047 1.585-.413 .841-.366 1.573-.967 .144-.12 .167-.12 .023 0 .24 .167zM5.915 3.516q-.082 .011-.149 .044-.065 .029-.132 .108-.065 .076-.097 .144-.029 .064-.029 .219v2.113l.035 .073q.038 .058 .108 .132 .074 .07 .138 .108 .067 .035 .211 .035 .144 0 .208-.035 .067-.038 .138-.108 .073-.074 .111-.132l.035-.073v-2.004q0-.229-.017-.293-.018-.068-.068-.138l-.011-.012q-.085-.108-.211-.155-.126-.05-.27-.026zM5.868 7.523q-.179 .05-.275 .194-.097 .143-.085 .319 .012 .173 .132 .305 .073 .07 .132 .108 .181 .082 .36 .03 .179-.056 .287-.211 .108-.156 .073-.349-.012-.094-.044-.152-.029-.062-.102-.121-.071-.061-.138-.096-.064-.038-.167-.044-.1-.006-.173 .017z"
+                fill="#fbbf24"
+              />
+            </svg>
+            <div
+              data-pencil-name="Perm Text"
+              class="text-[12px]/[normal] box-border [flex:1_1_0] text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left"
+            >
+              Alterar termos de contrato
+            </div>
+          </div>
+        </div>
+        <div
+          data-pencil-name="Col Tasks"
+          class="[box-sizing:content-box] [flex:1_1_0] h-[768px] flex flex-col gap-[8px] p-[16px_20px] justify-start items-start [border-width:0px_1px_0px_0px] [border-style:solid] [border-color:#1E1A28] [margin:0px_-0.5px_0px_0px] w-[799.5px]"
+        >
+          <div
+            data-pencil-name="Task Header"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] justify-start items-center"
+          >
+            <div
+              data-pencil-name="Tasks Title"
+              class="text-[10px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal tracking-[1px] text-left [white-space:nowrap]"
+            >
+              TAREFAS ATIVAS
+            </div>
+            <div
+              data-pencil-name="TF"
+              class="box-border [flex:1_1_0] h-[1px] flex flex-row gap-0 justify-start items-start"
+            ></div>
+            <div
+              data-pencil-name="Tasks Count"
+              class="text-[10px]/[normal] box-border text-[#A855F7] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              7
+            </div>
+          </div>
+          <div
+            data-pencil-name="Task: Qualificando lead da A"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] p-[6px_8px] justify-start items-center bg-[#1B1726] rounded-[4px]"
+          >
+            <div
+              data-pencil-name="TDot"
+              class="box-border w-[2px] shrink-0 h-[12px] bg-[#A855F7] rounded-[1px]"
+            ></div>
+            <div
+              data-pencil-name="TTitle"
+              class="text-[12px]/[normal] box-border [flex:1_1_0] text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-medium text-left"
+            >
+              Qualificando lead da Acme Corp
+            </div>
+            <div
+              data-pencil-name="TStatus"
+              class="box-border w-fit shrink-0 h-fit flex flex-row gap-[6px] justify-start items-center"
+            >
+              <div
+                data-pencil-name="Status Bar"
+                class="box-border w-[2px] shrink-0 h-[10px] bg-[#A855F7] rounded-[1px]"
+              ></div>
+              <div
+                data-pencil-name="Status Text"
+                class="text-[10px]/[normal] box-border text-[#A855F7] font-['JetBrains_Mono',system-ui,sans-serif] font-normal tracking-[0.5px] text-left [white-space:nowrap]"
+              >
+                trabalhando
+              </div>
+            </div>
+            <div
+              data-pencil-name="TTime"
+              class="text-[10px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              12min
+            </div>
+          </div>
+          <div
+            data-pencil-name="Task: Enviar proposta comerc"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] p-[6px_8px] justify-start items-center bg-[#1A1030] rounded-[4px]"
+          >
+            <div
+              data-pencil-name="TDot"
+              class="box-border w-[2px] shrink-0 h-[12px] bg-[#FBBF24] rounded-[1px]"
+            ></div>
+            <div
+              data-pencil-name="TTitle"
+              class="text-[12px]/[normal] box-border [flex:1_1_0] text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-medium text-left"
+            >
+              Enviar proposta comercial Betaworks
+            </div>
+            <div
+              data-pencil-name="TStatus"
+              class="box-border w-fit shrink-0 h-fit flex flex-row gap-[6px] justify-start items-center"
+            >
+              <div
+                data-pencil-name="Status Bar"
+                class="box-border w-[2px] shrink-0 h-[10px] bg-[#FBBF24] rounded-[1px]"
+              ></div>
+              <div
+                data-pencil-name="Status Text"
+                class="text-[10px]/[normal] box-border text-[#FBBF24] font-['JetBrains_Mono',system-ui,sans-serif] font-normal tracking-[0.5px] text-left [white-space:nowrap]"
+              >
+                aguardando
+              </div>
+            </div>
+            <div
+              data-pencil-name="TTime"
+              class="text-[10px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              22min
+            </div>
+          </div>
+          <div
+            data-pencil-name="Task: Follow-up com leads de"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] p-[6px_8px] justify-start items-center bg-[#00000000] rounded-[4px]"
+          >
+            <div
+              data-pencil-name="TDot"
+              class="box-border w-[2px] shrink-0 h-[12px] opacity-[0.3] bg-[#655E76] rounded-[1px]"
+            ></div>
+            <div
+              data-pencil-name="TTitle"
+              class="text-[12px]/[normal] box-border [flex:1_1_0] text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left"
+            >
+              Follow-up com leads de Fevereiro
+            </div>
+            <div
+              data-pencil-name="TStatus"
+              class="box-border w-fit shrink-0 h-fit flex flex-row gap-[6px] justify-start items-center"
+            >
+              <div
+                data-pencil-name="Status Bar"
+                class="box-border w-[2px] shrink-0 h-[10px] bg-[#655E76] rounded-[1px]"
+              ></div>
+              <div
+                data-pencil-name="Status Text"
+                class="text-[10px]/[normal] box-border text-[#655E76] font-['JetBrains_Mono',system-ui,sans-serif] font-normal tracking-[0.5px] text-left [white-space:nowrap]"
+              >
+                ocioso
+              </div>
+            </div>
+          </div>
+          <div
+            data-pencil-name="Task: Responder leads do for"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] p-[6px_8px] justify-start items-center bg-[#00000000] rounded-[4px]"
+          >
+            <div
+              data-pencil-name="TDot"
+              class="box-border w-[2px] shrink-0 h-[12px] opacity-[0.3] bg-[#655E76] rounded-[1px]"
+            ></div>
+            <div
+              data-pencil-name="TTitle"
+              class="text-[12px]/[normal] box-border [flex:1_1_0] text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left"
+            >
+              Responder leads do formulário
+            </div>
+            <div
+              data-pencil-name="TStatus"
+              class="box-border w-fit shrink-0 h-fit flex flex-row gap-[6px] justify-start items-center"
+            >
+              <div
+                data-pencil-name="Status Bar"
+                class="box-border w-[2px] shrink-0 h-[10px] bg-[#655E76] rounded-[1px]"
+              ></div>
+              <div
+                data-pencil-name="Status Text"
+                class="text-[10px]/[normal] box-border text-[#655E76] font-['JetBrains_Mono',system-ui,sans-serif] font-normal tracking-[0.5px] text-left [white-space:nowrap]"
+              >
+                ocioso
+              </div>
+            </div>
+          </div>
+          <div
+            data-pencil-name="Task: Preparar deck de venda"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] p-[6px_8px] justify-start items-center bg-[#00000000] rounded-[4px]"
+          >
+            <div
+              data-pencil-name="TDot"
+              class="box-border w-[2px] shrink-0 h-[12px] opacity-[0.3] bg-[#655E76] rounded-[1px]"
+            ></div>
+            <div
+              data-pencil-name="TTitle"
+              class="text-[12px]/[normal] box-border [flex:1_1_0] text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left"
+            >
+              Preparar deck de vendas Q2
+            </div>
+            <div
+              data-pencil-name="TStatus"
+              class="box-border w-fit shrink-0 h-fit flex flex-row gap-[6px] justify-start items-center"
+            >
+              <div
+                data-pencil-name="Status Bar"
+                class="box-border w-[2px] shrink-0 h-[10px] bg-[#655E76] rounded-[1px]"
+              ></div>
+              <div
+                data-pencil-name="Status Text"
+                class="text-[10px]/[normal] box-border text-[#655E76] font-['JetBrains_Mono',system-ui,sans-serif] font-normal tracking-[0.5px] text-left [white-space:nowrap]"
+              >
+                ocioso
+              </div>
+            </div>
+          </div>
+          <div
+            data-pencil-name="Task: Atualizar pipeline no "
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] p-[6px_8px] justify-start items-center bg-[#00000000] rounded-[4px]"
+          >
+            <div
+              data-pencil-name="TDot"
+              class="box-border w-[2px] shrink-0 h-[12px] opacity-[0.3] bg-[#655E76] rounded-[1px]"
+            ></div>
+            <div
+              data-pencil-name="TTitle"
+              class="text-[12px]/[normal] box-border [flex:1_1_0] text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left"
+            >
+              Atualizar pipeline no CRM
+            </div>
+            <div
+              data-pencil-name="TStatus"
+              class="box-border w-fit shrink-0 h-fit flex flex-row gap-[6px] justify-start items-center"
+            >
+              <div
+                data-pencil-name="Status Bar"
+                class="box-border w-[2px] shrink-0 h-[10px] bg-[#655E76] rounded-[1px]"
+              ></div>
+              <div
+                data-pencil-name="Status Text"
+                class="text-[10px]/[normal] box-border text-[#655E76] font-['JetBrains_Mono',system-ui,sans-serif] font-normal tracking-[0.5px] text-left [white-space:nowrap]"
+              >
+                ocioso
+              </div>
+            </div>
+          </div>
+          <div
+            data-pencil-name="Task: Enviar relatório de ve"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] p-[6px_8px] justify-start items-center bg-[#00000000] rounded-[4px]"
+          >
+            <div
+              data-pencil-name="TDot"
+              class="box-border w-[2px] shrink-0 h-[12px] opacity-[0.3] bg-[#655E76] rounded-[1px]"
+            ></div>
+            <div
+              data-pencil-name="TTitle"
+              class="text-[12px]/[normal] box-border [flex:1_1_0] text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left"
+            >
+              Enviar relatório de vendas semanal
+            </div>
+            <div
+              data-pencil-name="TStatus"
+              class="box-border w-fit shrink-0 h-fit flex flex-row gap-[6px] justify-start items-center"
+            >
+              <div
+                data-pencil-name="Status Bar"
+                class="box-border w-[2px] shrink-0 h-[10px] bg-[#655E76] rounded-[1px]"
+              ></div>
+              <div
+                data-pencil-name="Status Text"
+                class="text-[10px]/[normal] box-border text-[#655E76] font-['JetBrains_Mono',system-ui,sans-serif] font-normal tracking-[0.5px] text-left [white-space:nowrap]"
+              >
+                ocioso
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          data-pencil-name="Col History"
+          class="box-border w-[340px] shrink-0 h-full flex flex-col gap-[6px] p-[16px_20px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="History Title"
+            class="text-[10px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal tracking-[1px] text-left [white-space:nowrap]"
+          >
+            ATIVIDADE RECENTE
+          </div>
+          <div
+            data-pencil-name="Hist: Qualificou lead Acme"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] p-[4px_0px] justify-start items-start"
+          >
+            <div
+              data-pencil-name="HTime"
+              class="text-[10px]/[normal] box-border w-[36px] shrink-0 text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left"
+            >
+              10:42
+            </div>
+            <div
+              data-pencil-name="HDot"
+              class="box-border w-[2px] shrink-0 h-[10px] bg-[#A855F7] rounded-[1px]"
+            ></div>
+            <div
+              data-pencil-name="HAction"
+              class="text-[11px]/[15px] box-border [flex:1_1_0] text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left"
+            >
+              Qualificou lead Acme Corp como quente
+            </div>
+          </div>
+          <div
+            data-pencil-name="Hist: Handoff para Operaçõ"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] p-[4px_0px] justify-start items-start"
+          >
+            <div
+              data-pencil-name="HTime"
+              class="text-[10px]/[normal] box-border w-[36px] shrink-0 text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left"
+            >
+              10:38
+            </div>
+            <div
+              data-pencil-name="HDot"
+              class="box-border w-[2px] shrink-0 h-[10px] bg-[#60A5FA] rounded-[1px]"
+            ></div>
+            <div
+              data-pencil-name="HAction"
+              class="text-[11px]/[15px] box-border [flex:1_1_0] text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left"
+            >
+              Handoff para Operações — proposta aprovada
+            </div>
+          </div>
+          <div
+            data-pencil-name="Hist: Aguardando aprovação"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] p-[4px_0px] justify-start items-start"
+          >
+            <div
+              data-pencil-name="HTime"
+              class="text-[10px]/[normal] box-border w-[36px] shrink-0 text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left"
+            >
+              10:30
+            </div>
+            <div
+              data-pencil-name="HDot"
+              class="box-border w-[2px] shrink-0 h-[10px] bg-[#FBBF24] rounded-[1px]"
+            ></div>
+            <div
+              data-pencil-name="HAction"
+              class="text-[11px]/[15px] box-border [flex:1_1_0] text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left"
+            >
+              Aguardando aprovação — follow-up 12 leads
+            </div>
+          </div>
+          <div
+            data-pencil-name="Hist: Enviou proposta para"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] p-[4px_0px] justify-start items-start"
+          >
+            <div
+              data-pencil-name="HTime"
+              class="text-[10px]/[normal] box-border w-[36px] shrink-0 text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left"
+            >
+              10:15
+            </div>
+            <div
+              data-pencil-name="HDot"
+              class="box-border w-[2px] shrink-0 h-[10px] bg-[#A855F7] rounded-[1px]"
+            ></div>
+            <div
+              data-pencil-name="HAction"
+              class="text-[11px]/[15px] box-border [flex:1_1_0] text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left"
+            >
+              Enviou proposta para Betaworks
+            </div>
+          </div>
+          <div
+            data-pencil-name="Hist: Recebeu handoff de C"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] p-[4px_0px] justify-start items-start"
+          >
+            <div
+              data-pencil-name="HTime"
+              class="text-[10px]/[normal] box-border w-[36px] shrink-0 text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left"
+            >
+              09:55
+            </div>
+            <div
+              data-pencil-name="HDot"
+              class="box-border w-[2px] shrink-0 h-[10px] bg-[#60A5FA] rounded-[1px]"
+            ></div>
+            <div
+              data-pencil-name="HAction"
+              class="text-[11px]/[15px] box-border [flex:1_1_0] text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left"
+            >
+              Recebeu handoff de Conteúdo — case study
+            </div>
+          </div>
+          <div
+            data-pencil-name="Hist: Concluiu qualificaçã"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] p-[4px_0px] justify-start items-start"
+          >
+            <div
+              data-pencil-name="HTime"
+              class="text-[10px]/[normal] box-border w-[36px] shrink-0 text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left"
+            >
+              09:40
+            </div>
+            <div
+              data-pencil-name="HDot"
+              class="box-border w-[2px] shrink-0 h-[10px] bg-[#A855F7] rounded-[1px]"
+            ></div>
+            <div
+              data-pencil-name="HAction"
+              class="text-[11px]/[15px] box-border [flex:1_1_0] text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left"
+            >
+              Concluiu qualificação de 3 leads
+            </div>
+          </div>
+          <div
+            data-pencil-name="Hist: Iniciou sessão"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] p-[4px_0px] justify-start items-start"
+          >
+            <div
+              data-pencil-name="HTime"
+              class="text-[10px]/[normal] box-border w-[36px] shrink-0 text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left"
+            >
+              09:12
+            </div>
+            <div
+              data-pencil-name="HDot"
+              class="box-border w-[2px] shrink-0 h-[10px] bg-[#655E76] rounded-[1px]"
+            ></div>
+            <div
+              data-pencil-name="HAction"
+              class="text-[11px]/[15px] box-border [flex:1_1_0] text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left"
+            >
+              Iniciou sessão
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

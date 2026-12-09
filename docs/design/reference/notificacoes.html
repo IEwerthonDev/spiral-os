@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      tailwind = { config: { corePlugins: { preflight: false } } };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter%3Awght%40100..900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *, ::before, ::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body style="background-color: #0B0A10">
+    <div
+      data-pencil-name="Notificações"
+      class="box-border w-[1440px] h-[900px] flex flex-col gap-0 justify-start items-start bg-[#0B0A10] overflow-hidden"
+    >
+      <div
+        data-pencil-name="Top Bar"
+        class="[box-sizing:content-box] w-[1440px] h-[47.5px] shrink-0 flex flex-row gap-0 p-[0px_32px] justify-start items-center [border-width:0px_0px_1px_0px] [border-style:solid] [border-color:#1E1A28] [margin:0px_0px_-0.5px_0px]"
+      >
+        <div
+          data-pencil-name="Logo"
+          class="box-border w-fit shrink-0 h-fit flex flex-row gap-[7px] justify-start items-center"
+        >
+          <div
+            data-pencil-name="Mark"
+            class="box-border w-[16px] shrink-0 h-[16px] bg-[#A855F7] rounded-[4px]"
+          ></div>
+          <div
+            data-pencil-name="Wordmark"
+            class="text-[13px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-bold text-left [white-space:nowrap]"
+          >
+            Spiral OS
+          </div>
+        </div>
+        <div
+          data-pencil-name="S1"
+          class="box-border w-[32px] shrink-0 h-[1px] flex flex-row gap-0 justify-start items-start"
+        ></div>
+        <div
+          data-pencil-name="Nav"
+          class="box-border w-fit shrink-0 h-full flex flex-row gap-0 justify-start items-center"
+        >
+          <div
+            data-pencil-name="Tab Home"
+            class="box-border w-fit shrink-0 h-full flex flex-row gap-0 p-[0px_14px] justify-center items-center"
+          >
+            <div
+              data-pencil-name="Home"
+              class="text-[12px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Home
+            </div>
+          </div>
+          <div
+            data-pencil-name="Tab Agentes"
+            class="box-border w-fit shrink-0 h-full flex flex-row gap-0 p-[0px_14px] justify-center items-center"
+          >
+            <div
+              data-pencil-name="Agentes"
+              class="text-[12px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Agentes
+            </div>
+          </div>
+          <div
+            data-pencil-name="Tab Mapa"
+            class="box-border w-fit shrink-0 h-full flex flex-row gap-0 p-[0px_14px] justify-center items-center"
+          >
+            <div
+              data-pencil-name="Mapa"
+              class="text-[12px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Mapa
+            </div>
+          </div>
+          <div
+            data-pencil-name="Tab Fluxos"
+            class="box-border w-fit shrink-0 h-full flex flex-row gap-0 p-[0px_14px] justify-center items-center"
+          >
+            <div
+              data-pencil-name="Fluxos"
+              class="text-[12px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Fluxos
+            </div>
+          </div>
+          <div
+            data-pencil-name="Tab Config"
+            class="[box-sizing:content-box] w-[67px] shrink-0 h-[47px] flex flex-row gap-0 p-[0px_14px] justify-center items-center [border-width:0px_0px_2px_0px] [border-style:solid] [border-color:#A855F7] [margin:0px_0px_-1px_0px]"
+          >
+            <div
+              data-pencil-name="Config"
+              class="text-[12px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+            >
+              Config
+            </div>
+          </div>
+        </div>
+        <div
+          data-pencil-name="S2"
+          class="box-border [flex:1_1_0] h-[1px] flex flex-row gap-0 justify-start items-start"
+        ></div>
+        <div
+          data-pencil-name="Clock"
+          class="text-[10px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+        >
+          10:42
+        </div>
+      </div>
+      <div
+        data-pencil-name="Body"
+        class="box-border w-full [flex:1_1_0] flex flex-row gap-0 justify-start items-start"
+      >
+        <div
+          data-pencil-name="Settings Nav"
+          class="[box-sizing:content-box] w-[219.5px] shrink-0 h-[852px] flex flex-col gap-[2px] p-[16px_12px] justify-start items-start [border-width:0px_1px_0px_0px] [border-style:solid] [border-color:#1E1A28] [margin:0px_-0.5px_0px_0px]"
+        >
+          <div
+            data-pencil-name="SN: Modelos"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] p-[7px_10px] justify-start items-center bg-[#00000000] rounded-[4px]"
+          >
+            <svg
+              data-pencil-name="SNI"
+              viewBox="0 0 14 14"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="cpu"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[14px] shrink-0 h-[14px] overflow-visible"
+            >
+              <path
+                d="M3.975 .602q-.126 .013-.246 .105-.116 .089-.174 .216-.028 .072-.034 .137-.007 .061-.021 .328v.362h-.041q-.085 0-.253 .027-.167 .028-.253 .058-.294 .11-.547 .308-.249 .195-.403 .448-.099 .181-.178 .427-.075 .243-.075 .397v.085h-.362q-.267 .014-.332 .02-.061 .007-.14 .045-.075 .034-.154 .106-.075 .068-.119 .137-.082 .167-.048 .365 .034 .195 .154 .315 .119 .119 .252 .154 .134 .034 .455 .034h.294v1.75h-.379q-.264 0-.329 .007-.061 .006-.119 .034-.222 .113-.301 .338-.075 .222 .007 .434 .058 .096 .14 .181 .085 .082 .185 .127 .068 .014 .136 .02 .072 .007 .311 .007h.349v1.75h-.349q-.266 .014-.331 .021-.062 .007-.133 .034-.236 .113-.322 .352-.082 .236 .028 .461 .044 .069 .119 .141 .079 .068 .154 .105 .079 .035 .14 .042 .065 .006 .332 .02h.362v.085q0 .069 .041 .25 .085 .448 .366 .786 .28 .335 .7 .503 .11 .041 .284 .085 .178 .041 .274 .041h.085v.362q.014 .267 .021 .332 .006 .061 .041 .14 .037 .075 .105 .154 .072 .075 .154 .119 .154 .082 .349 .048 .198-.034 .318-.154 .119-.119 .154-.252 .034-.134 .034-.455v-.294h1.75v.349q0 .311 .027 .417 .027 .102 .127 .215 .181 .181 .42 .181 .239 0 .42-.181 .1-.113 .127-.215 .027-.106 .027-.417v-.349h1.75v.294q0 .321 .034 .455 .035 .133 .154 .252 .12 .12 .315 .154 .198 .034 .352-.048 .082-.044 .15-.119 .072-.079 .106-.154 .038-.079 .045-.14 .006-.065 .02-.332v-.362h.085q.096 0 .271-.041 .177-.044 .287-.085 .42-.168 .7-.503 .281-.338 .38-.786 .027-.181 .027-.25v-.085h.362q.267-.014 .328-.02 .065-.007 .141-.042 .078-.037 .153-.105 .079-.072 .113-.141 .038-.071 .051-.181 .042-.198-.051-.365-.089-.168-.283-.267-.072-.027-.137-.034-.062-.007-.328-.021h-.349v-1.75h.349q.311 0 .413-.027 .106-.027 .219-.127 .181-.181 .181-.42 0-.239-.167-.407-.072-.068-.151-.109-.075-.045-.14-.051-.061-.007-.325-.007h-.379v-1.75h.294q.321 0 .455-.034 .133-.035 .253-.154 .119-.12 .153-.315 .035-.198-.048-.352-.044-.082-.123-.15-.075-.072-.153-.106-.076-.038-.141-.045-.061-.006-.328-.02h-.362v-.085q0-.154-.079-.397-.075-.246-.174-.427-.154-.253-.407-.448-.249-.198-.543-.308-.086-.03-.253-.058-.167-.027-.253-.027h-.041v-.349q0-.239-.007-.307-.007-.072-.034-.127-.058-.154-.198-.266-.14-.113-.349-.113-.208 0-.372 .133-.161 .133-.188 .342-.028 .099-.028 .393v.294h-1.75v-.349q0-.311-.02-.413-.021-.106-.134-.219-.211-.222-.519-.167-.181 .027-.321 .167-.113 .113-.134 .219-.02 .102-.02 .413v.349h-1.75v-.294q0-.294-.028-.393-.041-.236-.232-.369-.188-.133-.441-.092zM10.753 2.98q.181 .086 .267 .267l.054 .086v7.334l-.054 .086q-.1 .181-.267 .28l-.085 .041h-7.335l-.086-.041q-.167-.099-.267-.28l-.054-.086v-7.334l.054-.086q.127-.236 .366-.308 .041-.013 3.681-.013h3.641zM5.124 4.088q-.223 .027-.376 .113-.24 .112-.4 .307-.161 .195-.233 .448-.013 .085-.027 .379v1.665 1.665q.014 .294 .027 .379 .086 .308 .308 .533 .225 .222 .533 .308 .086 .013 .379 .027h1.665 1.665q.311-.014 .379-.027 .308-.086 .53-.308 .225-.225 .311-.533 .013-.068 .027-.379v-1.665-1.665q-.014-.311-.027-.379-.086-.308-.318-.53-.229-.225-.523-.311-.068-.013-.393-.027h-1.566q-1.835-.014-1.961 .014zM8.75 7v1.75h-3.5v-3.5h3.5z"
+                fill="#655e76"
+              />
+            </svg>
+            <div
+              data-pencil-name="SNL"
+              class="text-[12px]/[normal] box-border text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Modelos
+            </div>
+          </div>
+          <div
+            data-pencil-name="SN: Permissões globais"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] p-[7px_10px] justify-start items-center bg-[#00000000] rounded-[4px]"
+          >
+            <svg
+              data-pencil-name="SNI"
+              viewBox="0 0 14 14"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="shield"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[14px] shrink-0 h-[14px] overflow-visible"
+            >
+              <path
+                d="M6.846 .602q-.348 .027-.687 .307-.516 .421-1.001 .701-.482 .28-1.015 .475-.308 .113-.588 .171-.281 .055-.67 .082-.239 .014-.366 .072-.195 .068-.379 .222-.181 .154-.264 .348l-.013 .031q-.072 .127-.086 .222-.013 .154-.027 .602v1.781q0 2.252 .014 2.461 .14 1.654 1.107 2.884 .14 .168 .434 .462 .294 .294 .489 .448 .923 .741 2.283 1.275 .462 .181 .656 .239 .24 .054 .435 .013 .167-.027 .533-.153 1.357-.52 2.28-1.203 .379-.267 .714-.605 1.374-1.371 1.541-3.374 .014-.236 .014-2.461 0-2.228-.027-2.355-.072-.321-.318-.564-.243-.246-.55-.318-.1-.027-.38-.041-.489-.027-.964-.181-.813-.267-1.555-.772-.267-.182-.642-.489-.421-.335-.968-.28zM7.28 1.945q.643 .519 1.33 .868 1.217 .619 2.252 .687h.212l-.013 4.313q0 .335-.028 .503-.225 1.343-1.141 2.276-.916 .93-2.666 1.573l-.212 .085-.181-.055q-2.325-.854-3.234-2.228-.478-.715-.632-1.637-.028-.182-.028-.503l-.013-4.327h.195q.868-.055 1.849-.482 .981-.427 1.835-1.128 .168-.14 .195-.14 .027 0 .28 .195z"
+                fill="#655e76"
+              />
+            </svg>
+            <div
+              data-pencil-name="SNL"
+              class="text-[12px]/[normal] box-border text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Permissões globais
+            </div>
+          </div>
+          <div
+            data-pencil-name="SN: Integrações"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] p-[7px_10px] justify-start items-center bg-[#00000000] rounded-[4px]"
+          >
+            <svg
+              data-pencil-name="SNI"
+              viewBox="0 0 14 14"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="plug"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[14px] shrink-0 h-[14px] overflow-visible"
+            >
+              <path
+                d="M5.151 .602q-.096 .013-.174 .051-.076 .034-.154 .126-.075 .089-.113 .168-.034 .075-.034 .283v2.844l-.393 .014q-.322 0-.448 .02-.126 .021-.273 .1-.147 .075-.301 .229-.154 .153-.222 .28v.031q-.072 .123-.086 .208-.027 .113-.027 .407v1.104q0 1.374 .027 1.541 .154 .968 .841 1.651 .434 .434 .967 .633 .308 .123 .578 .167 .273 .041 .707 .041h.38v2.297q0 .181 .034 .267 .038 .082 .12 .167 .085 .082 .188 .133 .106 .048 .232 .048 .126 0 .229-.048 .106-.051 .188-.133 .085-.085 .12-.167 .037-.086 .037-.267v-2.297h.38q.43 0 .704-.041 .273-.044 .581-.167 .533-.199 .967-.633 .687-.683 .841-1.651 .027-.167 .027-1.541v-1.104q0-.294-.027-.407-.014-.085-.086-.208v-.018q-.068-.14-.222-.293-.154-.154-.3-.229-.147-.079-.274-.1-.126-.02-.448-.02l-.393-.014v-2.844q0-.208-.037-.283-.035-.079-.113-.168-.075-.092-.157-.136-.113-.055-.267-.055-.154 0-.267 .055-.082 .044-.16 .136-.075 .089-.113 .168-.034 .075-.034 .283v2.844h-2.352v-2.813q0-.239-.027-.294-.072-.198-.253-.301-.181-.105-.393-.064zM9.926 6.385q0 1.135-.028 1.329-.027 .349-.167 .643-.167 .325-.448 .564-.28 .236-.646 .349l-.154 .054h-2.966l-.154-.054q-.366-.113-.646-.349-.28-.239-.448-.564-.14-.294-.167-.629-.028-.181-.028-1.33v-1.148h5.852z"
+                fill="#655e76"
+              />
+            </svg>
+            <div
+              data-pencil-name="SNL"
+              class="text-[12px]/[normal] box-border text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Integrações
+            </div>
+          </div>
+          <div
+            data-pencil-name="SN: Notificações"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] p-[7px_10px] justify-start items-center bg-[#1A1030] rounded-[4px]"
+          >
+            <svg
+              data-pencil-name="SNI"
+              viewBox="0 0 14 14"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="bell"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[14px] shrink-0 h-[14px] overflow-visible"
+            >
+              <path
+                d="M6.761 .602q-.629 .027-1.224 .252-.595 .223-1.083 .629-.633 .506-1.033 1.227-.396 .722-.482 1.518-.013 .167-.034 .701-.02 .529-.058 .868-.034 .335-.13 .683-.099 .435-.28 .787-.14 .307-.294 .519-.154 .209-.506 .585-.222 .253-.307 .386-.082 .133-.127 .314-.041 .14-.027 .325 .013 .181 .054 .308 .171 .461 .605 .67l.041 .027q.1 .058 .281 .072 .236 .013 1.049 .027h7.588q.813-.014 1.049-.027 .181-.014 .281-.072l.041-.027q.434-.209 .605-.67 .041-.127 .054-.308 .014-.185-.027-.325-.045-.181-.13-.321-.082-.14-.304-.379-.352-.376-.506-.585-.154-.212-.294-.519-.167-.335-.267-.698-.095-.365-.14-.728-.041-.365-.068-.912-.014-.728-.086-1.05-.208-1.08-.936-1.903-.728-.828-1.764-1.18-.741-.235-1.541-.194zM7.448 1.791q.461 .072 .882 .284 .42 .208 .741 .557 .462 .461 .674 1.063 .095 .253 .13 .492 .037 .236 .051 .742 .013 .588 .068 1.015 .058 .427 .157 .848 .168 .683 .469 1.216 .3 .534 .847 1.121l.195 .195h-9.324l.195-.195q.547-.587 .847-1.121 .301-.533 .469-1.216 .099-.421 .153-.848 .059-.427 .079-1.015 .021-.588 .068-.875 .052-.287 .212-.636 .161-.352 .462-.687 .301-.338 .636-.547 .605-.366 1.333-.42 .082-.014 .311 0 .232 .013 .345 .027zM5.811 11.689q-.226 .086-.332 .281-.103 .195-.048 .42 .014 .086 .12 .246 .106 .161 .219 .274 .502 .502 1.23 .502 .728 0 1.231-.502 .112-.113 .218-.274 .106-.16 .12-.246 .055-.195-.038-.383-.089-.191-.27-.29-.085-.041-.253-.041-.112 0-.153 .013-.041 .014-.113 .041-.099 .059-.181 .158-.113 .154-.178 .208-.062 .055-.147 .099-.082 .041-.236 .041-.154 0-.239-.041-.082-.044-.147-.099-.062-.054-.175-.208-.153-.199-.434-.212-.14 0-.194 .013z"
+                fill="#a855f7"
+              />
+            </svg>
+            <div
+              data-pencil-name="SNL"
+              class="text-[12px]/[normal] box-border text-[#A855F7] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+            >
+              Notificações
+            </div>
+          </div>
+          <div
+            data-pencil-name="SN: Dados e storage"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] p-[7px_10px] justify-start items-center bg-[#00000000] rounded-[4px]"
+          >
+            <svg
+              data-pencil-name="SNI"
+              viewBox="0 0 14 14"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="database"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[14px] shrink-0 h-[14px] overflow-visible"
+            >
+              <path
+                d="M6.498 .602q-.981 .027-1.877 .167-.895 .14-1.582 .379-1.597 .561-1.836 1.47-.027 .099-.027 .701v3.681 3.681q0 .602 .027 .701 .212 .813 1.484 1.343 .868 .352 2.085 .533 1.22 .181 2.522 .154 1.33-.027 2.505-.253 .869-.167 1.518-.441 .653-.273 1.015-.615 .366-.342 .465-.721 .027-.099 .027-.687v-3.695-3.695q0-.588-.027-.687-.198-.769-1.374-1.285-1.176-.52-3.107-.69-.294-.028-.701-.041l-.516-.014q-.14 0-.601 .014zM7.643 1.764q2.061 .099 3.277 .615 .308 .14 .523 .294 .219 .154 .205 .253 .014 .027-.071 .113-.263 .28-.957 .526-.694 .243-1.631 .383-.533 .072-.892 .092-.355 .021-1.097 .021-.742 0-1.101-.021-.355-.02-.888-.092-.81-.113-1.443-.315-.629-.201-.963-.441-.1-.071-.178-.153-.075-.086-.075-.113 0-.099 .181-.239 .618-.476 2.064-.732 1.449-.26 3.046-.191zM2.731 4.563q.868 .366 2.126 .547 1.234 .167 2.563 .14 1.371-.041 2.533-.294 .882-.181 1.624-.519l.099-.042-.014 2.632-.041 .058q-.058 .069-.219 .182-.16 .112-.328 .194-.923 .448-2.532 .626-1.61 .174-3.179-.01-.728-.082-1.374-.243-.643-.161-1.056-.362-.414-.205-.54-.373l-.055-.072-.014-2.632zM2.758 8.665q1.162 .464 2.981 .618 .338 .041 1.261 .041 .923 0 1.261-.041 1.538-.14 2.601-.478 .434-.154 .728-.294l.086-.041v2.618l-.055 .072q-.167 .236-.735 .475-.567 .236-1.309 .376-1.22 .239-2.577 .239-1.357 0-2.577-.239-.742-.14-1.309-.376-.568-.239-.735-.475l-.055-.072v-2.618l.113 .054q.096 .059 .321 .141z"
+                fill="#655e76"
+              />
+            </svg>
+            <div
+              data-pencil-name="SNL"
+              class="text-[12px]/[normal] box-border text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Dados e storage
+            </div>
+          </div>
+          <div
+            data-pencil-name="SN: API"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] p-[7px_10px] justify-start items-center bg-[#00000000] rounded-[4px]"
+          >
+            <svg
+              data-pencil-name="SNI"
+              viewBox="0 0 14 14"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="code"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[14px] shrink-0 h-[14px] overflow-visible"
+            >
+              <path
+                d="M4.481 2.953q-.072 .014-.15 .072-.076 .055-1.867 1.846l-1.428 1.442q-.322 .338-.393 .448-.055 .085-.055 .198v.082q0 .113 .055 .198 .085 .123 .406 .462l1.47 1.469q1.316 1.316 1.589 1.583 .274 .267 .346 .294 .208 .068 .423-.014 .219-.085 .318-.28 .041-.099 .041-.239v-.055q.014-.113-.041-.185-.071-.109-.352-.403l-2.854-2.871 2.854-2.871q.281-.294 .352-.403 .055-.072 .041-.185v-.055q0-.14-.044-.229-.041-.092-.133-.174-.089-.085-.182-.12-.088-.037-.208-.037-.12 0-.188 .027zM9.129 2.953q-.099 .045-.191 .13-.089 .082-.133 .174-.041 .089-.041 .229v.055q-.014 .113 .041 .185 .072 .109 .352 .403l2.854 2.871-2.854 2.871q-.28 .294-.352 .403-.055 .072-.041 .185v.055q0 .14 .041 .239 .099 .195 .314 .28 .219 .082 .427 .014 .072-.027 .346-.294 .273-.267 1.589-1.583l1.47-1.469q.321-.339 .406-.462 .055-.085 .055-.198v-.082q0-.113-.055-.198-.085-.123-.406-.462l-1.456-1.456q-1.108-1.117-1.487-1.48-.376-.365-.431-.396-.085-.041-.225-.041-.141 0-.223 .027z"
+                fill="#655e76"
+              />
+            </svg>
+            <div
+              data-pencil-name="SNL"
+              class="text-[12px]/[normal] box-border text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              API
+            </div>
+          </div>
+        </div>
+        <div
+          data-pencil-name="Content"
+          class="box-border [flex:1_1_0] h-full flex flex-col gap-[16px] p-[24px_32px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Page Title"
+            class="text-[18px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-bold text-left [white-space:nowrap]"
+          >
+            Notificações
+          </div>
+          <div
+            data-pencil-name="Page Desc"
+            class="text-[12px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            Como e quando o Spiral OS avisa você sobre o que seus agentes estão fazendo.
+          </div>
+          <div
+            data-pencil-name="Settings List"
+            class="box-border w-full h-fit shrink-0 flex flex-col gap-0 justify-start items-start bg-[#13111C] [outline:1px_solid_#2A2537] [outline-offset:-0.5px] rounded-[6px]"
+          >
+            <div
+              data-pencil-name="Notif: Aprovações pendentes"
+              class="[box-sizing:content-box] w-[1156px] h-[52.5px] shrink-0 flex flex-row gap-0 p-[12px_16px] justify-start items-center [border-width:0px_0px_1px_0px] [border-style:solid] [border-color:#1E1A28] [margin:0px_0px_-0.5px_0px]"
+            >
+              <div
+                data-pencil-name="NInfo"
+                class="box-border [flex:1_1_0] h-fit flex flex-col gap-[1px] justify-start items-start"
+              >
+                <div
+                  data-pencil-name="NRow"
+                  class="box-border w-fit h-fit shrink-0 flex flex-row gap-[6px] justify-start items-center"
+                >
+                  <div
+                    data-pencil-name="NLabel"
+                    class="text-[12px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+                  >
+                    Aprovações pendentes
+                  </div>
+                  <div
+                    data-pencil-name="Crit Badge"
+                    class="box-border w-fit shrink-0 h-fit opacity-[0.15] flex flex-row gap-0 p-[1px_5px] justify-start items-start bg-[#F43F5E] rounded-[3px]"
+                  >
+                    <div
+                      data-pencil-name="Crit Lbl"
+                      class="text-[8px]/[normal] box-border text-[#F43F5E] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+                    >
+                      CRÍTICO
+                    </div>
+                  </div>
+                </div>
+                <div
+                  data-pencil-name="NDesc"
+                  class="text-[11px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                >
+                  Quando um agente precisa da sua decisão
+                </div>
+              </div>
+              <div
+                data-pencil-name="NVal"
+                class="box-border w-fit shrink-0 h-fit flex flex-row gap-[4px] p-[5px_10px] justify-start items-center bg-[#1B1726] [outline:1px_solid_#2A2537] [outline-offset:-0.5px] rounded-[4px]"
+              >
+                <div
+                  data-pencil-name="NV Text"
+                  class="text-[10px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                >
+                  Imediato
+                </div>
+                <svg
+                  data-pencil-name="NV Arrow"
+                  viewBox="0 0 12 12"
+                  preserveAspectRatio="xMidYMid meet"
+                  data-icon-name="chevron-down"
+                  data-icon-set="lucide"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="box-border w-[12px] shrink-0 h-[12px] overflow-visible"
+                >
+                  <path
+                    d="M2.868 4.02q-.217 .073-.325 .263-.035 .073-.035 .217 0 .144 .041 .223 .044 .076 1.597 1.631 1.555 1.553 1.631 1.597 .079 .041 .223 .041 .144 0 .22-.041 .079-.044 1.632-1.597 1.555-1.555 1.596-1.631 .044-.079 .044-.223 0-.144-.035-.217-.085-.143-.24-.228-.05-.024-.085-.035-.035-.012-.132-.012-.097 0-.132 .012-.035 .011-.096 .035-.085 .049-1.427 1.394l-1.345 1.342-2.423-2.411q-.266-.252-.36-.325-.073-.047-.17-.047h-.024q-.12 0-.155 .012z"
+                    fill="#655e76"
+                  />
+                </svg>
+              </div>
+            </div>
+            <div
+              data-pencil-name="Notif: Erros de agente"
+              class="[box-sizing:content-box] w-[1156px] h-[52.5px] shrink-0 flex flex-row gap-0 p-[12px_16px] justify-start items-center [border-width:0px_0px_1px_0px] [border-style:solid] [border-color:#1E1A28] [margin:0px_0px_-0.5px_0px]"
+            >
+              <div
+                data-pencil-name="NInfo"
+                class="box-border [flex:1_1_0] h-fit flex flex-col gap-[1px] justify-start items-start"
+              >
+                <div
+                  data-pencil-name="NRow"
+                  class="box-border w-fit h-fit shrink-0 flex flex-row gap-[6px] justify-start items-center"
+                >
+                  <div
+                    data-pencil-name="NLabel"
+                    class="text-[12px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+                  >
+                    Erros de agente
+                  </div>
+                  <div
+                    data-pencil-name="Crit Badge"
+                    class="box-border w-fit shrink-0 h-fit opacity-[0.15] flex flex-row gap-0 p-[1px_5px] justify-start items-start bg-[#F43F5E] rounded-[3px]"
+                  >
+                    <div
+                      data-pencil-name="Crit Lbl"
+                      class="text-[8px]/[normal] box-border text-[#F43F5E] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+                    >
+                      CRÍTICO
+                    </div>
+                  </div>
+                </div>
+                <div
+                  data-pencil-name="NDesc"
+                  class="text-[11px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                >
+                  Quando um agente para com erro
+                </div>
+              </div>
+              <div
+                data-pencil-name="NVal"
+                class="box-border w-fit shrink-0 h-fit flex flex-row gap-[4px] p-[5px_10px] justify-start items-center bg-[#1B1726] [outline:1px_solid_#2A2537] [outline-offset:-0.5px] rounded-[4px]"
+              >
+                <div
+                  data-pencil-name="NV Text"
+                  class="text-[10px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                >
+                  Imediato
+                </div>
+                <svg
+                  data-pencil-name="NV Arrow"
+                  viewBox="0 0 12 12"
+                  preserveAspectRatio="xMidYMid meet"
+                  data-icon-name="chevron-down"
+                  data-icon-set="lucide"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="box-border w-[12px] shrink-0 h-[12px] overflow-visible"
+                >
+                  <path
+                    d="M2.868 4.02q-.217 .073-.325 .263-.035 .073-.035 .217 0 .144 .041 .223 .044 .076 1.597 1.631 1.555 1.553 1.631 1.597 .079 .041 .223 .041 .144 0 .22-.041 .079-.044 1.632-1.597 1.555-1.555 1.596-1.631 .044-.079 .044-.223 0-.144-.035-.217-.085-.143-.24-.228-.05-.024-.085-.035-.035-.012-.132-.012-.097 0-.132 .012-.035 .011-.096 .035-.085 .049-1.427 1.394l-1.345 1.342-2.423-2.411q-.266-.252-.36-.325-.073-.047-.17-.047h-.024q-.12 0-.155 .012z"
+                    fill="#655e76"
+                  />
+                </svg>
+              </div>
+            </div>
+            <div
+              data-pencil-name="Notif: Handoffs completados"
+              class="[box-sizing:content-box] w-[1156px] h-[52.5px] shrink-0 flex flex-row gap-0 p-[12px_16px] justify-start items-center [border-width:0px_0px_1px_0px] [border-style:solid] [border-color:#1E1A28] [margin:0px_0px_-0.5px_0px]"
+            >
+              <div
+                data-pencil-name="NInfo"
+                class="box-border [flex:1_1_0] h-fit flex flex-col gap-[1px] justify-start items-start"
+              >
+                <div
+                  data-pencil-name="NRow"
+                  class="box-border w-fit h-fit shrink-0 flex flex-row gap-[6px] justify-start items-center"
+                >
+                  <div
+                    data-pencil-name="NLabel"
+                    class="text-[12px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+                  >
+                    Handoffs completados
+                  </div>
+                </div>
+                <div
+                  data-pencil-name="NDesc"
+                  class="text-[11px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                >
+                  Quando uma tarefa muda de agente
+                </div>
+              </div>
+              <div
+                data-pencil-name="NVal"
+                class="box-border w-fit shrink-0 h-fit flex flex-row gap-[4px] p-[5px_10px] justify-start items-center bg-[#1B1726] [outline:1px_solid_#2A2537] [outline-offset:-0.5px] rounded-[4px]"
+              >
+                <div
+                  data-pencil-name="NV Text"
+                  class="text-[10px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                >
+                  A cada 15min
+                </div>
+                <svg
+                  data-pencil-name="NV Arrow"
+                  viewBox="0 0 12 12"
+                  preserveAspectRatio="xMidYMid meet"
+                  data-icon-name="chevron-down"
+                  data-icon-set="lucide"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="box-border w-[12px] shrink-0 h-[12px] overflow-visible"
+                >
+                  <path
+                    d="M2.868 4.02q-.217 .073-.325 .263-.035 .073-.035 .217 0 .144 .041 .223 .044 .076 1.597 1.631 1.555 1.553 1.631 1.597 .079 .041 .223 .041 .144 0 .22-.041 .079-.044 1.632-1.597 1.555-1.555 1.596-1.631 .044-.079 .044-.223 0-.144-.035-.217-.085-.143-.24-.228-.05-.024-.085-.035-.035-.012-.132-.012-.097 0-.132 .012-.035 .011-.096 .035-.085 .049-1.427 1.394l-1.345 1.342-2.423-2.411q-.266-.252-.36-.325-.073-.047-.17-.047h-.024q-.12 0-.155 .012z"
+                    fill="#655e76"
+                  />
+                </svg>
+              </div>
+            </div>
+            <div
+              data-pencil-name="Notif: Tarefas concluídas"
+              class="[box-sizing:content-box] w-[1156px] h-[52.5px] shrink-0 flex flex-row gap-0 p-[12px_16px] justify-start items-center [border-width:0px_0px_1px_0px] [border-style:solid] [border-color:#1E1A28] [margin:0px_0px_-0.5px_0px]"
+            >
+              <div
+                data-pencil-name="NInfo"
+                class="box-border [flex:1_1_0] h-fit flex flex-col gap-[1px] justify-start items-start"
+              >
+                <div
+                  data-pencil-name="NRow"
+                  class="box-border w-fit h-fit shrink-0 flex flex-row gap-[6px] justify-start items-center"
+                >
+                  <div
+                    data-pencil-name="NLabel"
+                    class="text-[12px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+                  >
+                    Tarefas concluídas
+                  </div>
+                </div>
+                <div
+                  data-pencil-name="NDesc"
+                  class="text-[11px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                >
+                  Quando um agente termina uma tarefa
+                </div>
+              </div>
+              <div
+                data-pencil-name="NVal"
+                class="box-border w-fit shrink-0 h-fit flex flex-row gap-[4px] p-[5px_10px] justify-start items-center bg-[#1B1726] [outline:1px_solid_#2A2537] [outline-offset:-0.5px] rounded-[4px]"
+              >
+                <div
+                  data-pencil-name="NV Text"
+                  class="text-[10px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                >
+                  Resumo diário
+                </div>
+                <svg
+                  data-pencil-name="NV Arrow"
+                  viewBox="0 0 12 12"
+                  preserveAspectRatio="xMidYMid meet"
+                  data-icon-name="chevron-down"
+                  data-icon-set="lucide"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="box-border w-[12px] shrink-0 h-[12px] overflow-visible"
+                >
+                  <path
+                    d="M2.868 4.02q-.217 .073-.325 .263-.035 .073-.035 .217 0 .144 .041 .223 .044 .076 1.597 1.631 1.555 1.553 1.631 1.597 .079 .041 .223 .041 .144 0 .22-.041 .079-.044 1.632-1.597 1.555-1.555 1.596-1.631 .044-.079 .044-.223 0-.144-.035-.217-.085-.143-.24-.228-.05-.024-.085-.035-.035-.012-.132-.012-.097 0-.132 .012-.035 .011-.096 .035-.085 .049-1.427 1.394l-1.345 1.342-2.423-2.411q-.266-.252-.36-.325-.073-.047-.17-.047h-.024q-.12 0-.155 .012z"
+                    fill="#655e76"
+                  />
+                </svg>
+              </div>
+            </div>
+            <div
+              data-pencil-name="Notif: Relatórios automáticos"
+              class="box-border w-full h-fit shrink-0 flex flex-row gap-0 p-[12px_16px] justify-start items-center"
+            >
+              <div
+                data-pencil-name="NInfo"
+                class="box-border [flex:1_1_0] h-fit flex flex-col gap-[1px] justify-start items-start"
+              >
+                <div
+                  data-pencil-name="NRow"
+                  class="box-border w-fit h-fit shrink-0 flex flex-row gap-[6px] justify-start items-center"
+                >
+                  <div
+                    data-pencil-name="NLabel"
+                    class="text-[12px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+                  >
+                    Relatórios automáticos
+                  </div>
+                </div>
+                <div
+                  data-pencil-name="NDesc"
+                  class="text-[11px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                >
+                  Resumo do que o time fez no dia
+                </div>
+              </div>
+              <div
+                data-pencil-name="NVal"
+                class="box-border w-fit shrink-0 h-fit flex flex-row gap-[4px] p-[5px_10px] justify-start items-center bg-[#1B1726] [outline:1px_solid_#2A2537] [outline-offset:-0.5px] rounded-[4px]"
+              >
+                <div
+                  data-pencil-name="NV Text"
+                  class="text-[10px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                >
+                  18:00
+                </div>
+                <svg
+                  data-pencil-name="NV Arrow"
+                  viewBox="0 0 12 12"
+                  preserveAspectRatio="xMidYMid meet"
+                  data-icon-name="chevron-down"
+                  data-icon-set="lucide"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="box-border w-[12px] shrink-0 h-[12px] overflow-visible"
+                >
+                  <path
+                    d="M2.868 4.02q-.217 .073-.325 .263-.035 .073-.035 .217 0 .144 .041 .223 .044 .076 1.597 1.631 1.555 1.553 1.631 1.597 .079 .041 .223 .041 .144 0 .22-.041 .079-.044 1.632-1.597 1.555-1.555 1.596-1.631 .044-.079 .044-.223 0-.144-.035-.217-.085-.143-.24-.228-.05-.024-.085-.035-.035-.012-.132-.012-.097 0-.132 .012-.035 .011-.096 .035-.085 .049-1.427 1.394l-1.345 1.342-2.423-2.411q-.266-.252-.36-.325-.073-.047-.17-.047h-.024q-.12 0-.155 .012z"
+                    fill="#655e76"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

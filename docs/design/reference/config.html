@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      tailwind = { config: { corePlugins: { preflight: false } } };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter%3Awght%40100..900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *, ::before, ::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body style="background-color: #0B0A10">
+    <div
+      data-pencil-name="Configurações"
+      class="box-border w-[1440px] h-[900px] flex flex-col gap-0 justify-start items-start bg-[#0B0A10] overflow-hidden"
+    >
+      <div
+        data-pencil-name="Top Bar"
+        class="[box-sizing:content-box] w-[1440px] h-[47.5px] shrink-0 flex flex-row gap-0 p-[0px_32px] justify-start items-center [border-width:0px_0px_1px_0px] [border-style:solid] [border-color:#1E1A28] [margin:0px_0px_-0.5px_0px]"
+      >
+        <div
+          data-pencil-name="Logo"
+          class="box-border w-fit shrink-0 h-fit flex flex-row gap-[7px] justify-start items-center"
+        >
+          <div
+            data-pencil-name="Mark"
+            class="box-border w-[16px] shrink-0 h-[16px] bg-[#A855F7] rounded-[4px]"
+          ></div>
+          <div
+            data-pencil-name="Wordmark"
+            class="text-[13px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-bold text-left [white-space:nowrap]"
+          >
+            Spiral OS
+          </div>
+        </div>
+        <div
+          data-pencil-name="S1"
+          class="box-border w-[32px] shrink-0 h-[1px] flex flex-row gap-0 justify-start items-start"
+        ></div>
+        <div
+          data-pencil-name="Nav"
+          class="box-border w-fit shrink-0 h-full flex flex-row gap-0 justify-start items-center"
+        >
+          <div
+            data-pencil-name="Tab Home"
+            class="box-border w-fit shrink-0 h-full flex flex-row gap-0 p-[0px_14px] justify-center items-center"
+          >
+            <div
+              data-pencil-name="Home"
+              class="text-[12px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Home
+            </div>
+          </div>
+          <div
+            data-pencil-name="Tab Agentes"
+            class="box-border w-fit shrink-0 h-full flex flex-row gap-0 p-[0px_14px] justify-center items-center"
+          >
+            <div
+              data-pencil-name="Agentes"
+              class="text-[12px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Agentes
+            </div>
+          </div>
+          <div
+            data-pencil-name="Tab Fluxos"
+            class="box-border w-fit shrink-0 h-full flex flex-row gap-0 p-[0px_14px] justify-center items-center"
+          >
+            <div
+              data-pencil-name="Fluxos"
+              class="text-[12px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Fluxos
+            </div>
+          </div>
+          <div
+            data-pencil-name="Tab Config"
+            class="[box-sizing:content-box] w-[67px] shrink-0 h-[47px] flex flex-row gap-0 p-[0px_14px] justify-center items-center [border-width:0px_0px_2px_0px] [border-style:solid] [border-color:#A855F7] [margin:0px_0px_-1px_0px]"
+          >
+            <div
+              data-pencil-name="Config"
+              class="text-[12px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+            >
+              Config
+            </div>
+          </div>
+        </div>
+        <div
+          data-pencil-name="S2"
+          class="box-border [flex:1_1_0] h-[1px] flex flex-row gap-0 justify-start items-start"
+        ></div>
+        <div
+          data-pencil-name="Clock"
+          class="text-[10px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+        >
+          10:42
+        </div>
+      </div>
+      <div
+        data-pencil-name="Config Body"
+        class="box-border w-full [flex:1_1_0] flex flex-row gap-0 justify-start items-start"
+      >
+        <div
+          data-pencil-name="Settings Nav"
+          class="[box-sizing:content-box] w-[219.5px] shrink-0 h-[852px] flex flex-col gap-[2px] p-[16px_12px] justify-start items-start [border-width:0px_1px_0px_0px] [border-style:solid] [border-color:#1E1A28] [margin:0px_-0.5px_0px_0px]"
+        >
+          <div
+            data-pencil-name="SN: Modelos"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] p-[7px_10px] justify-start items-center bg-[#1A1030] rounded-[4px]"
+          >
+            <svg
+              data-pencil-name="SNI"
+              viewBox="0 0 14 14"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="cpu"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[14px] shrink-0 h-[14px] overflow-visible"
+            >
+              <path
+                d="M3.975 .602q-.126 .013-.246 .105-.116 .089-.174 .216-.028 .072-.034 .137-.007 .061-.021 .328v.362h-.041q-.085 0-.253 .027-.167 .028-.253 .058-.294 .11-.547 .308-.249 .195-.403 .448-.099 .181-.178 .427-.075 .243-.075 .397v.085h-.362q-.267 .014-.332 .02-.061 .007-.14 .045-.075 .034-.154 .106-.075 .068-.119 .137-.082 .167-.048 .365 .034 .195 .154 .315 .119 .119 .252 .154 .134 .034 .455 .034h.294v1.75h-.379q-.264 0-.329 .007-.061 .006-.119 .034-.222 .113-.301 .338-.075 .222 .007 .434 .058 .096 .14 .181 .085 .082 .185 .127 .068 .014 .136 .02 .072 .007 .311 .007h.349v1.75h-.349q-.266 .014-.331 .021-.062 .007-.133 .034-.236 .113-.322 .352-.082 .236 .028 .461 .044 .069 .119 .141 .079 .068 .154 .105 .079 .035 .14 .042 .065 .006 .332 .02h.362v.085q0 .069 .041 .25 .085 .448 .366 .786 .28 .335 .7 .503 .11 .041 .284 .085 .178 .041 .274 .041h.085v.362q.014 .267 .021 .332 .006 .061 .041 .14 .037 .075 .105 .154 .072 .075 .154 .119 .154 .082 .349 .048 .198-.034 .318-.154 .119-.119 .154-.252 .034-.134 .034-.455v-.294h1.75v.349q0 .311 .027 .417 .027 .102 .127 .215 .181 .181 .42 .181 .239 0 .42-.181 .1-.113 .127-.215 .027-.106 .027-.417v-.349h1.75v.294q0 .321 .034 .455 .035 .133 .154 .252 .12 .12 .315 .154 .198 .034 .352-.048 .082-.044 .15-.119 .072-.079 .106-.154 .038-.079 .045-.14 .006-.065 .02-.332v-.362h.085q.096 0 .271-.041 .177-.044 .287-.085 .42-.168 .7-.503 .281-.338 .38-.786 .027-.181 .027-.25v-.085h.362q.267-.014 .328-.02 .065-.007 .141-.042 .078-.037 .153-.105 .079-.072 .113-.141 .038-.071 .051-.181 .042-.198-.051-.365-.089-.168-.283-.267-.072-.027-.137-.034-.062-.007-.328-.021h-.349v-1.75h.349q.311 0 .413-.027 .106-.027 .219-.127 .181-.181 .181-.42 0-.239-.167-.407-.072-.068-.151-.109-.075-.045-.14-.051-.061-.007-.325-.007h-.379v-1.75h.294q.321 0 .455-.034 .133-.035 .253-.154 .119-.12 .153-.315 .035-.198-.048-.352-.044-.082-.123-.15-.075-.072-.153-.106-.076-.038-.141-.045-.061-.006-.328-.02h-.362v-.085q0-.154-.079-.397-.075-.246-.174-.427-.154-.253-.407-.448-.249-.198-.543-.308-.086-.03-.253-.058-.167-.027-.253-.027h-.041v-.349q0-.239-.007-.307-.007-.072-.034-.127-.058-.154-.198-.266-.14-.113-.349-.113-.208 0-.372 .133-.161 .133-.188 .342-.028 .099-.028 .393v.294h-1.75v-.349q0-.311-.02-.413-.021-.106-.134-.219-.211-.222-.519-.167-.181 .027-.321 .167-.113 .113-.134 .219-.02 .102-.02 .413v.349h-1.75v-.294q0-.294-.028-.393-.041-.236-.232-.369-.188-.133-.441-.092zM10.753 2.98q.181 .086 .267 .267l.054 .086v7.334l-.054 .086q-.1 .181-.267 .28l-.085 .041h-7.335l-.086-.041q-.167-.099-.267-.28l-.054-.086v-7.334l.054-.086q.127-.236 .366-.308 .041-.013 3.681-.013h3.641zM5.124 4.088q-.223 .027-.376 .113-.24 .112-.4 .307-.161 .195-.233 .448-.013 .085-.027 .379v1.665 1.665q.014 .294 .027 .379 .086 .308 .308 .533 .225 .222 .533 .308 .086 .013 .379 .027h1.665 1.665q.311-.014 .379-.027 .308-.086 .53-.308 .225-.225 .311-.533 .013-.068 .027-.379v-1.665-1.665q-.014-.311-.027-.379-.086-.308-.318-.53-.229-.225-.523-.311-.068-.013-.393-.027h-1.566q-1.835-.014-1.961 .014zM8.75 7v1.75h-3.5v-3.5h3.5z"
+                fill="#a855f7"
+              />
+            </svg>
+            <div
+              data-pencil-name="SNL"
+              class="text-[12px]/[normal] box-border text-[#A855F7] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+            >
+              Modelos
+            </div>
+          </div>
+          <div
+            data-pencil-name="SN: Permissões globais"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] p-[7px_10px] justify-start items-center bg-[#00000000] rounded-[4px]"
+          >
+            <svg
+              data-pencil-name="SNI"
+              viewBox="0 0 14 14"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="shield"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[14px] shrink-0 h-[14px] overflow-visible"
+            >
+              <path
+                d="M6.846 .602q-.348 .027-.687 .307-.516 .421-1.001 .701-.482 .28-1.015 .475-.308 .113-.588 .171-.281 .055-.67 .082-.239 .014-.366 .072-.195 .068-.379 .222-.181 .154-.264 .348l-.013 .031q-.072 .127-.086 .222-.013 .154-.027 .602v1.781q0 2.252 .014 2.461 .14 1.654 1.107 2.884 .14 .168 .434 .462 .294 .294 .489 .448 .923 .741 2.283 1.275 .462 .181 .656 .239 .24 .054 .435 .013 .167-.027 .533-.153 1.357-.52 2.28-1.203 .379-.267 .714-.605 1.374-1.371 1.541-3.374 .014-.236 .014-2.461 0-2.228-.027-2.355-.072-.321-.318-.564-.243-.246-.55-.318-.1-.027-.38-.041-.489-.027-.964-.181-.813-.267-1.555-.772-.267-.182-.642-.489-.421-.335-.968-.28zM7.28 1.945q.643 .519 1.33 .868 1.217 .619 2.252 .687h.212l-.013 4.313q0 .335-.028 .503-.225 1.343-1.141 2.276-.916 .93-2.666 1.573l-.212 .085-.181-.055q-2.325-.854-3.234-2.228-.478-.715-.632-1.637-.028-.182-.028-.503l-.013-4.327h.195q.868-.055 1.849-.482 .981-.427 1.835-1.128 .168-.14 .195-.14 .027 0 .28 .195z"
+                fill="#655e76"
+              />
+            </svg>
+            <div
+              data-pencil-name="SNL"
+              class="text-[12px]/[normal] box-border text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Permissões globais
+            </div>
+          </div>
+          <div
+            data-pencil-name="SN: Notificações"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] p-[7px_10px] justify-start items-center bg-[#00000000] rounded-[4px]"
+          >
+            <svg
+              data-pencil-name="SNI"
+              viewBox="0 0 14 14"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="bell"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[14px] shrink-0 h-[14px] overflow-visible"
+            >
+              <path
+                d="M6.761 .602q-.629 .027-1.224 .252-.595 .223-1.083 .629-.633 .506-1.033 1.227-.396 .722-.482 1.518-.013 .167-.034 .701-.02 .529-.058 .868-.034 .335-.13 .683-.099 .435-.28 .787-.14 .307-.294 .519-.154 .209-.506 .585-.222 .253-.307 .386-.082 .133-.127 .314-.041 .14-.027 .325 .013 .181 .054 .308 .171 .461 .605 .67l.041 .027q.1 .058 .281 .072 .236 .013 1.049 .027h7.588q.813-.014 1.049-.027 .181-.014 .281-.072l.041-.027q.434-.209 .605-.67 .041-.127 .054-.308 .014-.185-.027-.325-.045-.181-.13-.321-.082-.14-.304-.379-.352-.376-.506-.585-.154-.212-.294-.519-.167-.335-.267-.698-.095-.365-.14-.728-.041-.365-.068-.912-.014-.728-.086-1.05-.208-1.08-.936-1.903-.728-.828-1.764-1.18-.741-.235-1.541-.194zM7.448 1.791q.461 .072 .882 .284 .42 .208 .741 .557 .462 .461 .674 1.063 .095 .253 .13 .492 .037 .236 .051 .742 .013 .588 .068 1.015 .058 .427 .157 .848 .168 .683 .469 1.216 .3 .534 .847 1.121l.195 .195h-9.324l.195-.195q.547-.587 .847-1.121 .301-.533 .469-1.216 .099-.421 .153-.848 .059-.427 .079-1.015 .021-.588 .068-.875 .052-.287 .212-.636 .161-.352 .462-.687 .301-.338 .636-.547 .605-.366 1.333-.42 .082-.014 .311 0 .232 .013 .345 .027zM5.811 11.689q-.226 .086-.332 .281-.103 .195-.048 .42 .014 .086 .12 .246 .106 .161 .219 .274 .502 .502 1.23 .502 .728 0 1.231-.502 .112-.113 .218-.274 .106-.16 .12-.246 .055-.195-.038-.383-.089-.191-.27-.29-.085-.041-.253-.041-.112 0-.153 .013-.041 .014-.113 .041-.099 .059-.181 .158-.113 .154-.178 .208-.062 .055-.147 .099-.082 .041-.236 .041-.154 0-.239-.041-.082-.044-.147-.099-.062-.054-.175-.208-.153-.199-.434-.212-.14 0-.194 .013z"
+                fill="#655e76"
+              />
+            </svg>
+            <div
+              data-pencil-name="SNL"
+              class="text-[12px]/[normal] box-border text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Notificações
+            </div>
+          </div>
+          <div
+            data-pencil-name="SN: Dados e storage"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] p-[7px_10px] justify-start items-center bg-[#00000000] rounded-[4px]"
+          >
+            <svg
+              data-pencil-name="SNI"
+              viewBox="0 0 14 14"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="database"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[14px] shrink-0 h-[14px] overflow-visible"
+            >
+              <path
+                d="M6.498 .602q-.981 .027-1.877 .167-.895 .14-1.582 .379-1.597 .561-1.836 1.47-.027 .099-.027 .701v3.681 3.681q0 .602 .027 .701 .212 .813 1.484 1.343 .868 .352 2.085 .533 1.22 .181 2.522 .154 1.33-.027 2.505-.253 .869-.167 1.518-.441 .653-.273 1.015-.615 .366-.342 .465-.721 .027-.099 .027-.687v-3.695-3.695q0-.588-.027-.687-.198-.769-1.374-1.285-1.176-.52-3.107-.69-.294-.028-.701-.041l-.516-.014q-.14 0-.601 .014zM7.643 1.764q2.061 .099 3.277 .615 .308 .14 .523 .294 .219 .154 .205 .253 .014 .027-.071 .113-.263 .28-.957 .526-.694 .243-1.631 .383-.533 .072-.892 .092-.355 .021-1.097 .021-.742 0-1.101-.021-.355-.02-.888-.092-.81-.113-1.443-.315-.629-.201-.963-.441-.1-.071-.178-.153-.075-.086-.075-.113 0-.099 .181-.239 .618-.476 2.064-.732 1.449-.26 3.046-.191zM2.731 4.563q.868 .366 2.126 .547 1.234 .167 2.563 .14 1.371-.041 2.533-.294 .882-.181 1.624-.519l.099-.042-.014 2.632-.041 .058q-.058 .069-.219 .182-.16 .112-.328 .194-.923 .448-2.532 .626-1.61 .174-3.179-.01-.728-.082-1.374-.243-.643-.161-1.056-.362-.414-.205-.54-.373l-.055-.072-.014-2.632zM2.758 8.665q1.162 .464 2.981 .618 .338 .041 1.261 .041 .923 0 1.261-.041 1.538-.14 2.601-.478 .434-.154 .728-.294l.086-.041v2.618l-.055 .072q-.167 .236-.735 .475-.567 .236-1.309 .376-1.22 .239-2.577 .239-1.357 0-2.577-.239-.742-.14-1.309-.376-.568-.239-.735-.475l-.055-.072v-2.618l.113 .054q.096 .059 .321 .141z"
+                fill="#655e76"
+              />
+            </svg>
+            <div
+              data-pencil-name="SNL"
+              class="text-[12px]/[normal] box-border text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Dados e storage
+            </div>
+          </div>
+          <div
+            data-pencil-name="SN: API e integrações"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] p-[7px_10px] justify-start items-center bg-[#00000000] rounded-[4px]"
+          >
+            <svg
+              data-pencil-name="SNI"
+              viewBox="0 0 14 14"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="code"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[14px] shrink-0 h-[14px] overflow-visible"
+            >
+              <path
+                d="M4.481 2.953q-.072 .014-.15 .072-.076 .055-1.867 1.846l-1.428 1.442q-.322 .338-.393 .448-.055 .085-.055 .198v.082q0 .113 .055 .198 .085 .123 .406 .462l1.47 1.469q1.316 1.316 1.589 1.583 .274 .267 .346 .294 .208 .068 .423-.014 .219-.085 .318-.28 .041-.099 .041-.239v-.055q.014-.113-.041-.185-.071-.109-.352-.403l-2.854-2.871 2.854-2.871q.281-.294 .352-.403 .055-.072 .041-.185v-.055q0-.14-.044-.229-.041-.092-.133-.174-.089-.085-.182-.12-.088-.037-.208-.037-.12 0-.188 .027zM9.129 2.953q-.099 .045-.191 .13-.089 .082-.133 .174-.041 .089-.041 .229v.055q-.014 .113 .041 .185 .072 .109 .352 .403l2.854 2.871-2.854 2.871q-.28 .294-.352 .403-.055 .072-.041 .185v.055q0 .14 .041 .239 .099 .195 .314 .28 .219 .082 .427 .014 .072-.027 .346-.294 .273-.267 1.589-1.583l1.47-1.469q.321-.339 .406-.462 .055-.085 .055-.198v-.082q0-.113-.055-.198-.085-.123-.406-.462l-1.456-1.456q-1.108-1.117-1.487-1.48-.376-.365-.431-.396-.085-.041-.225-.041-.141 0-.223 .027z"
+                fill="#655e76"
+              />
+            </svg>
+            <div
+              data-pencil-name="SNL"
+              class="text-[12px]/[normal] box-border text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              API e integrações
+            </div>
+          </div>
+          <div
+            data-pencil-name="SN: Sobre"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] p-[7px_10px] justify-start items-center bg-[#00000000] rounded-[4px]"
+          >
+            <svg
+              data-pencil-name="SNI"
+              viewBox="0 0 14 14"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="info"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[14px] shrink-0 h-[14px] overflow-visible"
+            >
+              <path
+                d="M6.692 .602q-1.162 .041-2.228 .505-1.063 .462-1.904 1.268-.837 .804-1.343 1.853-.489 1.008-.602 2.157-.027 .195-.027 .615 0 .42 .027 .615 .113 1.149 .602 2.157 .659 1.401 1.897 2.338 1.241 .936 2.751 1.203 .533 .099 1.135 .099 .755 0 1.432-.154 .68-.153 1.354-.475 1.261-.618 2.163-1.702 .903-1.083 1.255-2.444 .294-1.117 .181-2.252-.113-1.135-.602-2.171-.588-1.203-1.62-2.085-1.029-.881-2.314-1.275-1.008-.307-2.157-.252zM7.66 1.791q1.076 .14 1.992 .68 .916 .54 1.562 1.408 .828 1.104 1.009 2.547 .013 .167 .013 .574 0 .407-.013 .574-.14 1.162-.721 2.13-.582 .963-1.535 1.623-.475 .335-1.049 .561-.575 .222-1.19 .307-.253 .041-.728 .041-.475 0-.728-.041-1.077-.153-1.959-.687-.881-.533-1.527-1.387-.827-1.104-1.009-2.547-.013-.167-.013-.574 0-.407 .013-.574 .14-1.121 .67-2.051 .533-.93 1.432-1.589 .544-.407 1.207-.67 .666-.267 1.326-.325l.253-.027q.096-.014 .475 0 .38 .013 .52 .027zM6.901 4.102q-.181 .027-.321 .167-.209 .212-.154 .506 .054 .294 .321 .42 .099 .041 .253 .041 .253 0 .42-.167 .127-.127 .154-.308 .055-.294-.157-.502-.208-.212-.516-.157zM6.846 6.439q-.253 .086-.379 .308l-.041 .086v2.464q0 .181 .034 .266 .038 .083 .12 .168 .085 .082 .188 .133 .106 .048 .232 .048 .126 0 .229-.048 .106-.051 .188-.133 .085-.085 .12-.168 .037-.085 .037-.266v-2.464l-.041-.086q-.099-.181-.28-.267-.085-.041-.226-.047-.14-.007-.181 .006z"
+                fill="#655e76"
+              />
+            </svg>
+            <div
+              data-pencil-name="SNL"
+              class="text-[12px]/[normal] box-border text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Sobre
+            </div>
+          </div>
+        </div>
+        <div
+          data-pencil-name="Settings Content"
+          class="box-border [flex:1_1_0] h-full flex flex-col gap-[20px] p-[24px_32px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Settings Title"
+            class="text-[18px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-bold text-left [white-space:nowrap]"
+          >
+            Modelos
+          </div>
+          <div
+            data-pencil-name="Settings Desc"
+            class="text-[12px]/[18px] box-border w-[500px] text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left"
+          >
+            Modelos de IA disponíveis para seus agentes. O Spiral OS roda localmente — seus dados
+            nunca saem da máquina.
+          </div>
+          <div
+            data-pencil-name="Models List"
+            class="box-border w-full h-fit shrink-0 flex flex-col gap-0 justify-start items-start bg-[#13111C] [outline:1px_solid_#2A2537] [outline-offset:-0.5px] rounded-[6px]"
+          >
+            <div
+              data-pencil-name="Model: claude-sonnet"
+              class="[box-sizing:content-box] w-[1156px] h-[73.5px] shrink-0 flex flex-row gap-0 p-[14px_16px] justify-start items-center [border-width:0px_0px_1px_0px] [border-style:solid] [border-color:#1E1A28] [margin:0px_0px_-0.5px_0px]"
+            >
+              <div
+                data-pencil-name="Model Info"
+                class="box-border w-[260px] shrink-0 h-fit flex flex-col gap-[3px] justify-start items-start"
+              >
+                <div
+                  data-pencil-name="Model Name Row"
+                  class="box-border w-fit h-fit shrink-0 flex flex-row gap-[6px] justify-start items-center"
+                >
+                  <div
+                    data-pencil-name="Model Name"
+                    class="text-[12px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+                  >
+                    claude-sonnet
+                  </div>
+                  <div
+                    data-pencil-name="Type Badge"
+                    class="box-border w-fit shrink-0 h-fit flex flex-row gap-0 p-[1px_6px] justify-start items-start bg-[#1B1726] rounded-[3px]"
+                  >
+                    <div
+                      data-pencil-name="Type Lbl"
+                      class="text-[9px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                    >
+                      API
+                    </div>
+                  </div>
+                </div>
+                <div
+                  data-pencil-name="Model Desc"
+                  class="text-[11px]/[14px] box-border w-full text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left"
+                >
+                  Modelo principal para tarefas complexas de raciocínio e redação
+                </div>
+              </div>
+              <div
+                data-pencil-name="MG"
+                class="box-border [flex:1_1_0] h-[1px] flex flex-row gap-0 justify-start items-start"
+              ></div>
+              <div
+                data-pencil-name="Used By"
+                class="box-border w-fit shrink-0 h-fit flex flex-row gap-[4px] justify-start items-center"
+              >
+                <div
+                  data-pencil-name="UB Label"
+                  class="text-[10px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                >
+                  Usado por
+                </div>
+                <div
+                  data-pencil-name="UB: Vendas"
+                  class="box-border w-fit shrink-0 h-fit flex flex-row gap-[3px] p-[2px_6px] justify-start items-center bg-[#1B1726] rounded-[3px]"
+                >
+                  <div
+                    data-pencil-name="UBD"
+                    class="box-border w-[4px] shrink-0 h-[4px] bg-[#A855F7] rounded-[2px]"
+                  ></div>
+                  <div
+                    data-pencil-name="UBN"
+                    class="text-[10px]/[normal] box-border text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                  >
+                    Vendas
+                  </div>
+                </div>
+                <div
+                  data-pencil-name="UB: Conteúdo"
+                  class="box-border w-fit shrink-0 h-fit flex flex-row gap-[3px] p-[2px_6px] justify-start items-center bg-[#1B1726] rounded-[3px]"
+                >
+                  <div
+                    data-pencil-name="UBD"
+                    class="box-border w-[4px] shrink-0 h-[4px] bg-[#F472B6] rounded-[2px]"
+                  ></div>
+                  <div
+                    data-pencil-name="UBN"
+                    class="text-[10px]/[normal] box-border text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                  >
+                    Conteúdo
+                  </div>
+                </div>
+              </div>
+              <div
+                data-pencil-name="MG2"
+                class="box-border w-[16px] shrink-0 h-[1px] flex flex-row gap-0 justify-start items-start"
+              ></div>
+              <div
+                data-pencil-name="Status"
+                class="box-border w-fit shrink-0 h-fit flex flex-row gap-[4px] p-[3px_8px] justify-start items-center rounded-[3px]"
+              >
+                <div
+                  data-pencil-name="SD"
+                  class="box-border w-[4px] shrink-0 h-[4px] bg-[#A855F7] rounded-[2px]"
+                ></div>
+                <div
+                  data-pencil-name="SL"
+                  class="text-[10px]/[normal] box-border text-[#A855F7] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                >
+                  conectado
+                </div>
+              </div>
+            </div>
+            <div
+              data-pencil-name="Model: openbot-local"
+              class="[box-sizing:content-box] w-[1156px] h-[73.5px] shrink-0 flex flex-row gap-0 p-[14px_16px] justify-start items-center [border-width:0px_0px_1px_0px] [border-style:solid] [border-color:#1E1A28] [margin:0px_0px_-0.5px_0px]"
+            >
+              <div
+                data-pencil-name="Model Info"
+                class="box-border w-[260px] shrink-0 h-fit flex flex-col gap-[3px] justify-start items-start"
+              >
+                <div
+                  data-pencil-name="Model Name Row"
+                  class="box-border w-fit h-fit shrink-0 flex flex-row gap-[6px] justify-start items-center"
+                >
+                  <div
+                    data-pencil-name="Model Name"
+                    class="text-[12px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+                  >
+                    openbot-local
+                  </div>
+                  <div
+                    data-pencil-name="Type Badge"
+                    class="box-border w-fit shrink-0 h-fit flex flex-row gap-0 p-[1px_6px] justify-start items-start bg-[#1A1030] rounded-[3px]"
+                  >
+                    <div
+                      data-pencil-name="Type Lbl"
+                      class="text-[9px]/[normal] box-border text-[#A855F7] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                    >
+                      On-device
+                    </div>
+                  </div>
+                </div>
+                <div
+                  data-pencil-name="Model Desc"
+                  class="text-[11px]/[14px] box-border w-full text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left"
+                >
+                  Modelo local, sem custo, ideal para tarefas operacionais
+                </div>
+              </div>
+              <div
+                data-pencil-name="MG"
+                class="box-border [flex:1_1_0] h-[1px] flex flex-row gap-0 justify-start items-start"
+              ></div>
+              <div
+                data-pencil-name="Used By"
+                class="box-border w-fit shrink-0 h-fit flex flex-row gap-[4px] justify-start items-center"
+              >
+                <div
+                  data-pencil-name="UB Label"
+                  class="text-[10px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                >
+                  Usado por
+                </div>
+                <div
+                  data-pencil-name="UB: Atendimento"
+                  class="box-border w-fit shrink-0 h-fit flex flex-row gap-[3px] p-[2px_6px] justify-start items-center bg-[#1B1726] rounded-[3px]"
+                >
+                  <div
+                    data-pencil-name="UBD"
+                    class="box-border w-[4px] shrink-0 h-[4px] bg-[#60A5FA] rounded-[2px]"
+                  ></div>
+                  <div
+                    data-pencil-name="UBN"
+                    class="text-[10px]/[normal] box-border text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                  >
+                    Atendimento
+                  </div>
+                </div>
+                <div
+                  data-pencil-name="UB: Operações"
+                  class="box-border w-fit shrink-0 h-fit flex flex-row gap-[3px] p-[2px_6px] justify-start items-center bg-[#1B1726] rounded-[3px]"
+                >
+                  <div
+                    data-pencil-name="UBD"
+                    class="box-border w-[4px] shrink-0 h-[4px] bg-[#C084FC] rounded-[2px]"
+                  ></div>
+                  <div
+                    data-pencil-name="UBN"
+                    class="text-[10px]/[normal] box-border text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                  >
+                    Operações
+                  </div>
+                </div>
+              </div>
+              <div
+                data-pencil-name="MG2"
+                class="box-border w-[16px] shrink-0 h-[1px] flex flex-row gap-0 justify-start items-start"
+              ></div>
+              <div
+                data-pencil-name="Status"
+                class="box-border w-fit shrink-0 h-fit flex flex-row gap-[4px] p-[3px_8px] justify-start items-center rounded-[3px]"
+              >
+                <div
+                  data-pencil-name="SD"
+                  class="box-border w-[4px] shrink-0 h-[4px] bg-[#A855F7] rounded-[2px]"
+                ></div>
+                <div
+                  data-pencil-name="SL"
+                  class="text-[10px]/[normal] box-border text-[#A855F7] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                >
+                  rodando
+                </div>
+              </div>
+            </div>
+            <div
+              data-pencil-name="Model: gpt-4o-mini"
+              class="box-border w-full h-fit shrink-0 flex flex-row gap-0 p-[14px_16px] justify-start items-center"
+            >
+              <div
+                data-pencil-name="Model Info"
+                class="box-border w-[260px] shrink-0 h-fit flex flex-col gap-[3px] justify-start items-start"
+              >
+                <div
+                  data-pencil-name="Model Name Row"
+                  class="box-border w-fit h-fit shrink-0 flex flex-row gap-[6px] justify-start items-center"
+                >
+                  <div
+                    data-pencil-name="Model Name"
+                    class="text-[12px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+                  >
+                    gpt-4o-mini
+                  </div>
+                  <div
+                    data-pencil-name="Type Badge"
+                    class="box-border w-fit shrink-0 h-fit flex flex-row gap-0 p-[1px_6px] justify-start items-start bg-[#1B1726] rounded-[3px]"
+                  >
+                    <div
+                      data-pencil-name="Type Lbl"
+                      class="text-[9px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                    >
+                      API
+                    </div>
+                  </div>
+                </div>
+                <div
+                  data-pencil-name="Model Desc"
+                  class="text-[11px]/[14px] box-border w-full text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left"
+                >
+                  Configurado mas não atribuído a nenhum agente ainda
+                </div>
+              </div>
+              <div
+                data-pencil-name="MG"
+                class="box-border [flex:1_1_0] h-[1px] flex flex-row gap-0 justify-start items-start"
+              ></div>
+              <div
+                data-pencil-name="No Agent"
+                class="text-[10px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+              >
+                Nenhum agente usando
+              </div>
+              <div
+                data-pencil-name="MG2"
+                class="box-border w-[16px] shrink-0 h-[1px] flex flex-row gap-0 justify-start items-start"
+              ></div>
+              <div
+                data-pencil-name="Status"
+                class="box-border w-fit shrink-0 h-fit flex flex-row gap-[4px] p-[3px_8px] justify-start items-center rounded-[3px]"
+              >
+                <div
+                  data-pencil-name="SD"
+                  class="box-border w-[4px] shrink-0 h-[4px] bg-[#655E76] rounded-[2px]"
+                ></div>
+                <div
+                  data-pencil-name="SL"
+                  class="text-[10px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                >
+                  configurado
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            data-pencil-name="Add Model Btn"
+            class="box-border w-fit h-fit shrink-0 flex flex-row gap-[6px] p-[8px_16px] justify-start items-center bg-[#1B1726] [outline:1px_dashed_#2A2537] [outline-offset:-0.5px] rounded-[5px]"
+          >
+            <svg
+              data-pencil-name="Add Icon"
+              viewBox="0 0 14 14"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="plus"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[14px] shrink-0 h-[14px] overflow-visible"
+            >
+              <path
+                d="M6.901 2.352q-.096 .013-.174 .051-.076 .034-.154 .126-.075 .089-.113 .168-.034 .075-.034 .328v3.401h-3.668l-.085 .041q-.222 .113-.301 .338-.075 .222 .007 .434 .058 .096 .14 .181 .086 .082 .168 .12 .085 .034 .338 .034h3.401v3.401q0 .253 .034 .338 .038 .083 .12 .168 .085 .082 .188 .133 .106 .048 .232 .048 .126 0 .229-.048 .106-.051 .188-.133 .085-.085 .12-.168 .037-.085 .037-.338v-3.401h3.401q.253 0 .335-.034 .086-.038 .168-.12 .085-.085 .133-.188 .051-.106 .051-.232 0-.126-.041-.239-.099-.195-.294-.294l-.085-.041h-3.668v-3.387q0-.267-.027-.322-.072-.198-.253-.301-.181-.105-.393-.064z"
+                fill="#655e76"
+              />
+            </svg>
+            <div
+              data-pencil-name="Add Lbl"
+              class="text-[12px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Adicionar modelo
+            </div>
+          </div>
+          <div
+            data-pencil-name="Info Row"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[12px] p-[12px_16px] justify-start items-center bg-[#13111C] [outline:1px_solid_#1E1A28] [outline-offset:-0.5px] rounded-[6px]"
+          >
+            <svg
+              data-pencil-name="Info Icon"
+              viewBox="0 0 16 16"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="hard-drive"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[16px] shrink-0 h-[16px] overflow-visible"
+            >
+              <path
+                d="M4.543 2.016q-.398 .062-.777 .296-.375 .231-.582 .551-.114 .16-1.297 2.547-1.184 2.383-1.207 2.473-.024 .086-.008 2.246v1.824q.016 .367 .031 .461 .145 .609 .582 1.027 .442 .414 1.051 .528 .191 .031 5.664 .031 5.473 0 5.664-.031 .609-.114 1.047-.528 .441-.418 .586-1.027 .016-.094 .031-.461v-1.824q.016-2.16-.008-2.246-.023-.09-1.207-2.473-1.183-2.387-1.281-2.531-.223-.336-.609-.574-.383-.243-.782-.289-.16-.016-3.457-.016-3.296 0-3.441 .016zM11.406 3.375q.114 .051 .211 .145 .078 .066 .223 .347 .144 .278 .816 1.59 .926 1.855 .926 1.871 0 .016-5.586 .016-5.582 0-5.582-.016 0-.016 .93-1.871 .672-1.312 .816-1.59 .145-.281 .223-.347 .097-.094 .183-.125 .09-.036 .539-.051h2.895 2.895q.433 0 .511 .031zM14 10.414l-.016 1.762-.046 .113q-.129 .238-.372 .336l-.109 .031h-10.914l-.109-.031q-.243-.098-.371-.336l-.047-.113-.016-3.52h12zM3.824 10.031q-.238 .067-.367 .258-.129 .191-.113 .426 .015 .23 .176 .406 .097 .094 .175 .145 .243 .109 .481 .039 .238-.075 .383-.282 .144-.207 .097-.464-.015-.125-.058-.204-.039-.082-.137-.16-.094-.082-.184-.129-.086-.05-.222-.058-.133-.008-.231 .023zM6.512 10.016q-.098 .031-.211 .105-.11 .07-.156 .152-.161 .192-.145 .442 .016 .246 .207 .422 .145 .144 .336 .176 .352 .062 .598-.184 .25-.25 .187-.586-.062-.336-.398-.48-.082-.047-.211-.055-.125-.008-.207 .008z"
+                fill="#655e76"
+              />
+            </svg>
+            <div
+              data-pencil-name="Info Text"
+              class="box-border [flex:1_1_0] h-fit flex flex-col gap-[1px] justify-start items-start"
+            >
+              <div
+                data-pencil-name="Info Title"
+                class="text-[12px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+              >
+                Rodando localmente
+              </div>
+              <div
+                data-pencil-name="Info Desc"
+                class="text-[11px]/[14px] box-border w-full text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left"
+              >
+                Seus dados ficam na sua máquina. Modelos API enviam apenas o contexto necessário.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      tailwind = { config: { corePlugins: { preflight: false } } };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter%3Awght%40100..900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *, ::before, ::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body style="background-color: #0B0A10">
+    <div
+      data-pencil-name="Confirmar Exclusão"
+      class="box-border w-[1440px] h-[900px] bg-[#0B0A10] overflow-hidden relative"
+    >
+      <div
+        data-pencil-name="Overlay"
+        class="box-border w-[1440px] h-[900px] absolute left-0 top-0 bg-[#0B0A10E6] [z-index:0]"
+      ></div>
+      <div
+        data-pencil-name="Delete Panel"
+        class="box-border w-[440px] h-fit [filter:drop-shadow(0px_8px_20px_#00000060)] absolute left-[500px] top-[260px] flex flex-col gap-0 justify-start items-start bg-[#13111C] [outline:1px_solid_#2A2537] [outline-offset:-0.5px] rounded-[10px] [z-index:1]"
+      >
+        <div
+          data-pencil-name="Panel Header"
+          class="box-border w-full h-fit shrink-0 flex flex-row gap-[12px] p-[20px_20px_16px_20px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Err Circle"
+            class="box-border w-[36px] shrink-0 h-[36px] flex flex-col gap-0 justify-center items-center bg-[#F43F5E15] [outline:1px_solid_#F43F5E] [outline-offset:-0.5px] rounded-[18px]"
+          >
+            <svg
+              data-pencil-name="Trash Icon"
+              viewBox="0 0 16 16"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="trash-2"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[16px] h-[16px] shrink-0 overflow-visible"
+            >
+              <path
+                d="M6.465 .687q-.512 .047-.969 .368-.457 .32-.664 .8-.098 .243-.129 .434-.031 .191-.031 .574l-.016 .481h-2.847l-.098 .062q-.207 .114-.32 .305-.047 .098-.047 .289 0 .191 .047 .281 .05 .086 .144 .184 .098 .094 .168 .137 .074 .039 .152 .046 .083 .008 .383 .008h.418l.016 8.961 .047 .192q.082 .289 .207 .504 .129 .214 .336 .425 .211 .207 .426 .336 .214 .125 .503 .207l.192 .047h7.234l.192-.047q.289-.082 .504-.207 .214-.129 .421-.336 .211-.211 .336-.425 .129-.215 .211-.504l.047-.192 .016-8.961h.418q.301 0 .379-.008 .082-.007 .152-.046 .074-.043 .168-.137 .098-.098 .145-.184 .05-.09 .05-.281 0-.191-.047-.289-.113-.191-.32-.305l-.098-.062h-2.847l-.016-.481q0-.32-.008-.429-.007-.114-.039-.243-.175-.64-.656-1.046-.48-.411-1.137-.473-.191-.016-1.504-.008-1.312 .008-1.519 .023zM9.602 2.062q.222 .114 .336 .336 .031 .082 .039 .157 .007 .07 .023 .375v.414h-4v-.414q.016-.305 .023-.375 .008-.075 .04-.157 .097-.207 .257-.285v-.015q.094-.051 .192-.067 .097-.015 .418-.031l2.558 .016zM12 9.07l-.016 4.418-.031 .098q-.144 .301-.433 .383-.094 .031-3.52 .031-3.426 0-3.52-.031-.289-.082-.433-.383l-.031-.098-.016-8.832h8zM6.543 6.687q-.145 .016-.281 .122-.133 .101-.199 .246l-.047 .113-.016 3.809q.016 .414 .031 .543 .016 .097 .082 .175l.016 .032q.176 .242 .476 .265 .305 .024 .532-.199 .144-.145 .176-.336 .031-.129 .031-2.129 0-2-.031-2.113-.047-.27-.266-.422-.215-.152-.504-.106zM9.231 6.687q-.208 .016-.36 .168-.152 .153-.183 .36-.032 .113-.032 2.129 0 2.015 .032 2.129 .031 .191 .175 .32 .227 .223 .528 .199 .304-.023 .48-.281l.016-.016q.066-.093 .082-.175 .015-.145 .031-.543v-3.762l-.047-.11q-.097-.242-.289-.351-.191-.113-.433-.067z"
+                fill="#f43f5e"
+              />
+            </svg>
+          </div>
+          <div
+            data-pencil-name="Header Info"
+            class="box-border [flex:1_1_0] h-fit flex flex-col gap-[4px] justify-start items-start"
+          >
+            <div
+              data-pencil-name="Delete Title"
+              class="text-[15px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+            >
+              Excluir agente Atendimento?
+            </div>
+            <div
+              data-pencil-name="Delete Desc"
+              class="text-[12px]/[18px] box-border w-full text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left"
+            >
+              Esta ação não pode ser desfeita. Todas as tarefas ativas serão canceladas e o
+              histórico será arquivado.
+            </div>
+          </div>
+        </div>
+        <div
+          data-pencil-name="Impact Section"
+          class="[box-sizing:content-box] w-[440px] h-[97px] shrink-0 flex flex-col gap-[6px] p-[12px_20px] justify-start items-start bg-[#1B1726] [border-width:1px_0px_1px_0px] [border-style:solid] [border-color:#1E1A28] [margin:-0.5px_0px_-0.5px_0px]"
+        >
+          <div
+            data-pencil-name="Impact Label"
+            class="text-[9px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal tracking-[1px] text-left [white-space:nowrap]"
+          >
+            O QUE VAI ACONTECER
+          </div>
+          <div
+            data-pencil-name="Impact: 4 tarefas ativas ser"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] justify-start items-center"
+          >
+            <svg
+              data-pencil-name="I Icon"
+              viewBox="0 0 13 13"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="circle-x"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[13px] shrink-0 h-[13px] overflow-visible"
+            >
+              <path
+                d="M6.214 .559q-1.079 .038-2.069 .469-.987 .429-1.768 1.178-.777 .746-1.247 1.72-.454 .936-.559 2.003-.025 .181-.025 .571 0 .39 .025 .571 .105 1.067 .559 2.003 .612 1.301 1.761 2.171 1.152 .87 2.555 1.117 .495 .092 1.054 .092 .701 0 1.33-.143 .631-.143 1.257-.441 1.171-.574 2.009-1.58 .838-1.007 1.165-2.27 .273-1.038 .168-2.091-.105-1.054-.559-2.016-.546-1.117-1.504-1.936-.956-.819-2.149-1.184-.936-.285-2.003-.234zM7.113 1.663q.999 .13 1.85 .632 .851 .501 1.45 1.307 .768 1.025 .937 2.365 .012 .155 .012 .533 0 .378-.012 .533-.13 1.079-.67 1.978-.54 .895-1.425 1.507-.441 .311-.974 .521-.534 .206-1.105 .285-.235 .038-.676 .038-.441 0-.676-.038-1-.143-1.819-.638-.818-.495-1.418-1.288-.768-1.025-.937-2.365-.012-.155-.012-.533 0-.378 .012-.533 .131-1.041 .622-1.905 .496-.863 1.33-1.475 .505-.378 1.121-.622 .619-.248 1.231-.302l.235-.025q.089-.013 .441 0 .352 .012 .483 .025zM4.732 4.354q-.235 .08-.352 .286-.038 .079-.038 .235 0 .156 .044 .235 .048 .076 .698 .739l.648 .651-.648 .651q-.65 .663-.698 .742-.044 .076-.044 .219 0 .143 .032 .222 .034 .077 .123 .169 .092 .089 .169 .123 .079 .032 .222 .032 .143 0 .219-.044 .079-.048 .742-.698l.651-.648 .651 .648q.663 .65 .739 .698 .08 .044 .222 .044 .143 0 .219-.032 .08-.034 .169-.123 .092-.092 .123-.169 .035-.079 .035-.222 0-.143-.047-.219-.045-.079-.695-.742l-.635-.651 .635-.651q.65-.663 .695-.739 .047-.079 .047-.235 0-.156-.038-.235-.092-.155-.26-.247-.054-.026-.092-.039-.038-.012-.143-.012h-.013q-.13 0-.203 .035-.07 .031-.225 .174-.118 .102-.508 .492l-.676 .689-.651-.648q-.403-.403-.52-.507-.168-.156-.241-.188-.07-.035-.194-.041-.124-.006-.162 .006z"
+                fill="#f43f5e"
+              />
+            </svg>
+            <div
+              data-pencil-name="I Text"
+              class="text-[12px]/[normal] box-border text-[#F43F5E] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              4 tarefas ativas serão canceladas
+            </div>
+          </div>
+          <div
+            data-pencil-name="Impact: 41 tarefas concluída"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] justify-start items-center"
+          >
+            <svg
+              data-pencil-name="I Icon"
+              viewBox="0 0 13 13"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="archive"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[13px] shrink-0 h-[13px] overflow-visible"
+            >
+              <path
+                d="M1.365 1.117q-.261 .054-.495 .286-.115 .117-.181 .216-.064 .098-.105 .254l-.038 .117v1.999l.038 .131q.079 .209 .229 .377 .149 .169 .33 .261 .234 .117 .419 .117h.063l.013 5.681 .038 .143q.143 .482 .466 .787 .327 .305 .797 .397 .089 .025 .676 .025h2.885 2.885q.587 0 .676-.025 .47-.092 .794-.397 .326-.305 .469-.787l.038-.143 .013-5.681h.064q.184 0 .418-.117 .181-.092 .331-.261 .149-.168 .228-.377l.038-.131v-1.999l-.038-.117q-.041-.156-.108-.254-.063-.099-.178-.216-.234-.232-.507-.286-.118-.025-5.129-.025-5.012 0-5.129 .025zM11.375 2.977v.806h-9.75v-1.625h9.75zM10.283 7.658v2.781l-.038 .079q-.092 .181-.273 .273l-.105 .038h-6.734l-.092-.038q-.194-.092-.286-.273l-.038-.079v-5.564h7.566zM5.227 5.992q-.092 .041-.177 .121-.083 .076-.118 .149-.032 .07-.038 .108-.006 .038-.006 .13 0 .143 .038 .235 .105 .193 .301 .273 .064 .025 .232 .025h1.041 1.041q.168 0 .232-.025 .197-.08 .301-.273 .038-.092 .038-.235 0-.092-.006-.13-.006-.038-.032-.105-.041-.076-.127-.152-.082-.08-.162-.111-.076-.035-.244-.035h-1.041-1.041q-.181 .012-.232 .025z"
+                fill="#a8a1ba"
+              />
+            </svg>
+            <div
+              data-pencil-name="I Text"
+              class="text-[12px]/[normal] box-border text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              41 tarefas concluídas serão arquivadas
+            </div>
+          </div>
+          <div
+            data-pencil-name="Impact: Handoffs pendentes s"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] justify-start items-center"
+          >
+            <svg
+              data-pencil-name="I Icon"
+              viewBox="0 0 13 13"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="unplug"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[13px] shrink-0 h-[13px] overflow-visible"
+            >
+              <path
+                d="M11.816 .559q-.089 .012-.162 .054-.069 .038-.72 .688l-.651 .635-.235-.232q-.193-.184-.304-.266-.111-.086-.28-.165-.222-.115-.419-.153-.193-.041-.453-.028-.375 .012-.689 .155-.219 .105-.391 .248-.168 .143-.739 .727-.714 .717-.762 .796-.044 .076-.044 .232 0 .156 .044 .241 .048 .083 1.73 1.768 1.685 1.682 1.768 1.73 .086 .044 .241 .044 .156 0 .232-.044 .079-.048 .78-.743 .705-.695 .788-.812 .085-.118 .174-.299 .092-.181 .133-.323 .077-.327 .045-.67-.032-.346-.175-.632-.13-.247-.431-.558l-.232-.235 .647-.664q.651-.65 .692-.714 .077-.168 .038-.352-.038-.219-.215-.343-.175-.124-.41-.085zM8.918 2.209q.093 .041 .162 .086 .073 .044 .851 .825 .546 .546 .676 .682 .13 .137 .155 .203 .159 .349-.012 .676-.038 .064-.137 .175-.095 .111-.396 .397l-.467 .479-2.482-2.482 .492-.482q.39-.388 .495-.467 .105-.079 .248-.117 .089-.026 .212-.013 .124 .013 .203 .038zM5.316 5.434q-.089 .012-.162 .054-.07 .038-.577 .545l-.508 .505-.248-.232q-.235-.234-.327-.285-.088-.054-.244-.054h-.013q-.13 0-.203 .035-.07 .031-.238 .187-.117 .102-.52 .52l-.054 .051q-.689 .689-.775 .806-.082 .118-.174 .299-.089 .181-.13 .323-.089 .327-.051 .667 .038 .336 .181 .635 .13 .247 .431 .558l.232 .235-.647 .664q-.651 .65-.676 .714-.131 .247-.016 .495 .117 .247 .39 .298 .184 .026 .352-.067 .064-.025 .714-.676l.664-.647 .235 .232q.311 .301 .558 .431 .286 .143 .629 .175 .346 .032 .673-.045 .142-.041 .323-.13 .181-.092 .299-.174 .117-.086 .812-.787 .695-.705 .74-.781 .047-.079 .047-.235 0-.156-.054-.244-.051-.092-.269-.315l-.248-.26 .52-.508q.505-.52 .546-.584 .089-.196 .023-.415-.064-.223-.258-.311-.117-.067-.266-.067-.149 0-.254 .067-.063 .038-.571 .545l-.521 .505-.844-.844 .505-.521q.52-.52 .545-.584 .093-.168 .067-.352-.051-.219-.228-.343-.175-.123-.41-.085zM4.497 8.515l1.235 1.235-.492 .482q-.39 .404-.501 .483-.112 .076-.261 .108-.149 .032-.298 0-.149-.032-.267-.111-.066-.051-.844-.832-.546-.546-.676-.682-.13-.137-.155-.216-.092-.206-.067-.429 .025-.13 .057-.199 .035-.073 .152-.204 .089-.088 .375-.39 .482-.479 .495-.479 .013 0 1.247 1.234z"
+                fill="#fbbf24"
+              />
+            </svg>
+            <div
+              data-pencil-name="I Text"
+              class="text-[12px]/[normal] box-border text-[#FBBF24] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Handoffs pendentes serão devolvidos ao remetente
+            </div>
+          </div>
+        </div>
+        <div
+          data-pencil-name="Confirm Section"
+          class="box-border w-full h-fit shrink-0 flex flex-col gap-[6px] p-[14px_20px] justify-start items-start"
+        >
+          <div
+            data-pencil-name="Confirm Label"
+            class="text-[12px]/[normal] box-border text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+          >
+            Digite "Atendimento" para confirmar:
+          </div>
+          <div
+            data-pencil-name="Confirm Input"
+            class="box-border w-full h-fit shrink-0 flex flex-row gap-0 p-[8px_12px] justify-start items-center bg-[#1B1726] [outline:1px_solid_#2A2537] [outline-offset:-0.5px] rounded-[4px]"
+          >
+            <div
+              data-pencil-name="Confirm Value"
+              class="text-[12px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Atendimento
+            </div>
+          </div>
+        </div>
+        <div
+          data-pencil-name="Panel Footer"
+          class="[box-sizing:content-box] w-[440px] h-[58.5px] shrink-0 flex flex-row gap-[8px] p-[14px_20px] justify-end items-center [border-width:1px_0px_0px_0px] [border-style:solid] [border-color:#1E1A28] [margin:-0.5px_0px_0px_0px]"
+        >
+          <div
+            data-pencil-name="Cancel"
+            class="box-border w-fit shrink-0 h-fit flex flex-row gap-0 p-[8px_20px] justify-start items-start bg-[#1B1726] [outline:1px_solid_#2A2537] [outline-offset:-0.5px] rounded-[5px]"
+          >
+            <div
+              data-pencil-name="Cancel Lbl"
+              class="text-[12px]/[normal] box-border text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+            >
+              Cancelar
+            </div>
+          </div>
+          <div
+            data-pencil-name="Delete Btn"
+            class="box-border w-fit shrink-0 h-fit flex flex-row gap-[5px] p-[8px_20px] justify-start items-center bg-[#F43F5E] rounded-[5px]"
+          >
+            <svg
+              data-pencil-name="Del Icon"
+              viewBox="0 0 12 12"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="trash-2"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[12px] shrink-0 h-[12px] overflow-visible"
+            >
+              <path
+                d="M4.849 .516q-.384 .035-.727 .275-.343 .24-.498 .601-.073 .181-.097 .325-.023 .143-.023 .43l-.012 .361h-2.136l-.073 .047q-.155 .085-.24 .228-.035 .073-.035 .217 0 .144 .035 .211 .038 .064 .108 .138 .074 .07 .126 .102 .056 .029 .115 .035 .061 .006 .287 .006h.313l.012 6.721 .035 .143q.062 .217 .155 .378 .097 .162 .252 .32 .159 .155 .32 .252 .161 .093 .378 .155l.143 .035h5.426l.143-.035q.217-.062 .378-.155 .162-.097 .317-.252 .158-.158 .252-.32 .096-.161 .158-.378l.035-.143 .012-6.721h.313q.226 0 .285-.006 .061-.006 .114-.035 .055-.032 .126-.102 .073-.074 .108-.138 .038-.067 .038-.211 0-.144-.035-.217-.085-.143-.24-.228l-.073-.047h-2.136l-.012-.361q0-.24-.006-.322-.006-.085-.029-.181-.132-.481-.492-.786-.361-.307-.853-.354-.143-.012-1.128-.006-.984 .006-1.139 .018zM7.201 1.547q.167 .085 .252 .252 .024 .061 .029 .117 .006 .053 .018 .281v.311h-3v-.311q.012-.228 .018-.281 .005-.056 .029-.117 .073-.155 .193-.214v-.012q.071-.038 .144-.05 .073-.011 .313-.023l1.919 .012zM9 6.803l-.012 3.313-.023 .073q-.109 .226-.325 .288-.071 .023-2.64 .023-2.569 0-2.64-.023-.216-.062-.325-.288l-.023-.073-.012-6.624h6zM4.907 5.016q-.108 .011-.211 .09-.099 .077-.149 .185l-.035 .085-.012 2.856q.012 .311 .023 .408 .012 .073 .062 .131l.012 .024q.132 .182 .357 .199 .229 .018 .399-.149 .108-.109 .131-.252 .024-.097 .024-1.597 0-1.5-.024-1.585-.035-.202-.199-.316-.161-.115-.378-.079zM6.923 5.016q-.155 .011-.27 .126-.114 .114-.137 .269-.024 .085-.024 1.597 0 1.512 .024 1.597 .023 .143 .131 .24 .17 .167 .396 .149 .229-.017 .36-.211l.012-.012q.05-.07 .062-.131 .011-.109 .023-.408v-2.821l-.035-.082q-.073-.182-.217-.264-.143-.085-.325-.049z"
+                fill="#ffffff"
+              />
+            </svg>
+            <div
+              data-pencil-name="Delete Lbl"
+              class="text-[12px]/[normal] box-border text-[#FFFFFF] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+            >
+              Excluir agente
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

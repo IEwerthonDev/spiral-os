@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      tailwind = { config: { corePlugins: { preflight: false } } };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter%3Aital%2Cwght%400%2C100..900%3B1%2C100..900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *, ::before, ::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body style="background-color: #0B0A10">
+    <div
+      data-pencil-name="Audit Log"
+      class="box-border w-[1440px] h-[900px] flex flex-col gap-0 justify-start items-start bg-[#0B0A10] overflow-hidden"
+    >
+      <div
+        data-pencil-name="Top Bar"
+        class="[box-sizing:content-box] w-[1440px] h-[47.5px] shrink-0 flex flex-row gap-0 p-[0px_32px] justify-start items-center [border-width:0px_0px_1px_0px] [border-style:solid] [border-color:#1E1A28] [margin:0px_0px_-0.5px_0px]"
+      >
+        <div
+          data-pencil-name="Logo"
+          class="box-border w-fit shrink-0 h-fit flex flex-row gap-[7px] justify-start items-center"
+        >
+          <div
+            data-pencil-name="Mark"
+            class="box-border w-[16px] shrink-0 h-[16px] bg-[#A855F7] rounded-[4px]"
+          ></div>
+          <div
+            data-pencil-name="Wordmark"
+            class="text-[13px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-bold text-left [white-space:nowrap]"
+          >
+            Spiral OS
+          </div>
+        </div>
+        <div
+          data-pencil-name="S1"
+          class="box-border w-[32px] shrink-0 h-[1px] flex flex-row gap-0 justify-start items-start"
+        ></div>
+        <div
+          data-pencil-name="Nav"
+          class="box-border w-fit shrink-0 h-full flex flex-row gap-0 justify-start items-center"
+        >
+          <div
+            data-pencil-name="Tab Home"
+            class="box-border w-fit shrink-0 h-full flex flex-row gap-0 p-[0px_14px] justify-center items-center"
+          >
+            <div
+              data-pencil-name="Home"
+              class="text-[12px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Home
+            </div>
+          </div>
+          <div
+            data-pencil-name="Tab Agentes"
+            class="box-border w-fit shrink-0 h-full flex flex-row gap-0 p-[0px_14px] justify-center items-center"
+          >
+            <div
+              data-pencil-name="Agentes"
+              class="text-[12px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Agentes
+            </div>
+          </div>
+          <div
+            data-pencil-name="Tab Mapa"
+            class="box-border w-fit shrink-0 h-full flex flex-row gap-0 p-[0px_14px] justify-center items-center"
+          >
+            <div
+              data-pencil-name="Mapa"
+              class="text-[12px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Mapa
+            </div>
+          </div>
+          <div
+            data-pencil-name="Tab Fluxos"
+            class="box-border w-fit shrink-0 h-full flex flex-row gap-0 p-[0px_14px] justify-center items-center"
+          >
+            <div
+              data-pencil-name="Fluxos"
+              class="text-[12px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Fluxos
+            </div>
+          </div>
+          <div
+            data-pencil-name="Tab Audit"
+            class="[box-sizing:content-box] w-[59px] shrink-0 h-[47px] flex flex-row gap-0 p-[0px_14px] justify-center items-center [border-width:0px_0px_2px_0px] [border-style:solid] [border-color:#A855F7] [margin:0px_0px_-1px_0px]"
+          >
+            <div
+              data-pencil-name="Audit"
+              class="text-[12px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+            >
+              Audit
+            </div>
+          </div>
+          <div
+            data-pencil-name="Tab Config"
+            class="box-border w-fit shrink-0 h-full flex flex-row gap-0 p-[0px_14px] justify-center items-center"
+          >
+            <div
+              data-pencil-name="Config"
+              class="text-[12px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Config
+            </div>
+          </div>
+        </div>
+        <div
+          data-pencil-name="S2"
+          class="box-border [flex:1_1_0] h-[1px] flex flex-row gap-0 justify-start items-start"
+        ></div>
+        <div
+          data-pencil-name="Clock"
+          class="text-[10px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+        >
+          10:42
+        </div>
+      </div>
+      <div
+        data-pencil-name="Body"
+        class="box-border w-full [flex:1_1_0] flex flex-row gap-0 justify-start items-start"
+      >
+        <div
+          data-pencil-name="Timeline"
+          class="box-border [flex:1_1_0] h-full flex flex-col gap-0 justify-start items-start"
+        >
+          <div
+            data-pencil-name="Filter Bar"
+            class="[box-sizing:content-box] w-[1440px] h-[43.5px] shrink-0 flex flex-row gap-[10px] p-[12px_24px] justify-start items-center [border-width:0px_0px_1px_0px] [border-style:solid] [border-color:#1E1A28] [margin:0px_0px_-0.5px_0px]"
+          >
+            <div
+              data-pencil-name="Audit Title"
+              class="text-[14px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+            >
+              Audit Log
+            </div>
+            <div
+              data-pencil-name="FB Fill"
+              class="box-border [flex:1_1_0] h-[1px] flex flex-row gap-0 justify-start items-start"
+            ></div>
+            <div
+              data-pencil-name="Filter: Todos"
+              class="box-border w-fit shrink-0 h-fit flex flex-row gap-0 p-[4px_10px] justify-start items-start bg-[#1A1030] [outline:1px_solid_#A855F7] [outline-offset:-0.5px] rounded-[4px]"
+            >
+              <div
+                data-pencil-name="F Lbl"
+                class="text-[10px]/[normal] box-border text-[#A855F7] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+              >
+                Todos
+              </div>
+            </div>
+            <div
+              data-pencil-name="Filter: Decisões"
+              class="box-border w-fit shrink-0 h-fit flex flex-row gap-0 p-[4px_10px] justify-start items-start bg-[#00000000] [outline:1px_solid_#2A2537] [outline-offset:-0.5px] rounded-[4px]"
+            >
+              <div
+                data-pencil-name="F Lbl"
+                class="text-[10px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+              >
+                Decisões
+              </div>
+            </div>
+            <div
+              data-pencil-name="Filter: Handoffs"
+              class="box-border w-fit shrink-0 h-fit flex flex-row gap-0 p-[4px_10px] justify-start items-start bg-[#00000000] [outline:1px_solid_#2A2537] [outline-offset:-0.5px] rounded-[4px]"
+            >
+              <div
+                data-pencil-name="F Lbl"
+                class="text-[10px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+              >
+                Handoffs
+              </div>
+            </div>
+            <div
+              data-pencil-name="Filter: Erros"
+              class="box-border w-fit shrink-0 h-fit flex flex-row gap-0 p-[4px_10px] justify-start items-start bg-[#00000000] [outline:1px_solid_#2A2537] [outline-offset:-0.5px] rounded-[4px]"
+            >
+              <div
+                data-pencil-name="F Lbl"
+                class="text-[10px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+              >
+                Erros
+              </div>
+            </div>
+            <div
+              data-pencil-name="Filter: Aprovações"
+              class="box-border w-fit shrink-0 h-fit flex flex-row gap-0 p-[4px_10px] justify-start items-start bg-[#00000000] [outline:1px_solid_#2A2537] [outline-offset:-0.5px] rounded-[4px]"
+            >
+              <div
+                data-pencil-name="F Lbl"
+                class="text-[10px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+              >
+                Aprovações
+              </div>
+            </div>
+            <div
+              data-pencil-name="Search"
+              class="box-border w-fit shrink-0 h-fit flex flex-row gap-[4px] p-[4px_8px] justify-start items-center bg-[#1B1726] [outline:1px_solid_#2A2537] [outline-offset:-0.5px] rounded-[4px]"
+            >
+              <svg
+                data-pencil-name="Search Icon"
+                viewBox="0 0 12 12"
+                preserveAspectRatio="xMidYMid meet"
+                data-icon-name="search"
+                data-icon-set="lucide"
+                xmlns="http://www.w3.org/2000/svg"
+                class="box-border w-[12px] shrink-0 h-[12px] overflow-visible"
+              >
+                <path
+                  d="M5.147 1.008q-.035 .012-.202 .023-.492 .062-.996 .249-.504 .185-.937 .472-.337 .228-.642 .524-.305 .293-.533 .604-.554 .791-.744 1.74-.05 .24-.068 .396-.017 .155-.017 .492 0 .372 .023 .583 .024 .208 .109 .51 .167 .647 .515 1.23 .349 .58 .829 1.014 .349 .31 .701 .515 .354 .205 .788 .372 .911 .337 1.901 .252 .99-.085 1.843-.565 .108-.059 .287-.179 .179-.12 .252-.181l.047-.047 .949 .949q.961 .946 1.031 .99 .073 .041 .205 .041 .132 0 .202-.029 .074-.032 .156-.114 .085-.085 .114-.156 .032-.073 .032-.205 0-.132-.044-.202-.041-.073-.987-1.034l-.949-.949 .047-.059q.049-.047 .17-.217 .706-1.054 .764-2.32 .062-1.266-.548-2.37-.457-.829-1.218-1.409-.762-.583-1.676-.8-.252-.059-.463-.082-.208-.026-.519-.038-.372 0-.422 0zM5.783 2.016q.325 .011 .68 .12 .354 .108 .677 .275 .635 .337 1.104 .926 .469 .586 .648 1.283 .061 .24 .079 .428 .017 .184 .017 .436 0 .601-.167 1.117-.337 .996-1.148 1.637-.809 .642-1.852 .75-.17 .012-.422 .006-.252-.006-.419-.029-.457-.073-.89-.264-.431-.193-.803-.48-.12-.109-.302-.293-.178-.188-.284-.32-.492-.659-.636-1.453-.073-.372-.055-.779 .017-.407 .102-.768 .252-.984 1.02-1.678 .767-.698 1.764-.879 .155-.024 .36-.035 .205-.012 .299-.012z"
+                  fill="#655e76"
+                />
+              </svg>
+              <div
+                data-pencil-name="Search Txt"
+                class="text-[10px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+              >
+                Buscar no log…
+              </div>
+            </div>
+          </div>
+          <div
+            data-pencil-name="Timeline List"
+            class="box-border w-full [flex:1_1_0] flex flex-col gap-0 p-[0px_24px] justify-start items-start"
+          >
+            <div
+              data-pencil-name="Entry: 10:42"
+              class="[box-sizing:content-box] w-[1392px] h-[108.5px] shrink-0 flex flex-row gap-0 p-[14px_0px] justify-start items-start [border-width:0px_0px_1px_0px] [border-style:solid] [border-color:#1E1A28] [margin:0px_0px_-0.5px_0px]"
+            >
+              <div
+                data-pencil-name="E Time"
+                class="text-[10px]/[normal] box-border w-[40px] shrink-0 text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left"
+              >
+                10:42
+              </div>
+              <div
+                data-pencil-name="E Dot Col"
+                class="box-border w-[24px] shrink-0 h-fit flex flex-col gap-0 p-[3px_0px_0px_0px] justify-start items-center"
+              >
+                <div
+                  data-pencil-name="E Dot"
+                  class="box-border w-[8px] h-[8px] shrink-0 bg-[#C084FC] rounded-[50%]"
+                ></div>
+              </div>
+              <div
+                data-pencil-name="E Content"
+                class="box-border [flex:1_1_0] h-fit flex flex-col gap-[4px] justify-start items-start"
+              >
+                <div
+                  data-pencil-name="E Top"
+                  class="box-border w-full h-fit shrink-0 flex flex-row gap-[6px] justify-start items-center"
+                >
+                  <div
+                    data-pencil-name="E Bar"
+                    class="box-border w-[2px] shrink-0 h-[12px] bg-[#C084FC] rounded-[1px]"
+                  ></div>
+                  <div
+                    data-pencil-name="E Agent"
+                    class="text-[11px]/[normal] box-border text-[#C084FC] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+                  >
+                    Operações
+                  </div>
+                  <div
+                    data-pencil-name="E Type"
+                    class="box-border w-fit shrink-0 h-fit flex flex-row gap-[3px] p-[1px_6px] justify-start items-center bg-[#1B1726] rounded-[3px]"
+                  >
+                    <svg
+                      data-pencil-name="E Type Icon"
+                      viewBox="0 0 9 9"
+                      preserveAspectRatio="xMidYMid meet"
+                      data-icon-name="brain"
+                      data-icon-set="lucide"
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="box-border w-[9px] shrink-0 h-[9px] overflow-visible"
+                    >
+                      <path
+                        d="M3.221 .387q-.485 .046-.855 .384-.369 .336-.468 .813l-.008 .064-.09 .044q-.279 .134-.506 .365-.224 .228-.358 .507-.09 .198-.132 .365-.039 .167-.048 .391 0 .171 .013 .294 .013 .121 .051 .273l.035 .11-.064 .07q-.215 .27-.332 .64-.116 .369-.081 .711 .046 .378 .206 .699 .163 .319 .442 .552l.099 .081v.116q.018 .28 .121 .545 .103 .266 .266 .482 .072 .09 .193 .208 .121 .117 .222 .178 .349 .253 .795 .321 .446 .066 .868-.077 .108-.026 .257-.103 .15-.077 .24-.143 .09-.068 .215-.184 .126-.119 .156-.167 .033-.051 .042-.051 .009 0 .04 .051 .033 .048 .158 .171 .125 .121 .206 .174 .099 .072 .253 .149 .154 .077 .27 .112 .361 .116 .721 .081 .367-.026 .683-.189 .253-.125 .46-.325 .125-.116 .202-.22 .077-.103 .158-.237 .198-.369 .224-.776v-.116l.099-.081q.279-.233 .439-.552 .163-.321 .209-.699 .035-.342-.081-.711-.117-.37-.332-.64l-.064-.07 .035-.119q.073-.25 .064-.567-.009-.215-.05-.382-.04-.167-.13-.365-.134-.279-.36-.507-.224-.231-.504-.365l-.09-.044-.026-.128q-.072-.296-.27-.551-.198-.257-.468-.411-.189-.099-.416-.147-.224-.051-.43-.024-.541 .046-.91 .404l-.09 .09-.09-.09q-.369-.358-.91-.404-.099-.018-.14-.018-.04 0-.139 .018zM3.529 1.143q.242 .054 .404 .235 .055 .052 .108 .156 .055 .103 .068 .167 .013 .063 .017 .828 .005 .765-.004 .919-.026 .241-.108 .43-.116 .235-.296 .389-.18 .152-.451 .251-.153 .055-.226 .189-.018 .037-.026 .063-.009 .027-.009 .099 0 .073 .009 .103 .008 .031 .026 .069 .055 .116 .189 .18 .09 .044 .211 .022 .123-.022 .325-.117 .202-.094 .321-.193l.044-.029v.901q0 .91-.018 1.035-.008 .207-.09 .374-.081 .167-.224 .318-.127 .128-.244 .196-.116 .066-.279 .112-.072 .017-.123 .022-.048 .004-.156 .004-.171 0-.279-.026-.198-.055-.369-.176-.172-.123-.279-.283-.044-.073-.095-.172-.048-.099-.039-.103 .009-.004 .088 .004 .081 .009 .197 .009 .119 0 .172-.022 .055-.024 .116-.086 .064-.063 .086-.116 .024-.055 .024-.145 0-.09-.024-.143-.022-.055-.081-.112-.057-.059-.117-.086-.057-.028-.182-.037-.262-.017-.451-.108-.485-.243-.621-.802-.009-.052-.009-.219 0-.167 .026-.257 .11-.431 .488-.684 .09-.063 .125-.099 .035-.037 .064-.099 .053-.116 .026-.226-.055-.242-.288-.288-.054-.017-.059-.039-.004-.022-.004-.167 0-.512 .369-.846l.009-.009q.072-.064 .09-.064 .017 0 .046 .064l.009 .018q.061 .116 .116 .171 .055 .055 .154 .081 .169 .044 .319-.063 .149-.108 .149-.297 0-.055-.007-.086-.004-.03-.039-.094-.064-.143-.077-.191-.013-.051-.013-.187 0-.163 .026-.224 .064-.209 .211-.339 .149-.129 .356-.175 .145-.036 .299 0zM5.759 1.143q.128 .017 .235 .081 .244 .136 .343 .433 .026 .061 .026 .224 0 .136-.013 .187-.013 .048-.077 .191-.035 .064-.042 .094-.004 .031-.004 .086 0 .189 .149 .297 .15 .107 .319 .063 .099-.026 .154-.081 .055-.055 .116-.171l.009-.018q.029-.064 .046-.064 .018 0 .09 .064l.009 .009q.253 .224 .343 .549 .018 .064 .026 .231 .009 .165 0 .22-.008 .026-.017 .035-.009 .009-.046 .017-.233 .046-.288 .288-.027 .11 .026 .226 .029 .062 .064 .099 .035 .036 .125 .099 .433 .297 .514 .791 .035 .253-.05 .514-.086 .262-.275 .442-.297 .297-.756 .323-.125 .009-.184 .037-.058 .027-.117 .086-.057 .057-.081 .112-.022 .053-.022 .143 0 .09 .022 .145 .024 .053 .086 .116 .063 .062 .116 .086 .055 .022 .171 .022 .119 0 .198-.009 .081-.008 .09-.004 .009 .004-.042 .103-.048 .099-.092 .172-.107 .16-.279 .283-.171 .121-.369 .176-.108 .026-.279 .026-.108 0-.158-.004-.049-.005-.121-.022-.163-.046-.279-.112-.117-.068-.244-.196-.169-.169-.251-.378v-.017q-.046-.09-.054-.154-.009-.079-.018-.297l-.009-1.782 .044 .029q.09 .07 .248 .151 .159 .082 .293 .128 .189 .061 .318 .004 .132-.059 .187-.175 .018-.038 .026-.069 .009-.03 .009-.103 0-.072-.009-.099-.008-.026-.026-.063-.072-.134-.226-.189-.271-.099-.451-.251-.18-.154-.296-.389-.082-.189-.108-.43-.009-.154-.004-.919 .004-.765 .022-.828 .017-.064 .072-.167 .055-.104 .099-.156 .134-.145 .319-.207 .184-.064 .373-.028z"
+                        fill="#a855f7"
+                      />
+                    </svg>
+                    <div
+                      data-pencil-name="E Type Lbl"
+                      class="text-[8px]/[normal] box-border text-[#A855F7] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                    >
+                      decisão
+                    </div>
+                  </div>
+                  <div
+                    data-pencil-name="ETF"
+                    class="box-border [flex:1_1_0] h-[1px] flex flex-row gap-0 justify-start items-start"
+                  ></div>
+                  <div
+                    data-pencil-name="E Impact"
+                    class="text-[9px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                  >
+                    1 documento gerado
+                  </div>
+                </div>
+                <div
+                  data-pencil-name="E Action"
+                  class="text-[12px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+                >
+                  Gerou contrato enterprise
+                </div>
+                <div
+                  data-pencil-name="E Detail"
+                  class="text-[11px]/[15px] box-border w-full text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left"
+                >
+                  Template: enterprise-sla-48h. Cliente: Acme Corp. Valor: R$18k/mês. Incluiu
+                  cláusula de onboarding em 5 dias úteis.
+                </div>
+                <div
+                  data-pencil-name="E Reason"
+                  class="box-border w-full h-fit shrink-0 flex flex-row gap-[6px] p-[6px_10px] justify-start items-start bg-[#1B1726] rounded-[4px]"
+                >
+                  <svg
+                    data-pencil-name="E Brain"
+                    viewBox="0 0 11 11"
+                    preserveAspectRatio="xMidYMid meet"
+                    data-icon-name="brain"
+                    data-icon-set="lucide"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="box-border w-[11px] shrink-0 h-[11px] overflow-visible"
+                  >
+                    <path
+                      d="M3.937 .473q-.593 .056-1.045 .47-.451 .41-.572 .993l-.01 .078-.111 .054q-.341 .164-.617 .446-.274 .279-.438 .62-.11 .242-.161 .446-.048 .204-.059 .478 0 .209 .016 .36 .016 .147 .062 .333l.043 .134-.078 .086q-.263 .33-.406 .781-.142 .452-.099 .871 .056 .461 .252 .854 .199 .389 .54 .674l.121 .099v.142q.021 .341 .148 .666 .126 .325 .325 .589 .088 .11 .236 .255 .148 .142 .271 .217 .427 .309 .972 .392 .546 .081 1.061-.094 .132-.032 .314-.126 .183-.094 .293-.175 .11-.083 .263-.225 .153-.145 .191-.204 .04-.062 .051-.062 .011 0 .048 .062 .041 .059 .194 .209 .153 .148 .252 .212 .121 .089 .309 .183 .188 .094 .33 .137 .441 .142 .881 .099 .449-.032 .835-.231 .309-.153 .562-.397 .153-.142 .247-.269 .094-.126 .193-.29 .242-.451 .274-.948v-.142l.121-.099q.341-.285 .537-.674 .199-.393 .255-.854 .043-.419-.099-.871-.143-.451-.406-.781l-.078-.086 .043-.145q.089-.306 .078-.693-.011-.263-.062-.467-.048-.204-.158-.446-.164-.341-.44-.62-.274-.282-.615-.446l-.111-.054-.032-.156q-.088-.362-.33-.674-.242-.314-.572-.502-.231-.121-.508-.18-.274-.062-.526-.029-.661 .056-1.112 .494l-.11 .11-.11-.11q-.451-.438-1.112-.494-.121-.022-.172-.022-.048 0-.169 .022zM4.313 1.396q.295 .068 .494 .288 .067 .064 .132 .19 .067 .127 .083 .205 .016 .077 .021 1.012 .006 .935-.005 1.123-.032 .295-.131 .526-.143 .287-.363 .475-.22 .186-.551 .306-.188 .068-.276 .231-.022 .046-.032 .078-.011 .033-.011 .121 0 .089 .011 .126 .01 .038 .032 .084 .067 .142 .231 .22 .11 .054 .258 .027 .15-.027 .397-.143 .247-.115 .392-.236l.054-.035v1.101q0 1.112-.022 1.265-.01 .253-.11 .457-.099 .204-.274 .389-.155 .156-.298 .239-.142 .081-.341 .137-.088 .022-.15 .027-.059 .005-.191 .005-.209 0-.341-.032-.242-.067-.451-.215-.21-.15-.341-.346-.054-.089-.116-.21-.059-.121-.048-.126 .011-.005 .107 .005 .1 .011 .242 .011 .145 0 .21-.027 .067-.029 .142-.104 .078-.078 .105-.143 .029-.067 .029-.177 0-.11-.029-.175-.027-.067-.1-.137-.07-.072-.142-.104-.07-.035-.223-.046-.32-.021-.55-.131-.594-.299-.761-.981-.01-.064-.01-.268 0-.204 .032-.314 .134-.527 .596-.836 .11-.078 .153-.121 .043-.045 .078-.12 .065-.143 .032-.277-.067-.295-.351-.352-.068-.021-.073-.048-.005-.027-.005-.204 0-.626 .451-1.034l.011-.011q.088-.078 .11-.078 .021 0 .056 .078l.011 .022q.075 .142 .142 .209 .067 .067 .188 .099 .207 .054 .39-.078 .182-.131 .182-.362 0-.067-.008-.105-.005-.037-.048-.115-.078-.175-.094-.234-.016-.062-.016-.228 0-.199 .032-.274 .078-.255 .258-.414 .182-.158 .435-.215 .177-.043 .365 0zM7.039 1.396q.156 .022 .287 .1 .298 .166 .419 .529 .032 .075 .032 .274 0 .166-.016 .228-.016 .059-.094 .234-.043 .078-.051 .115-.005 .038-.005 .105 0 .231 .182 .362 .183 .132 .39 .078 .121-.032 .188-.099 .067-.067 .142-.209l.011-.022q.035-.078 .056-.078 .022 0 .11 .078l.011 .011q.309 .274 .419 .671 .022 .078 .032 .282 .011 .202 0 .269-.01 .032-.021 .043-.011 .01-.056 .021-.285 .057-.352 .352-.033 .134 .032 .277 .035 .075 .078 .12 .043 .043 .153 .121 .529 .363 .628 .967 .043 .309-.061 .629-.105 .319-.336 .539-.363 .363-.924 .395-.153 .011-.226 .046-.069 .032-.142 .104-.07 .07-.099 .137-.027 .065-.027 .175 0 .11 .027 .177 .029 .065 .104 .143 .078 .075 .143 .104 .067 .027 .209 .027 .145 0 .242-.011 .099-.01 .11-.005 .011 .005-.051 .126-.059 .121-.113 .21-.131 .196-.341 .346-.209 .148-.451 .215-.132 .032-.341 .032-.132 0-.193-.005-.059-.005-.148-.027-.199-.056-.341-.137-.143-.083-.298-.239-.207-.207-.306-.462v-.021q-.057-.11-.068-.188-.01-.097-.021-.363l-.011-2.178 .054 .035q.11 .086 .303 .185 .194 .1 .358 .156 .231 .075 .389 .005 .161-.072 .228-.214 .022-.046 .032-.084 .011-.037 .011-.126 0-.088-.011-.121-.01-.032-.032-.078-.088-.163-.276-.231-.331-.12-.551-.306-.22-.188-.362-.475-.1-.231-.132-.526-.011-.188-.005-1.123 .005-.935 .026-1.012 .022-.078 .089-.205 .067-.126 .121-.19 .164-.177 .389-.253 .226-.078 .457-.035z"
+                      fill="#655e76"
+                    />
+                  </svg>
+                  <div
+                    data-pencil-name="E Reason Text"
+                    class="text-[10px]/[14px] box-border [flex:1_1_0] text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal italic text-left"
+                  >
+                    Usou template enterprise porque valor &gt; R$10k e cliente classificado como
+                    enterprise por Vendas.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              data-pencil-name="Entry: 10:41"
+              class="[box-sizing:content-box] w-[1392px] h-[108.5px] shrink-0 flex flex-row gap-0 p-[14px_0px] justify-start items-start [border-width:0px_0px_1px_0px] [border-style:solid] [border-color:#1E1A28] [margin:0px_0px_-0.5px_0px]"
+            >
+              <div
+                data-pencil-name="E Time"
+                class="text-[10px]/[normal] box-border w-[40px] shrink-0 text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left"
+              >
+                10:41
+              </div>
+              <div
+                data-pencil-name="E Dot Col"
+                class="box-border w-[24px] shrink-0 h-fit flex flex-col gap-0 p-[3px_0px_0px_0px] justify-start items-center"
+              >
+                <div
+                  data-pencil-name="E Dot"
+                  class="box-border w-[8px] h-[8px] shrink-0 bg-[#C084FC] rounded-[50%]"
+                ></div>
+              </div>
+              <div
+                data-pencil-name="E Content"
+                class="box-border [flex:1_1_0] h-fit flex flex-col gap-[4px] justify-start items-start"
+              >
+                <div
+                  data-pencil-name="E Top"
+                  class="box-border w-full h-fit shrink-0 flex flex-row gap-[6px] justify-start items-center"
+                >
+                  <div
+                    data-pencil-name="E Bar"
+                    class="box-border w-[2px] shrink-0 h-[12px] bg-[#C084FC] rounded-[1px]"
+                  ></div>
+                  <div
+                    data-pencil-name="E Agent"
+                    class="text-[11px]/[normal] box-border text-[#C084FC] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+                  >
+                    Operações
+                  </div>
+                  <div
+                    data-pencil-name="E Type"
+                    class="box-border w-fit shrink-0 h-fit flex flex-row gap-[3px] p-[1px_6px] justify-start items-center bg-[#1B1726] rounded-[3px]"
+                  >
+                    <svg
+                      data-pencil-name="E Type Icon"
+                      viewBox="0 0 9 9"
+                      preserveAspectRatio="xMidYMid meet"
+                      data-icon-name="shield-check"
+                      data-icon-set="lucide"
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="box-border w-[9px] shrink-0 h-[9px] overflow-visible"
+                    >
+                      <path
+                        d="M4.401 .387q-.224 .017-.442 .197-.331 .271-.643 .451-.31 .18-.653 .305-.198 .073-.378 .11-.18 .035-.43 .053-.154 .009-.236 .046-.125 .044-.244 .143-.116 .099-.169 .224l-.008 .02q-.047 .081-.055 .143-.009 .098-.018 .386v1.145q0 1.448 .009 1.582 .09 1.064 .712 1.855 .09 .107 .279 .296 .189 .189 .314 .288 .593 .477 1.468 .82 .296 .116 .422 .154 .153 .035 .279 .008 .107-.017 .342-.099 .873-.334 1.466-.773 .244-.171 .459-.389 .884-.881 .991-2.169 .009-.151 .009-1.582 0-1.432-.018-1.514-.046-.206-.204-.362-.156-.158-.354-.205-.063-.017-.244-.026-.314-.017-.619-.116-.523-.172-1-.497-.171-.116-.413-.314-.27-.215-.622-.18zM4.68 1.25q.413 .334 .855 .558 .782 .398 1.448 .442h.136l-.009 2.773q0 .215-.017 .323-.145 .863-.734 1.463-.589 .598-1.714 1.011l-.136 .055-.117-.035q-1.494-.549-2.078-1.433-.308-.459-.407-1.052-.017-.117-.017-.323l-.009-2.782h.125q.558-.035 1.189-.31 .63-.274 1.18-.725 .107-.09 .125-.09 .018 0 .18 .125zM5.535 3.384q-.044 .017-.081 .033-.036 .013-.684 .659l-.639 .639-.262-.259q-.171-.171-.233-.217-.081-.073-.127-.091-.044-.017-.125-.017-.081 0-.108 .009-.026 .008-.064 .026-.116 .064-.18 .171-.026 .055-.026 .163v.009q0 .09 .022 .136 .024 .044 .114 .143 .062 .072 .314 .325l.027 .026q.27 .271 .356 .352 .085 .079 .129 .099 .09 .044 .189 .035 .099-.009 .18-.064 .047-.035 .829-.817 .558-.558 .674-.683 .119-.128 .137-.174 .061-.178-.038-.336-.099-.158-.288-.167-.081-.009-.116 0z"
+                        fill="#fbbf24"
+                      />
+                    </svg>
+                    <div
+                      data-pencil-name="E Type Lbl"
+                      class="text-[8px]/[normal] box-border text-[#FBBF24] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                    >
+                      aprovação
+                    </div>
+                  </div>
+                  <div
+                    data-pencil-name="ETF"
+                    class="box-border [flex:1_1_0] h-[1px] flex flex-row gap-0 justify-start items-start"
+                  ></div>
+                  <div
+                    data-pencil-name="E Impact"
+                    class="text-[9px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                  >
+                    Bloqueado até decisão
+                  </div>
+                </div>
+                <div
+                  data-pencil-name="E Action"
+                  class="text-[12px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+                >
+                  Aguardando aprovação — enviar contrato para assinatura
+                </div>
+                <div
+                  data-pencil-name="E Detail"
+                  class="text-[11px]/[15px] box-border w-full text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left"
+                >
+                  Contrato de R$18k/mês para Acme Corp pronto para envio.
+                </div>
+                <div
+                  data-pencil-name="E Reason"
+                  class="box-border w-full h-fit shrink-0 flex flex-row gap-[6px] p-[6px_10px] justify-start items-start bg-[#1B1726] rounded-[4px]"
+                >
+                  <svg
+                    data-pencil-name="E Brain"
+                    viewBox="0 0 11 11"
+                    preserveAspectRatio="xMidYMid meet"
+                    data-icon-name="brain"
+                    data-icon-set="lucide"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="box-border w-[11px] shrink-0 h-[11px] overflow-visible"
+                  >
+                    <path
+                      d="M3.937 .473q-.593 .056-1.045 .47-.451 .41-.572 .993l-.01 .078-.111 .054q-.341 .164-.617 .446-.274 .279-.438 .62-.11 .242-.161 .446-.048 .204-.059 .478 0 .209 .016 .36 .016 .147 .062 .333l.043 .134-.078 .086q-.263 .33-.406 .781-.142 .452-.099 .871 .056 .461 .252 .854 .199 .389 .54 .674l.121 .099v.142q.021 .341 .148 .666 .126 .325 .325 .589 .088 .11 .236 .255 .148 .142 .271 .217 .427 .309 .972 .392 .546 .081 1.061-.094 .132-.032 .314-.126 .183-.094 .293-.175 .11-.083 .263-.225 .153-.145 .191-.204 .04-.062 .051-.062 .011 0 .048 .062 .041 .059 .194 .209 .153 .148 .252 .212 .121 .089 .309 .183 .188 .094 .33 .137 .441 .142 .881 .099 .449-.032 .835-.231 .309-.153 .562-.397 .153-.142 .247-.269 .094-.126 .193-.29 .242-.451 .274-.948v-.142l.121-.099q.341-.285 .537-.674 .199-.393 .255-.854 .043-.419-.099-.871-.143-.451-.406-.781l-.078-.086 .043-.145q.089-.306 .078-.693-.011-.263-.062-.467-.048-.204-.158-.446-.164-.341-.44-.62-.274-.282-.615-.446l-.111-.054-.032-.156q-.088-.362-.33-.674-.242-.314-.572-.502-.231-.121-.508-.18-.274-.062-.526-.029-.661 .056-1.112 .494l-.11 .11-.11-.11q-.451-.438-1.112-.494-.121-.022-.172-.022-.048 0-.169 .022zM4.313 1.396q.295 .068 .494 .288 .067 .064 .132 .19 .067 .127 .083 .205 .016 .077 .021 1.012 .006 .935-.005 1.123-.032 .295-.131 .526-.143 .287-.363 .475-.22 .186-.551 .306-.188 .068-.276 .231-.022 .046-.032 .078-.011 .033-.011 .121 0 .089 .011 .126 .01 .038 .032 .084 .067 .142 .231 .22 .11 .054 .258 .027 .15-.027 .397-.143 .247-.115 .392-.236l.054-.035v1.101q0 1.112-.022 1.265-.01 .253-.11 .457-.099 .204-.274 .389-.155 .156-.298 .239-.142 .081-.341 .137-.088 .022-.15 .027-.059 .005-.191 .005-.209 0-.341-.032-.242-.067-.451-.215-.21-.15-.341-.346-.054-.089-.116-.21-.059-.121-.048-.126 .011-.005 .107 .005 .1 .011 .242 .011 .145 0 .21-.027 .067-.029 .142-.104 .078-.078 .105-.143 .029-.067 .029-.177 0-.11-.029-.175-.027-.067-.1-.137-.07-.072-.142-.104-.07-.035-.223-.046-.32-.021-.55-.131-.594-.299-.761-.981-.01-.064-.01-.268 0-.204 .032-.314 .134-.527 .596-.836 .11-.078 .153-.121 .043-.045 .078-.12 .065-.143 .032-.277-.067-.295-.351-.352-.068-.021-.073-.048-.005-.027-.005-.204 0-.626 .451-1.034l.011-.011q.088-.078 .11-.078 .021 0 .056 .078l.011 .022q.075 .142 .142 .209 .067 .067 .188 .099 .207 .054 .39-.078 .182-.131 .182-.362 0-.067-.008-.105-.005-.037-.048-.115-.078-.175-.094-.234-.016-.062-.016-.228 0-.199 .032-.274 .078-.255 .258-.414 .182-.158 .435-.215 .177-.043 .365 0zM7.039 1.396q.156 .022 .287 .1 .298 .166 .419 .529 .032 .075 .032 .274 0 .166-.016 .228-.016 .059-.094 .234-.043 .078-.051 .115-.005 .038-.005 .105 0 .231 .182 .362 .183 .132 .39 .078 .121-.032 .188-.099 .067-.067 .142-.209l.011-.022q.035-.078 .056-.078 .022 0 .11 .078l.011 .011q.309 .274 .419 .671 .022 .078 .032 .282 .011 .202 0 .269-.01 .032-.021 .043-.011 .01-.056 .021-.285 .057-.352 .352-.033 .134 .032 .277 .035 .075 .078 .12 .043 .043 .153 .121 .529 .363 .628 .967 .043 .309-.061 .629-.105 .319-.336 .539-.363 .363-.924 .395-.153 .011-.226 .046-.069 .032-.142 .104-.07 .07-.099 .137-.027 .065-.027 .175 0 .11 .027 .177 .029 .065 .104 .143 .078 .075 .143 .104 .067 .027 .209 .027 .145 0 .242-.011 .099-.01 .11-.005 .011 .005-.051 .126-.059 .121-.113 .21-.131 .196-.341 .346-.209 .148-.451 .215-.132 .032-.341 .032-.132 0-.193-.005-.059-.005-.148-.027-.199-.056-.341-.137-.143-.083-.298-.239-.207-.207-.306-.462v-.021q-.057-.11-.068-.188-.01-.097-.021-.363l-.011-2.178 .054 .035q.11 .086 .303 .185 .194 .1 .358 .156 .231 .075 .389 .005 .161-.072 .228-.214 .022-.046 .032-.084 .011-.037 .011-.126 0-.088-.011-.121-.01-.032-.032-.078-.088-.163-.276-.231-.331-.12-.551-.306-.22-.188-.362-.475-.1-.231-.132-.526-.011-.188-.005-1.123 .005-.935 .026-1.012 .022-.078 .089-.205 .067-.126 .121-.19 .164-.177 .389-.253 .226-.078 .457-.035z"
+                      fill="#655e76"
+                    />
+                  </svg>
+                  <div
+                    data-pencil-name="E Reason Text"
+                    class="text-[10px]/[14px] box-border [flex:1_1_0] text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal italic text-left"
+                  >
+                    Regra de permissão: envio de contratos requer aprovação humana.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              data-pencil-name="Entry: 10:40"
+              class="[box-sizing:content-box] w-[1392px] h-[108.5px] shrink-0 flex flex-row gap-0 p-[14px_0px] justify-start items-start [border-width:0px_0px_1px_0px] [border-style:solid] [border-color:#1E1A28] [margin:0px_0px_-0.5px_0px]"
+            >
+              <div
+                data-pencil-name="E Time"
+                class="text-[10px]/[normal] box-border w-[40px] shrink-0 text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left"
+              >
+                10:40
+              </div>
+              <div
+                data-pencil-name="E Dot Col"
+                class="box-border w-[24px] shrink-0 h-fit flex flex-col gap-0 p-[3px_0px_0px_0px] justify-start items-center"
+              >
+                <div
+                  data-pencil-name="E Dot"
+                  class="box-border w-[8px] h-[8px] shrink-0 bg-[#A855F7] rounded-[50%]"
+                ></div>
+              </div>
+              <div
+                data-pencil-name="E Content"
+                class="box-border [flex:1_1_0] h-fit flex flex-col gap-[4px] justify-start items-start"
+              >
+                <div
+                  data-pencil-name="E Top"
+                  class="box-border w-full h-fit shrink-0 flex flex-row gap-[6px] justify-start items-center"
+                >
+                  <div
+                    data-pencil-name="E Bar"
+                    class="box-border w-[2px] shrink-0 h-[12px] bg-[#A855F7] rounded-[1px]"
+                  ></div>
+                  <div
+                    data-pencil-name="E Agent"
+                    class="text-[11px]/[normal] box-border text-[#A855F7] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+                  >
+                    Vendas
+                  </div>
+                  <div
+                    data-pencil-name="E Type"
+                    class="box-border w-fit shrink-0 h-fit flex flex-row gap-[3px] p-[1px_6px] justify-start items-center bg-[#1B1726] rounded-[3px]"
+                  >
+                    <svg
+                      data-pencil-name="E Type Icon"
+                      viewBox="0 0 9 9"
+                      preserveAspectRatio="xMidYMid meet"
+                      data-icon-name="database"
+                      data-icon-set="lucide"
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="box-border w-[9px] shrink-0 h-[9px] overflow-visible"
+                    >
+                      <path
+                        d="M4.177 .387q-.631 .017-1.206 .107-.576 .09-1.018 .244-1.026 .361-1.18 .945-.017 .064-.017 .451v2.366 2.366q0 .387 .017 .451 .137 .523 .954 .863 .558 .227 1.34 .343 .785 .117 1.622 .099 .855-.017 1.611-.163 .558-.107 .975-.283 .42-.176 .653-.395 .235-.22 .299-.464 .017-.064 .017-.442v-2.375-2.375q0-.378-.017-.442-.128-.494-.884-.826-.756-.334-1.997-.444-.189-.018-.45-.026l-.332-.009q-.09 0-.387 .009zM4.913 1.134q1.325 .063 2.107 .395 .198 .09 .336 .189 .141 .099 .132 .163 .009 .017-.046 .072-.169 .181-.615 .339-.446 .156-1.048 .246-.343 .046-.574 .059-.228 .013-.705 .013-.477 0-.708-.013-.228-.013-.571-.059-.521-.073-.927-.202-.404-.13-.62-.284-.063-.046-.114-.099-.048-.055-.048-.072 0-.064 .116-.154 .398-.305 1.327-.47 .932-.167 1.958-.123zM1.756 2.933q.558 .235 1.366 .352 .794 .108 1.648 .09 .881-.026 1.628-.189 .567-.116 1.044-.334l.064-.026-.009 1.692-.026 .037q-.038 .044-.141 .116-.103 .073-.211 .126-.593 .287-1.628 .402-1.035 .112-2.043-.007-.468-.053-.884-.156-.413-.103-.679-.233-.266-.132-.347-.239l-.035-.046-.009-1.692zM1.773 5.57q.747 .299 1.916 .398 .218 .026 .811 .026 .593 0 .811-.026 .989-.09 1.672-.308 .279-.099 .468-.189l.055-.026v1.683l-.035 .046q-.108 .152-.473 .306-.364 .151-.841 .241-.785 .154-1.657 .154-.872 0-1.657-.154-.477-.09-.841-.241-.365-.154-.473-.306l-.035-.046v-1.683l.073 .035q.061 .037 .206 .09z"
+                        fill="#a8a1ba"
+                      />
+                    </svg>
+                    <div
+                      data-pencil-name="E Type Lbl"
+                      class="text-[8px]/[normal] box-border text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                    >
+                      dados
+                    </div>
+                  </div>
+                  <div
+                    data-pencil-name="ETF"
+                    class="box-border [flex:1_1_0] h-[1px] flex flex-row gap-0 justify-start items-start"
+                  ></div>
+                  <div
+                    data-pencil-name="E Impact"
+                    class="text-[9px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                  >
+                    Handoff context atualizado
+                  </div>
+                </div>
+                <div
+                  data-pencil-name="E Action"
+                  class="text-[12px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+                >
+                  Enviou dados de faturamento para Operações
+                </div>
+                <div
+                  data-pencil-name="E Detail"
+                  class="text-[11px]/[15px] box-border w-full text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left"
+                >
+                  CNPJ: 12.345.678/0001-90. Razão social: Acme Corp Tecnologia Ltda. Contato:
+                  ana@acme.com.br
+                </div>
+                <div
+                  data-pencil-name="E Reason"
+                  class="box-border w-full h-fit shrink-0 flex flex-row gap-[6px] p-[6px_10px] justify-start items-start bg-[#1B1726] rounded-[4px]"
+                >
+                  <svg
+                    data-pencil-name="E Brain"
+                    viewBox="0 0 11 11"
+                    preserveAspectRatio="xMidYMid meet"
+                    data-icon-name="brain"
+                    data-icon-set="lucide"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="box-border w-[11px] shrink-0 h-[11px] overflow-visible"
+                  >
+                    <path
+                      d="M3.937 .473q-.593 .056-1.045 .47-.451 .41-.572 .993l-.01 .078-.111 .054q-.341 .164-.617 .446-.274 .279-.438 .62-.11 .242-.161 .446-.048 .204-.059 .478 0 .209 .016 .36 .016 .147 .062 .333l.043 .134-.078 .086q-.263 .33-.406 .781-.142 .452-.099 .871 .056 .461 .252 .854 .199 .389 .54 .674l.121 .099v.142q.021 .341 .148 .666 .126 .325 .325 .589 .088 .11 .236 .255 .148 .142 .271 .217 .427 .309 .972 .392 .546 .081 1.061-.094 .132-.032 .314-.126 .183-.094 .293-.175 .11-.083 .263-.225 .153-.145 .191-.204 .04-.062 .051-.062 .011 0 .048 .062 .041 .059 .194 .209 .153 .148 .252 .212 .121 .089 .309 .183 .188 .094 .33 .137 .441 .142 .881 .099 .449-.032 .835-.231 .309-.153 .562-.397 .153-.142 .247-.269 .094-.126 .193-.29 .242-.451 .274-.948v-.142l.121-.099q.341-.285 .537-.674 .199-.393 .255-.854 .043-.419-.099-.871-.143-.451-.406-.781l-.078-.086 .043-.145q.089-.306 .078-.693-.011-.263-.062-.467-.048-.204-.158-.446-.164-.341-.44-.62-.274-.282-.615-.446l-.111-.054-.032-.156q-.088-.362-.33-.674-.242-.314-.572-.502-.231-.121-.508-.18-.274-.062-.526-.029-.661 .056-1.112 .494l-.11 .11-.11-.11q-.451-.438-1.112-.494-.121-.022-.172-.022-.048 0-.169 .022zM4.313 1.396q.295 .068 .494 .288 .067 .064 .132 .19 .067 .127 .083 .205 .016 .077 .021 1.012 .006 .935-.005 1.123-.032 .295-.131 .526-.143 .287-.363 .475-.22 .186-.551 .306-.188 .068-.276 .231-.022 .046-.032 .078-.011 .033-.011 .121 0 .089 .011 .126 .01 .038 .032 .084 .067 .142 .231 .22 .11 .054 .258 .027 .15-.027 .397-.143 .247-.115 .392-.236l.054-.035v1.101q0 1.112-.022 1.265-.01 .253-.11 .457-.099 .204-.274 .389-.155 .156-.298 .239-.142 .081-.341 .137-.088 .022-.15 .027-.059 .005-.191 .005-.209 0-.341-.032-.242-.067-.451-.215-.21-.15-.341-.346-.054-.089-.116-.21-.059-.121-.048-.126 .011-.005 .107 .005 .1 .011 .242 .011 .145 0 .21-.027 .067-.029 .142-.104 .078-.078 .105-.143 .029-.067 .029-.177 0-.11-.029-.175-.027-.067-.1-.137-.07-.072-.142-.104-.07-.035-.223-.046-.32-.021-.55-.131-.594-.299-.761-.981-.01-.064-.01-.268 0-.204 .032-.314 .134-.527 .596-.836 .11-.078 .153-.121 .043-.045 .078-.12 .065-.143 .032-.277-.067-.295-.351-.352-.068-.021-.073-.048-.005-.027-.005-.204 0-.626 .451-1.034l.011-.011q.088-.078 .11-.078 .021 0 .056 .078l.011 .022q.075 .142 .142 .209 .067 .067 .188 .099 .207 .054 .39-.078 .182-.131 .182-.362 0-.067-.008-.105-.005-.037-.048-.115-.078-.175-.094-.234-.016-.062-.016-.228 0-.199 .032-.274 .078-.255 .258-.414 .182-.158 .435-.215 .177-.043 .365 0zM7.039 1.396q.156 .022 .287 .1 .298 .166 .419 .529 .032 .075 .032 .274 0 .166-.016 .228-.016 .059-.094 .234-.043 .078-.051 .115-.005 .038-.005 .105 0 .231 .182 .362 .183 .132 .39 .078 .121-.032 .188-.099 .067-.067 .142-.209l.011-.022q.035-.078 .056-.078 .022 0 .11 .078l.011 .011q.309 .274 .419 .671 .022 .078 .032 .282 .011 .202 0 .269-.01 .032-.021 .043-.011 .01-.056 .021-.285 .057-.352 .352-.033 .134 .032 .277 .035 .075 .078 .12 .043 .043 .153 .121 .529 .363 .628 .967 .043 .309-.061 .629-.105 .319-.336 .539-.363 .363-.924 .395-.153 .011-.226 .046-.069 .032-.142 .104-.07 .07-.099 .137-.027 .065-.027 .175 0 .11 .027 .177 .029 .065 .104 .143 .078 .075 .143 .104 .067 .027 .209 .027 .145 0 .242-.011 .099-.01 .11-.005 .011 .005-.051 .126-.059 .121-.113 .21-.131 .196-.341 .346-.209 .148-.451 .215-.132 .032-.341 .032-.132 0-.193-.005-.059-.005-.148-.027-.199-.056-.341-.137-.143-.083-.298-.239-.207-.207-.306-.462v-.021q-.057-.11-.068-.188-.01-.097-.021-.363l-.011-2.178 .054 .035q.11 .086 .303 .185 .194 .1 .358 .156 .231 .075 .389 .005 .161-.072 .228-.214 .022-.046 .032-.084 .011-.037 .011-.126 0-.088-.011-.121-.01-.032-.032-.078-.088-.163-.276-.231-.331-.12-.551-.306-.22-.188-.362-.475-.1-.231-.132-.526-.011-.188-.005-1.123 .005-.935 .026-1.012 .022-.078 .089-.205 .067-.126 .121-.19 .164-.177 .389-.253 .226-.078 .457-.035z"
+                      fill="#655e76"
+                    />
+                  </svg>
+                  <div
+                    data-pencil-name="E Reason Text"
+                    class="text-[10px]/[14px] box-border [flex:1_1_0] text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal italic text-left"
+                  >
+                    Dados solicitados por Operações para geração do contrato.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              data-pencil-name="Entry: 10:38"
+              class="[box-sizing:content-box] w-[1392px] h-[108.5px] shrink-0 flex flex-row gap-0 p-[14px_0px] justify-start items-start [border-width:0px_0px_1px_0px] [border-style:solid] [border-color:#1E1A28] [margin:0px_0px_-0.5px_0px]"
+            >
+              <div
+                data-pencil-name="E Time"
+                class="text-[10px]/[normal] box-border w-[40px] shrink-0 text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left"
+              >
+                10:38
+              </div>
+              <div
+                data-pencil-name="E Dot Col"
+                class="box-border w-[24px] shrink-0 h-fit flex flex-col gap-0 p-[3px_0px_0px_0px] justify-start items-center"
+              >
+                <div
+                  data-pencil-name="E Dot"
+                  class="box-border w-[8px] h-[8px] shrink-0 bg-[#A855F7] rounded-[50%]"
+                ></div>
+              </div>
+              <div
+                data-pencil-name="E Content"
+                class="box-border [flex:1_1_0] h-fit flex flex-col gap-[4px] justify-start items-start"
+              >
+                <div
+                  data-pencil-name="E Top"
+                  class="box-border w-full h-fit shrink-0 flex flex-row gap-[6px] justify-start items-center"
+                >
+                  <div
+                    data-pencil-name="E Bar"
+                    class="box-border w-[2px] shrink-0 h-[12px] bg-[#A855F7] rounded-[1px]"
+                  ></div>
+                  <div
+                    data-pencil-name="E Agent"
+                    class="text-[11px]/[normal] box-border text-[#A855F7] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+                  >
+                    Vendas
+                  </div>
+                  <div
+                    data-pencil-name="E Type"
+                    class="box-border w-fit shrink-0 h-fit flex flex-row gap-[3px] p-[1px_6px] justify-start items-center bg-[#1B1726] rounded-[3px]"
+                  >
+                    <svg
+                      data-pencil-name="E Type Icon"
+                      viewBox="0 0 9 9"
+                      preserveAspectRatio="xMidYMid meet"
+                      data-icon-name="arrow-right-left"
+                      data-icon-set="lucide"
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="box-border w-[9px] shrink-0 h-[9px] overflow-visible"
+                    >
+                      <path
+                        d="M5.869 .773q-.064 .029-.123 .084-.057 .053-.086 .112-.026 .057-.026 .147v.018q0 .081 .017 .127 .018 .044 .119 .152 .062 .072 .323 .325l.503 .512h-2.564q-2.555 0-2.615 .013-.059 .013-.118 .051-.058 .035-.101 .09-.082 .107-.073 .248 .009 .139 .116 .237 .082 .082 .189 .099 .073 .018 2.611 .018h2.546l-.45 .442q-.288 .296-.374 .386-.083 .09-.103 .134-.07 .154-.009 .299 .064 .143 .207 .207 .145 .061 .299-.009 .044-.02 .187-.154 .145-.134 .676-.675 .791-.793 .818-.85 .028-.059 .028-.158v-.026q.009-.073-.017-.128-.046-.061-.198-.224-.11-.108-.514-.523l-.125-.116q-.794-.8-.853-.827-.057-.028-.147-.028-.09 0-.143 .017zM2.907 4.509q-.055 .017-.108 .055-.072 .052-.244 .233l-.575 .567q-.791 .793-.82 .852-.026 .057-.026 .156v.026q-.009 .073 .017 .128 .047 .061 .198 .224 .11 .116 .523 .523l.125 .125q.567 .567 .692 .69 .128 .121 .174 .139 .134 .044 .273-.009 .14-.055 .204-.18 .026-.064 .026-.154v-.018q0-.081-.017-.125-.018-.046-.119-.154-.062-.072-.323-.325l-.503-.512h4.59q.448-.009 .576-.018 .09-.008 .125-.037l.017-.018q.137-.09 .159-.237 .022-.149-.064-.279-.086-.132-.246-.149-.073-.018-2.611-.018h-2.537l.45-.442q.288-.296 .371-.386 .086-.09 .106-.134 .061-.145 .006-.288-.052-.145-.195-.209-.046-.026-.123-.031-.077-.004-.121 .005z"
+                        fill="#60a5fa"
+                      />
+                    </svg>
+                    <div
+                      data-pencil-name="E Type Lbl"
+                      class="text-[8px]/[normal] box-border text-[#60A5FA] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                    >
+                      handoff
+                    </div>
+                  </div>
+                  <div
+                    data-pencil-name="ETF"
+                    class="box-border [flex:1_1_0] h-[1px] flex flex-row gap-0 justify-start items-start"
+                  ></div>
+                  <div
+                    data-pencil-name="E Impact"
+                    class="text-[9px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                  >
+                    1 tarefa transferida, 3 anexos
+                  </div>
+                </div>
+                <div
+                  data-pencil-name="E Action"
+                  class="text-[12px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+                >
+                  Handoff para Operações — Lead Acme Corp
+                </div>
+                <div
+                  data-pencil-name="E Detail"
+                  class="text-[11px]/[15px] box-border w-full text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left"
+                >
+                  Lead qualificado como enterprise. CTO é decisor. Proposta R$18k/mês aprovada pelo
+                  cliente.
+                </div>
+                <div
+                  data-pencil-name="E Reason"
+                  class="box-border w-full h-fit shrink-0 flex flex-row gap-[6px] p-[6px_10px] justify-start items-start bg-[#1B1726] rounded-[4px]"
+                >
+                  <svg
+                    data-pencil-name="E Brain"
+                    viewBox="0 0 11 11"
+                    preserveAspectRatio="xMidYMid meet"
+                    data-icon-name="brain"
+                    data-icon-set="lucide"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="box-border w-[11px] shrink-0 h-[11px] overflow-visible"
+                  >
+                    <path
+                      d="M3.937 .473q-.593 .056-1.045 .47-.451 .41-.572 .993l-.01 .078-.111 .054q-.341 .164-.617 .446-.274 .279-.438 .62-.11 .242-.161 .446-.048 .204-.059 .478 0 .209 .016 .36 .016 .147 .062 .333l.043 .134-.078 .086q-.263 .33-.406 .781-.142 .452-.099 .871 .056 .461 .252 .854 .199 .389 .54 .674l.121 .099v.142q.021 .341 .148 .666 .126 .325 .325 .589 .088 .11 .236 .255 .148 .142 .271 .217 .427 .309 .972 .392 .546 .081 1.061-.094 .132-.032 .314-.126 .183-.094 .293-.175 .11-.083 .263-.225 .153-.145 .191-.204 .04-.062 .051-.062 .011 0 .048 .062 .041 .059 .194 .209 .153 .148 .252 .212 .121 .089 .309 .183 .188 .094 .33 .137 .441 .142 .881 .099 .449-.032 .835-.231 .309-.153 .562-.397 .153-.142 .247-.269 .094-.126 .193-.29 .242-.451 .274-.948v-.142l.121-.099q.341-.285 .537-.674 .199-.393 .255-.854 .043-.419-.099-.871-.143-.451-.406-.781l-.078-.086 .043-.145q.089-.306 .078-.693-.011-.263-.062-.467-.048-.204-.158-.446-.164-.341-.44-.62-.274-.282-.615-.446l-.111-.054-.032-.156q-.088-.362-.33-.674-.242-.314-.572-.502-.231-.121-.508-.18-.274-.062-.526-.029-.661 .056-1.112 .494l-.11 .11-.11-.11q-.451-.438-1.112-.494-.121-.022-.172-.022-.048 0-.169 .022zM4.313 1.396q.295 .068 .494 .288 .067 .064 .132 .19 .067 .127 .083 .205 .016 .077 .021 1.012 .006 .935-.005 1.123-.032 .295-.131 .526-.143 .287-.363 .475-.22 .186-.551 .306-.188 .068-.276 .231-.022 .046-.032 .078-.011 .033-.011 .121 0 .089 .011 .126 .01 .038 .032 .084 .067 .142 .231 .22 .11 .054 .258 .027 .15-.027 .397-.143 .247-.115 .392-.236l.054-.035v1.101q0 1.112-.022 1.265-.01 .253-.11 .457-.099 .204-.274 .389-.155 .156-.298 .239-.142 .081-.341 .137-.088 .022-.15 .027-.059 .005-.191 .005-.209 0-.341-.032-.242-.067-.451-.215-.21-.15-.341-.346-.054-.089-.116-.21-.059-.121-.048-.126 .011-.005 .107 .005 .1 .011 .242 .011 .145 0 .21-.027 .067-.029 .142-.104 .078-.078 .105-.143 .029-.067 .029-.177 0-.11-.029-.175-.027-.067-.1-.137-.07-.072-.142-.104-.07-.035-.223-.046-.32-.021-.55-.131-.594-.299-.761-.981-.01-.064-.01-.268 0-.204 .032-.314 .134-.527 .596-.836 .11-.078 .153-.121 .043-.045 .078-.12 .065-.143 .032-.277-.067-.295-.351-.352-.068-.021-.073-.048-.005-.027-.005-.204 0-.626 .451-1.034l.011-.011q.088-.078 .11-.078 .021 0 .056 .078l.011 .022q.075 .142 .142 .209 .067 .067 .188 .099 .207 .054 .39-.078 .182-.131 .182-.362 0-.067-.008-.105-.005-.037-.048-.115-.078-.175-.094-.234-.016-.062-.016-.228 0-.199 .032-.274 .078-.255 .258-.414 .182-.158 .435-.215 .177-.043 .365 0zM7.039 1.396q.156 .022 .287 .1 .298 .166 .419 .529 .032 .075 .032 .274 0 .166-.016 .228-.016 .059-.094 .234-.043 .078-.051 .115-.005 .038-.005 .105 0 .231 .182 .362 .183 .132 .39 .078 .121-.032 .188-.099 .067-.067 .142-.209l.011-.022q.035-.078 .056-.078 .022 0 .11 .078l.011 .011q.309 .274 .419 .671 .022 .078 .032 .282 .011 .202 0 .269-.01 .032-.021 .043-.011 .01-.056 .021-.285 .057-.352 .352-.033 .134 .032 .277 .035 .075 .078 .12 .043 .043 .153 .121 .529 .363 .628 .967 .043 .309-.061 .629-.105 .319-.336 .539-.363 .363-.924 .395-.153 .011-.226 .046-.069 .032-.142 .104-.07 .07-.099 .137-.027 .065-.027 .175 0 .11 .027 .177 .029 .065 .104 .143 .078 .075 .143 .104 .067 .027 .209 .027 .145 0 .242-.011 .099-.01 .11-.005 .011 .005-.051 .126-.059 .121-.113 .21-.131 .196-.341 .346-.209 .148-.451 .215-.132 .032-.341 .032-.132 0-.193-.005-.059-.005-.148-.027-.199-.056-.341-.137-.143-.083-.298-.239-.207-.207-.306-.462v-.021q-.057-.11-.068-.188-.01-.097-.021-.363l-.011-2.178 .054 .035q.11 .086 .303 .185 .194 .1 .358 .156 .231 .075 .389 .005 .161-.072 .228-.214 .022-.046 .032-.084 .011-.037 .011-.126 0-.088-.011-.121-.01-.032-.032-.078-.088-.163-.276-.231-.331-.12-.551-.306-.22-.188-.362-.475-.1-.231-.132-.526-.011-.188-.005-1.123 .005-.935 .026-1.012 .022-.078 .089-.205 .067-.126 .121-.19 .164-.177 .389-.253 .226-.078 .457-.035z"
+                      fill="#655e76"
+                    />
+                  </svg>
+                  <div
+                    data-pencil-name="E Reason Text"
+                    class="text-[10px]/[14px] box-border [flex:1_1_0] text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal italic text-left"
+                  >
+                    Lead passou todos os critérios de qualificação: budget confirmado, decisor
+                    identificado, timeline &lt; 30 dias.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              data-pencil-name="Entry: 10:37"
+              class="[box-sizing:content-box] w-[1392px] h-[108.5px] shrink-0 flex flex-row gap-0 p-[14px_0px] justify-start items-start [border-width:0px_0px_1px_0px] [border-style:solid] [border-color:#1E1A28] [margin:0px_0px_-0.5px_0px]"
+            >
+              <div
+                data-pencil-name="E Time"
+                class="text-[10px]/[normal] box-border w-[40px] shrink-0 text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left"
+              >
+                10:37
+              </div>
+              <div
+                data-pencil-name="E Dot Col"
+                class="box-border w-[24px] shrink-0 h-fit flex flex-col gap-0 p-[3px_0px_0px_0px] justify-start items-center"
+              >
+                <div
+                  data-pencil-name="E Dot"
+                  class="box-border w-[8px] h-[8px] shrink-0 bg-[#60A5FA] rounded-[50%]"
+                ></div>
+              </div>
+              <div
+                data-pencil-name="E Content"
+                class="box-border [flex:1_1_0] h-fit flex flex-col gap-[4px] justify-start items-start"
+              >
+                <div
+                  data-pencil-name="E Top"
+                  class="box-border w-full h-fit shrink-0 flex flex-row gap-[6px] justify-start items-center"
+                >
+                  <div
+                    data-pencil-name="E Bar"
+                    class="box-border w-[2px] shrink-0 h-[12px] bg-[#60A5FA] rounded-[1px]"
+                  ></div>
+                  <div
+                    data-pencil-name="E Agent"
+                    class="text-[11px]/[normal] box-border text-[#60A5FA] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+                  >
+                    Atendimento
+                  </div>
+                  <div
+                    data-pencil-name="E Type"
+                    class="box-border w-fit shrink-0 h-fit flex flex-row gap-[3px] p-[1px_6px] justify-start items-center bg-[#F43F5E10] rounded-[3px]"
+                  >
+                    <svg
+                      data-pencil-name="E Type Icon"
+                      viewBox="0 0 9 9"
+                      preserveAspectRatio="xMidYMid meet"
+                      data-icon-name="triangle-alert"
+                      data-icon-set="lucide"
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="box-border w-[9px] shrink-0 h-[9px] overflow-visible"
+                    >
+                      <path
+                        d="M4.419 .747q-.297 .018-.567 .198-.073 .055-.158 .145-.086 .09-.13 .151-.073 .108-1.575 2.743-1.503 2.632-1.53 2.693-.081 .189-.081 .416-.009 .125 .004 .211 .014 .085 .051 .193 .099 .279 .323 .472 .224 .194 .523 .258 .053 .017 .576 .017h2.645 2.718q.442 0 .512-.017 .325-.073 .558-.308 .334-.332 .334-.791 0-.27-.116-.503-.038-.064-1.523-2.663-1.483-2.602-1.538-2.692-.117-.189-.319-.323-.202-.136-.419-.182-.152-.027-.288-.018zM4.663 1.529q.061 .038 .101 .088 .041 .049 1.558 2.703 1.518 2.654 1.535 2.709 .044 .145-.033 .279-.074 .134-.228 .18-.044 .009-.549 .009h-5.634l-.073-.035q-.125-.055-.189-.189-.026-.064-.026-.149 0-.086 .031-.148 .033-.063 1.516-2.669 1.485-2.606 1.523-2.659 .072-.099 .211-.134 .138-.037 .257 .024zM4.401 3.015q-.162 .055-.244 .197l-.026 .055v1.585q0 .116 .022 .171 .024 .053 .077 .108 .055 .052 .121 .085 .068 .031 .149 .031 .081 0 .147-.031 .068-.033 .121-.085 .055-.055 .077-.108 .024-.055 .024-.171v-1.585l-.026-.055q-.064-.116-.18-.171-.055-.026-.145-.031-.09-.004-.117 .005zM4.436 6.012q-.116 .017-.206 .107-.134 .137-.099 .326 .035 .189 .206 .27 .064 .026 .163 .026 .163 0 .27-.107 .082-.082 .099-.198 .035-.189-.101-.323-.134-.136-.332-.101z"
+                        fill="#f43f5e"
+                      />
+                    </svg>
+                    <div
+                      data-pencil-name="E Type Lbl"
+                      class="text-[8px]/[normal] box-border text-[#F43F5E] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                    >
+                      erro
+                    </div>
+                  </div>
+                  <div
+                    data-pencil-name="ETF"
+                    class="box-border [flex:1_1_0] h-[1px] flex flex-row gap-0 justify-start items-start"
+                  ></div>
+                  <div
+                    data-pencil-name="E Impact"
+                    class="text-[9px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                  >
+                    1 tarefa pausada, 2 na fila
+                  </div>
+                </div>
+                <div
+                  data-pencil-name="E Action"
+                  class="text-[12px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+                >
+                  Erro de memória ao processar ticket #847
+                </div>
+                <div
+                  data-pencil-name="E Detail"
+                  class="text-[11px]/[15px] box-border w-full text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left"
+                >
+                  O modelo openbot-local excedeu o limite de contexto ao processar histórico longo
+                  do ticket.
+                </div>
+                <div
+                  data-pencil-name="E Reason"
+                  class="box-border w-full h-fit shrink-0 flex flex-row gap-[6px] p-[6px_10px] justify-start items-start bg-[#1B1726] rounded-[4px]"
+                >
+                  <svg
+                    data-pencil-name="E Brain"
+                    viewBox="0 0 11 11"
+                    preserveAspectRatio="xMidYMid meet"
+                    data-icon-name="brain"
+                    data-icon-set="lucide"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="box-border w-[11px] shrink-0 h-[11px] overflow-visible"
+                  >
+                    <path
+                      d="M3.937 .473q-.593 .056-1.045 .47-.451 .41-.572 .993l-.01 .078-.111 .054q-.341 .164-.617 .446-.274 .279-.438 .62-.11 .242-.161 .446-.048 .204-.059 .478 0 .209 .016 .36 .016 .147 .062 .333l.043 .134-.078 .086q-.263 .33-.406 .781-.142 .452-.099 .871 .056 .461 .252 .854 .199 .389 .54 .674l.121 .099v.142q.021 .341 .148 .666 .126 .325 .325 .589 .088 .11 .236 .255 .148 .142 .271 .217 .427 .309 .972 .392 .546 .081 1.061-.094 .132-.032 .314-.126 .183-.094 .293-.175 .11-.083 .263-.225 .153-.145 .191-.204 .04-.062 .051-.062 .011 0 .048 .062 .041 .059 .194 .209 .153 .148 .252 .212 .121 .089 .309 .183 .188 .094 .33 .137 .441 .142 .881 .099 .449-.032 .835-.231 .309-.153 .562-.397 .153-.142 .247-.269 .094-.126 .193-.29 .242-.451 .274-.948v-.142l.121-.099q.341-.285 .537-.674 .199-.393 .255-.854 .043-.419-.099-.871-.143-.451-.406-.781l-.078-.086 .043-.145q.089-.306 .078-.693-.011-.263-.062-.467-.048-.204-.158-.446-.164-.341-.44-.62-.274-.282-.615-.446l-.111-.054-.032-.156q-.088-.362-.33-.674-.242-.314-.572-.502-.231-.121-.508-.18-.274-.062-.526-.029-.661 .056-1.112 .494l-.11 .11-.11-.11q-.451-.438-1.112-.494-.121-.022-.172-.022-.048 0-.169 .022zM4.313 1.396q.295 .068 .494 .288 .067 .064 .132 .19 .067 .127 .083 .205 .016 .077 .021 1.012 .006 .935-.005 1.123-.032 .295-.131 .526-.143 .287-.363 .475-.22 .186-.551 .306-.188 .068-.276 .231-.022 .046-.032 .078-.011 .033-.011 .121 0 .089 .011 .126 .01 .038 .032 .084 .067 .142 .231 .22 .11 .054 .258 .027 .15-.027 .397-.143 .247-.115 .392-.236l.054-.035v1.101q0 1.112-.022 1.265-.01 .253-.11 .457-.099 .204-.274 .389-.155 .156-.298 .239-.142 .081-.341 .137-.088 .022-.15 .027-.059 .005-.191 .005-.209 0-.341-.032-.242-.067-.451-.215-.21-.15-.341-.346-.054-.089-.116-.21-.059-.121-.048-.126 .011-.005 .107 .005 .1 .011 .242 .011 .145 0 .21-.027 .067-.029 .142-.104 .078-.078 .105-.143 .029-.067 .029-.177 0-.11-.029-.175-.027-.067-.1-.137-.07-.072-.142-.104-.07-.035-.223-.046-.32-.021-.55-.131-.594-.299-.761-.981-.01-.064-.01-.268 0-.204 .032-.314 .134-.527 .596-.836 .11-.078 .153-.121 .043-.045 .078-.12 .065-.143 .032-.277-.067-.295-.351-.352-.068-.021-.073-.048-.005-.027-.005-.204 0-.626 .451-1.034l.011-.011q.088-.078 .11-.078 .021 0 .056 .078l.011 .022q.075 .142 .142 .209 .067 .067 .188 .099 .207 .054 .39-.078 .182-.131 .182-.362 0-.067-.008-.105-.005-.037-.048-.115-.078-.175-.094-.234-.016-.062-.016-.228 0-.199 .032-.274 .078-.255 .258-.414 .182-.158 .435-.215 .177-.043 .365 0zM7.039 1.396q.156 .022 .287 .1 .298 .166 .419 .529 .032 .075 .032 .274 0 .166-.016 .228-.016 .059-.094 .234-.043 .078-.051 .115-.005 .038-.005 .105 0 .231 .182 .362 .183 .132 .39 .078 .121-.032 .188-.099 .067-.067 .142-.209l.011-.022q.035-.078 .056-.078 .022 0 .11 .078l.011 .011q.309 .274 .419 .671 .022 .078 .032 .282 .011 .202 0 .269-.01 .032-.021 .043-.011 .01-.056 .021-.285 .057-.352 .352-.033 .134 .032 .277 .035 .075 .078 .12 .043 .043 .153 .121 .529 .363 .628 .967 .043 .309-.061 .629-.105 .319-.336 .539-.363 .363-.924 .395-.153 .011-.226 .046-.069 .032-.142 .104-.07 .07-.099 .137-.027 .065-.027 .175 0 .11 .027 .177 .029 .065 .104 .143 .078 .075 .143 .104 .067 .027 .209 .027 .145 0 .242-.011 .099-.01 .11-.005 .011 .005-.051 .126-.059 .121-.113 .21-.131 .196-.341 .346-.209 .148-.451 .215-.132 .032-.341 .032-.132 0-.193-.005-.059-.005-.148-.027-.199-.056-.341-.137-.143-.083-.298-.239-.207-.207-.306-.462v-.021q-.057-.11-.068-.188-.01-.097-.021-.363l-.011-2.178 .054 .035q.11 .086 .303 .185 .194 .1 .358 .156 .231 .075 .389 .005 .161-.072 .228-.214 .022-.046 .032-.084 .011-.037 .011-.126 0-.088-.011-.121-.01-.032-.032-.078-.088-.163-.276-.231-.331-.12-.551-.306-.22-.188-.362-.475-.1-.231-.132-.526-.011-.188-.005-1.123 .005-.935 .026-1.012 .022-.078 .089-.205 .067-.126 .121-.19 .164-.177 .389-.253 .226-.078 .457-.035z"
+                      fill="#655e76"
+                    />
+                  </svg>
+                  <div
+                    data-pencil-name="E Reason Text"
+                    class="text-[10px]/[14px] box-border [flex:1_1_0] text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal italic text-left"
+                  >
+                    Ticket tinha 47 mensagens anteriores. Modelo tentou incluir todas no contexto.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              data-pencil-name="Entry: 10:30"
+              class="[box-sizing:content-box] w-[1392px] h-[108.5px] shrink-0 flex flex-row gap-0 p-[14px_0px] justify-start items-start [border-width:0px_0px_1px_0px] [border-style:solid] [border-color:#1E1A28] [margin:0px_0px_-0.5px_0px]"
+            >
+              <div
+                data-pencil-name="E Time"
+                class="text-[10px]/[normal] box-border w-[40px] shrink-0 text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left"
+              >
+                10:30
+              </div>
+              <div
+                data-pencil-name="E Dot Col"
+                class="box-border w-[24px] shrink-0 h-fit flex flex-col gap-0 p-[3px_0px_0px_0px] justify-start items-center"
+              >
+                <div
+                  data-pencil-name="E Dot"
+                  class="box-border w-[8px] h-[8px] shrink-0 bg-[#A855F7] rounded-[50%]"
+                ></div>
+              </div>
+              <div
+                data-pencil-name="E Content"
+                class="box-border [flex:1_1_0] h-fit flex flex-col gap-[4px] justify-start items-start"
+              >
+                <div
+                  data-pencil-name="E Top"
+                  class="box-border w-full h-fit shrink-0 flex flex-row gap-[6px] justify-start items-center"
+                >
+                  <div
+                    data-pencil-name="E Bar"
+                    class="box-border w-[2px] shrink-0 h-[12px] bg-[#A855F7] rounded-[1px]"
+                  ></div>
+                  <div
+                    data-pencil-name="E Agent"
+                    class="text-[11px]/[normal] box-border text-[#A855F7] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+                  >
+                    Vendas
+                  </div>
+                  <div
+                    data-pencil-name="E Type"
+                    class="box-border w-fit shrink-0 h-fit flex flex-row gap-[3px] p-[1px_6px] justify-start items-center bg-[#1B1726] rounded-[3px]"
+                  >
+                    <svg
+                      data-pencil-name="E Type Icon"
+                      viewBox="0 0 9 9"
+                      preserveAspectRatio="xMidYMid meet"
+                      data-icon-name="shield-check"
+                      data-icon-set="lucide"
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="box-border w-[9px] shrink-0 h-[9px] overflow-visible"
+                    >
+                      <path
+                        d="M4.401 .387q-.224 .017-.442 .197-.331 .271-.643 .451-.31 .18-.653 .305-.198 .073-.378 .11-.18 .035-.43 .053-.154 .009-.236 .046-.125 .044-.244 .143-.116 .099-.169 .224l-.008 .02q-.047 .081-.055 .143-.009 .098-.018 .386v1.145q0 1.448 .009 1.582 .09 1.064 .712 1.855 .09 .107 .279 .296 .189 .189 .314 .288 .593 .477 1.468 .82 .296 .116 .422 .154 .153 .035 .279 .008 .107-.017 .342-.099 .873-.334 1.466-.773 .244-.171 .459-.389 .884-.881 .991-2.169 .009-.151 .009-1.582 0-1.432-.018-1.514-.046-.206-.204-.362-.156-.158-.354-.205-.063-.017-.244-.026-.314-.017-.619-.116-.523-.172-1-.497-.171-.116-.413-.314-.27-.215-.622-.18zM4.68 1.25q.413 .334 .855 .558 .782 .398 1.448 .442h.136l-.009 2.773q0 .215-.017 .323-.145 .863-.734 1.463-.589 .598-1.714 1.011l-.136 .055-.117-.035q-1.494-.549-2.078-1.433-.308-.459-.407-1.052-.017-.117-.017-.323l-.009-2.782h.125q.558-.035 1.189-.31 .63-.274 1.18-.725 .107-.09 .125-.09 .018 0 .18 .125zM5.535 3.384q-.044 .017-.081 .033-.036 .013-.684 .659l-.639 .639-.262-.259q-.171-.171-.233-.217-.081-.073-.127-.091-.044-.017-.125-.017-.081 0-.108 .009-.026 .008-.064 .026-.116 .064-.18 .171-.026 .055-.026 .163v.009q0 .09 .022 .136 .024 .044 .114 .143 .062 .072 .314 .325l.027 .026q.27 .271 .356 .352 .085 .079 .129 .099 .09 .044 .189 .035 .099-.009 .18-.064 .047-.035 .829-.817 .558-.558 .674-.683 .119-.128 .137-.174 .061-.178-.038-.336-.099-.158-.288-.167-.081-.009-.116 0z"
+                        fill="#fbbf24"
+                      />
+                    </svg>
+                    <div
+                      data-pencil-name="E Type Lbl"
+                      class="text-[8px]/[normal] box-border text-[#FBBF24] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                    >
+                      aprovação
+                    </div>
+                  </div>
+                  <div
+                    data-pencil-name="ETF"
+                    class="box-border [flex:1_1_0] h-[1px] flex flex-row gap-0 justify-start items-start"
+                  ></div>
+                  <div
+                    data-pencil-name="E Impact"
+                    class="text-[9px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                  >
+                    12 e-mails pendentes
+                  </div>
+                </div>
+                <div
+                  data-pencil-name="E Action"
+                  class="text-[12px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+                >
+                  Solicitou aprovação — follow-up para 12 leads
+                </div>
+                <div
+                  data-pencil-name="E Detail"
+                  class="text-[11px]/[15px] box-border w-full text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left"
+                >
+                  Quer enviar e-mail de follow-up para 12 leads que não responderam há 7 dias.
+                </div>
+                <div
+                  data-pencil-name="E Reason"
+                  class="box-border w-full h-fit shrink-0 flex flex-row gap-[6px] p-[6px_10px] justify-start items-start bg-[#1B1726] rounded-[4px]"
+                >
+                  <svg
+                    data-pencil-name="E Brain"
+                    viewBox="0 0 11 11"
+                    preserveAspectRatio="xMidYMid meet"
+                    data-icon-name="brain"
+                    data-icon-set="lucide"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="box-border w-[11px] shrink-0 h-[11px] overflow-visible"
+                  >
+                    <path
+                      d="M3.937 .473q-.593 .056-1.045 .47-.451 .41-.572 .993l-.01 .078-.111 .054q-.341 .164-.617 .446-.274 .279-.438 .62-.11 .242-.161 .446-.048 .204-.059 .478 0 .209 .016 .36 .016 .147 .062 .333l.043 .134-.078 .086q-.263 .33-.406 .781-.142 .452-.099 .871 .056 .461 .252 .854 .199 .389 .54 .674l.121 .099v.142q.021 .341 .148 .666 .126 .325 .325 .589 .088 .11 .236 .255 .148 .142 .271 .217 .427 .309 .972 .392 .546 .081 1.061-.094 .132-.032 .314-.126 .183-.094 .293-.175 .11-.083 .263-.225 .153-.145 .191-.204 .04-.062 .051-.062 .011 0 .048 .062 .041 .059 .194 .209 .153 .148 .252 .212 .121 .089 .309 .183 .188 .094 .33 .137 .441 .142 .881 .099 .449-.032 .835-.231 .309-.153 .562-.397 .153-.142 .247-.269 .094-.126 .193-.29 .242-.451 .274-.948v-.142l.121-.099q.341-.285 .537-.674 .199-.393 .255-.854 .043-.419-.099-.871-.143-.451-.406-.781l-.078-.086 .043-.145q.089-.306 .078-.693-.011-.263-.062-.467-.048-.204-.158-.446-.164-.341-.44-.62-.274-.282-.615-.446l-.111-.054-.032-.156q-.088-.362-.33-.674-.242-.314-.572-.502-.231-.121-.508-.18-.274-.062-.526-.029-.661 .056-1.112 .494l-.11 .11-.11-.11q-.451-.438-1.112-.494-.121-.022-.172-.022-.048 0-.169 .022zM4.313 1.396q.295 .068 .494 .288 .067 .064 .132 .19 .067 .127 .083 .205 .016 .077 .021 1.012 .006 .935-.005 1.123-.032 .295-.131 .526-.143 .287-.363 .475-.22 .186-.551 .306-.188 .068-.276 .231-.022 .046-.032 .078-.011 .033-.011 .121 0 .089 .011 .126 .01 .038 .032 .084 .067 .142 .231 .22 .11 .054 .258 .027 .15-.027 .397-.143 .247-.115 .392-.236l.054-.035v1.101q0 1.112-.022 1.265-.01 .253-.11 .457-.099 .204-.274 .389-.155 .156-.298 .239-.142 .081-.341 .137-.088 .022-.15 .027-.059 .005-.191 .005-.209 0-.341-.032-.242-.067-.451-.215-.21-.15-.341-.346-.054-.089-.116-.21-.059-.121-.048-.126 .011-.005 .107 .005 .1 .011 .242 .011 .145 0 .21-.027 .067-.029 .142-.104 .078-.078 .105-.143 .029-.067 .029-.177 0-.11-.029-.175-.027-.067-.1-.137-.07-.072-.142-.104-.07-.035-.223-.046-.32-.021-.55-.131-.594-.299-.761-.981-.01-.064-.01-.268 0-.204 .032-.314 .134-.527 .596-.836 .11-.078 .153-.121 .043-.045 .078-.12 .065-.143 .032-.277-.067-.295-.351-.352-.068-.021-.073-.048-.005-.027-.005-.204 0-.626 .451-1.034l.011-.011q.088-.078 .11-.078 .021 0 .056 .078l.011 .022q.075 .142 .142 .209 .067 .067 .188 .099 .207 .054 .39-.078 .182-.131 .182-.362 0-.067-.008-.105-.005-.037-.048-.115-.078-.175-.094-.234-.016-.062-.016-.228 0-.199 .032-.274 .078-.255 .258-.414 .182-.158 .435-.215 .177-.043 .365 0zM7.039 1.396q.156 .022 .287 .1 .298 .166 .419 .529 .032 .075 .032 .274 0 .166-.016 .228-.016 .059-.094 .234-.043 .078-.051 .115-.005 .038-.005 .105 0 .231 .182 .362 .183 .132 .39 .078 .121-.032 .188-.099 .067-.067 .142-.209l.011-.022q.035-.078 .056-.078 .022 0 .11 .078l.011 .011q.309 .274 .419 .671 .022 .078 .032 .282 .011 .202 0 .269-.01 .032-.021 .043-.011 .01-.056 .021-.285 .057-.352 .352-.033 .134 .032 .277 .035 .075 .078 .12 .043 .043 .153 .121 .529 .363 .628 .967 .043 .309-.061 .629-.105 .319-.336 .539-.363 .363-.924 .395-.153 .011-.226 .046-.069 .032-.142 .104-.07 .07-.099 .137-.027 .065-.027 .175 0 .11 .027 .177 .029 .065 .104 .143 .078 .075 .143 .104 .067 .027 .209 .027 .145 0 .242-.011 .099-.01 .11-.005 .011 .005-.051 .126-.059 .121-.113 .21-.131 .196-.341 .346-.209 .148-.451 .215-.132 .032-.341 .032-.132 0-.193-.005-.059-.005-.148-.027-.199-.056-.341-.137-.143-.083-.298-.239-.207-.207-.306-.462v-.021q-.057-.11-.068-.188-.01-.097-.021-.363l-.011-2.178 .054 .035q.11 .086 .303 .185 .194 .1 .358 .156 .231 .075 .389 .005 .161-.072 .228-.214 .022-.046 .032-.084 .011-.037 .011-.126 0-.088-.011-.121-.01-.032-.032-.078-.088-.163-.276-.231-.331-.12-.551-.306-.22-.188-.362-.475-.1-.231-.132-.526-.011-.188-.005-1.123 .005-.935 .026-1.012 .022-.078 .089-.205 .067-.126 .121-.19 .164-.177 .389-.253 .226-.078 .457-.035z"
+                      fill="#655e76"
+                    />
+                  </svg>
+                  <div
+                    data-pencil-name="E Reason Text"
+                    class="text-[10px]/[14px] box-border [flex:1_1_0] text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal italic text-left"
+                  >
+                    3 leads abriram a proposta sem retornar. 2 não abriram. 7 sem interação há 7+
+                    dias.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              data-pencil-name="Entry: 10:15"
+              class="[box-sizing:content-box] w-[1392px] h-[108.5px] shrink-0 flex flex-row gap-0 p-[14px_0px] justify-start items-start [border-width:0px_0px_1px_0px] [border-style:solid] [border-color:#1E1A28] [margin:0px_0px_-0.5px_0px]"
+            >
+              <div
+                data-pencil-name="E Time"
+                class="text-[10px]/[normal] box-border w-[40px] shrink-0 text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left"
+              >
+                10:15
+              </div>
+              <div
+                data-pencil-name="E Dot Col"
+                class="box-border w-[24px] shrink-0 h-fit flex flex-col gap-0 p-[3px_0px_0px_0px] justify-start items-center"
+              >
+                <div
+                  data-pencil-name="E Dot"
+                  class="box-border w-[8px] h-[8px] shrink-0 bg-[#A855F7] rounded-[50%]"
+                ></div>
+              </div>
+              <div
+                data-pencil-name="E Content"
+                class="box-border [flex:1_1_0] h-fit flex flex-col gap-[4px] justify-start items-start"
+              >
+                <div
+                  data-pencil-name="E Top"
+                  class="box-border w-full h-fit shrink-0 flex flex-row gap-[6px] justify-start items-center"
+                >
+                  <div
+                    data-pencil-name="E Bar"
+                    class="box-border w-[2px] shrink-0 h-[12px] bg-[#A855F7] rounded-[1px]"
+                  ></div>
+                  <div
+                    data-pencil-name="E Agent"
+                    class="text-[11px]/[normal] box-border text-[#A855F7] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+                  >
+                    Vendas
+                  </div>
+                  <div
+                    data-pencil-name="E Type"
+                    class="box-border w-fit shrink-0 h-fit flex flex-row gap-[3px] p-[1px_6px] justify-start items-center bg-[#1B1726] rounded-[3px]"
+                  >
+                    <svg
+                      data-pencil-name="E Type Icon"
+                      viewBox="0 0 9 9"
+                      preserveAspectRatio="xMidYMid meet"
+                      data-icon-name="brain"
+                      data-icon-set="lucide"
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="box-border w-[9px] shrink-0 h-[9px] overflow-visible"
+                    >
+                      <path
+                        d="M3.221 .387q-.485 .046-.855 .384-.369 .336-.468 .813l-.008 .064-.09 .044q-.279 .134-.506 .365-.224 .228-.358 .507-.09 .198-.132 .365-.039 .167-.048 .391 0 .171 .013 .294 .013 .121 .051 .273l.035 .11-.064 .07q-.215 .27-.332 .64-.116 .369-.081 .711 .046 .378 .206 .699 .163 .319 .442 .552l.099 .081v.116q.018 .28 .121 .545 .103 .266 .266 .482 .072 .09 .193 .208 .121 .117 .222 .178 .349 .253 .795 .321 .446 .066 .868-.077 .108-.026 .257-.103 .15-.077 .24-.143 .09-.068 .215-.184 .126-.119 .156-.167 .033-.051 .042-.051 .009 0 .04 .051 .033 .048 .158 .171 .125 .121 .206 .174 .099 .072 .253 .149 .154 .077 .27 .112 .361 .116 .721 .081 .367-.026 .683-.189 .253-.125 .46-.325 .125-.116 .202-.22 .077-.103 .158-.237 .198-.369 .224-.776v-.116l.099-.081q.279-.233 .439-.552 .163-.321 .209-.699 .035-.342-.081-.711-.117-.37-.332-.64l-.064-.07 .035-.119q.073-.25 .064-.567-.009-.215-.05-.382-.04-.167-.13-.365-.134-.279-.36-.507-.224-.231-.504-.365l-.09-.044-.026-.128q-.072-.296-.27-.551-.198-.257-.468-.411-.189-.099-.416-.147-.224-.051-.43-.024-.541 .046-.91 .404l-.09 .09-.09-.09q-.369-.358-.91-.404-.099-.018-.14-.018-.04 0-.139 .018zM3.529 1.143q.242 .054 .404 .235 .055 .052 .108 .156 .055 .103 .068 .167 .013 .063 .017 .828 .005 .765-.004 .919-.026 .241-.108 .43-.116 .235-.296 .389-.18 .152-.451 .251-.153 .055-.226 .189-.018 .037-.026 .063-.009 .027-.009 .099 0 .073 .009 .103 .008 .031 .026 .069 .055 .116 .189 .18 .09 .044 .211 .022 .123-.022 .325-.117 .202-.094 .321-.193l.044-.029v.901q0 .91-.018 1.035-.008 .207-.09 .374-.081 .167-.224 .318-.127 .128-.244 .196-.116 .066-.279 .112-.072 .017-.123 .022-.048 .004-.156 .004-.171 0-.279-.026-.198-.055-.369-.176-.172-.123-.279-.283-.044-.073-.095-.172-.048-.099-.039-.103 .009-.004 .088 .004 .081 .009 .197 .009 .119 0 .172-.022 .055-.024 .116-.086 .064-.063 .086-.116 .024-.055 .024-.145 0-.09-.024-.143-.022-.055-.081-.112-.057-.059-.117-.086-.057-.028-.182-.037-.262-.017-.451-.108-.485-.243-.621-.802-.009-.052-.009-.219 0-.167 .026-.257 .11-.431 .488-.684 .09-.063 .125-.099 .035-.037 .064-.099 .053-.116 .026-.226-.055-.242-.288-.288-.054-.017-.059-.039-.004-.022-.004-.167 0-.512 .369-.846l.009-.009q.072-.064 .09-.064 .017 0 .046 .064l.009 .018q.061 .116 .116 .171 .055 .055 .154 .081 .169 .044 .319-.063 .149-.108 .149-.297 0-.055-.007-.086-.004-.03-.039-.094-.064-.143-.077-.191-.013-.051-.013-.187 0-.163 .026-.224 .064-.209 .211-.339 .149-.129 .356-.175 .145-.036 .299 0zM5.759 1.143q.128 .017 .235 .081 .244 .136 .343 .433 .026 .061 .026 .224 0 .136-.013 .187-.013 .048-.077 .191-.035 .064-.042 .094-.004 .031-.004 .086 0 .189 .149 .297 .15 .107 .319 .063 .099-.026 .154-.081 .055-.055 .116-.171l.009-.018q.029-.064 .046-.064 .018 0 .09 .064l.009 .009q.253 .224 .343 .549 .018 .064 .026 .231 .009 .165 0 .22-.008 .026-.017 .035-.009 .009-.046 .017-.233 .046-.288 .288-.027 .11 .026 .226 .029 .062 .064 .099 .035 .036 .125 .099 .433 .297 .514 .791 .035 .253-.05 .514-.086 .262-.275 .442-.297 .297-.756 .323-.125 .009-.184 .037-.058 .027-.117 .086-.057 .057-.081 .112-.022 .053-.022 .143 0 .09 .022 .145 .024 .053 .086 .116 .063 .062 .116 .086 .055 .022 .171 .022 .119 0 .198-.009 .081-.008 .09-.004 .009 .004-.042 .103-.048 .099-.092 .172-.107 .16-.279 .283-.171 .121-.369 .176-.108 .026-.279 .026-.108 0-.158-.004-.049-.005-.121-.022-.163-.046-.279-.112-.117-.068-.244-.196-.169-.169-.251-.378v-.017q-.046-.09-.054-.154-.009-.079-.018-.297l-.009-1.782 .044 .029q.09 .07 .248 .151 .159 .082 .293 .128 .189 .061 .318 .004 .132-.059 .187-.175 .018-.038 .026-.069 .009-.03 .009-.103 0-.072-.009-.099-.008-.026-.026-.063-.072-.134-.226-.189-.271-.099-.451-.251-.18-.154-.296-.389-.082-.189-.108-.43-.009-.154-.004-.919 .004-.765 .022-.828 .017-.064 .072-.167 .055-.104 .099-.156 .134-.145 .319-.207 .184-.064 .373-.028z"
+                        fill="#a855f7"
+                      />
+                    </svg>
+                    <div
+                      data-pencil-name="E Type Lbl"
+                      class="text-[8px]/[normal] box-border text-[#A855F7] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                    >
+                      decisão
+                    </div>
+                  </div>
+                  <div
+                    data-pencil-name="ETF"
+                    class="box-border [flex:1_1_0] h-[1px] flex flex-row gap-0 justify-start items-start"
+                  ></div>
+                  <div
+                    data-pencil-name="E Impact"
+                    class="text-[9px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                  >
+                    1 e-mail enviado, 1 PDF anexo
+                  </div>
+                </div>
+                <div
+                  data-pencil-name="E Action"
+                  class="text-[12px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+                >
+                  Enviou proposta comercial para Betaworks
+                </div>
+                <div
+                  data-pencil-name="E Detail"
+                  class="text-[11px]/[15px] box-border w-full text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left"
+                >
+                  Proposta de R$12k/mês, plano mid-market. Discovery call realizada ontem às 15h.
+                </div>
+                <div
+                  data-pencil-name="E Reason"
+                  class="box-border w-full h-fit shrink-0 flex flex-row gap-[6px] p-[6px_10px] justify-start items-start bg-[#1B1726] rounded-[4px]"
+                >
+                  <svg
+                    data-pencil-name="E Brain"
+                    viewBox="0 0 11 11"
+                    preserveAspectRatio="xMidYMid meet"
+                    data-icon-name="brain"
+                    data-icon-set="lucide"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="box-border w-[11px] shrink-0 h-[11px] overflow-visible"
+                  >
+                    <path
+                      d="M3.937 .473q-.593 .056-1.045 .47-.451 .41-.572 .993l-.01 .078-.111 .054q-.341 .164-.617 .446-.274 .279-.438 .62-.11 .242-.161 .446-.048 .204-.059 .478 0 .209 .016 .36 .016 .147 .062 .333l.043 .134-.078 .086q-.263 .33-.406 .781-.142 .452-.099 .871 .056 .461 .252 .854 .199 .389 .54 .674l.121 .099v.142q.021 .341 .148 .666 .126 .325 .325 .589 .088 .11 .236 .255 .148 .142 .271 .217 .427 .309 .972 .392 .546 .081 1.061-.094 .132-.032 .314-.126 .183-.094 .293-.175 .11-.083 .263-.225 .153-.145 .191-.204 .04-.062 .051-.062 .011 0 .048 .062 .041 .059 .194 .209 .153 .148 .252 .212 .121 .089 .309 .183 .188 .094 .33 .137 .441 .142 .881 .099 .449-.032 .835-.231 .309-.153 .562-.397 .153-.142 .247-.269 .094-.126 .193-.29 .242-.451 .274-.948v-.142l.121-.099q.341-.285 .537-.674 .199-.393 .255-.854 .043-.419-.099-.871-.143-.451-.406-.781l-.078-.086 .043-.145q.089-.306 .078-.693-.011-.263-.062-.467-.048-.204-.158-.446-.164-.341-.44-.62-.274-.282-.615-.446l-.111-.054-.032-.156q-.088-.362-.33-.674-.242-.314-.572-.502-.231-.121-.508-.18-.274-.062-.526-.029-.661 .056-1.112 .494l-.11 .11-.11-.11q-.451-.438-1.112-.494-.121-.022-.172-.022-.048 0-.169 .022zM4.313 1.396q.295 .068 .494 .288 .067 .064 .132 .19 .067 .127 .083 .205 .016 .077 .021 1.012 .006 .935-.005 1.123-.032 .295-.131 .526-.143 .287-.363 .475-.22 .186-.551 .306-.188 .068-.276 .231-.022 .046-.032 .078-.011 .033-.011 .121 0 .089 .011 .126 .01 .038 .032 .084 .067 .142 .231 .22 .11 .054 .258 .027 .15-.027 .397-.143 .247-.115 .392-.236l.054-.035v1.101q0 1.112-.022 1.265-.01 .253-.11 .457-.099 .204-.274 .389-.155 .156-.298 .239-.142 .081-.341 .137-.088 .022-.15 .027-.059 .005-.191 .005-.209 0-.341-.032-.242-.067-.451-.215-.21-.15-.341-.346-.054-.089-.116-.21-.059-.121-.048-.126 .011-.005 .107 .005 .1 .011 .242 .011 .145 0 .21-.027 .067-.029 .142-.104 .078-.078 .105-.143 .029-.067 .029-.177 0-.11-.029-.175-.027-.067-.1-.137-.07-.072-.142-.104-.07-.035-.223-.046-.32-.021-.55-.131-.594-.299-.761-.981-.01-.064-.01-.268 0-.204 .032-.314 .134-.527 .596-.836 .11-.078 .153-.121 .043-.045 .078-.12 .065-.143 .032-.277-.067-.295-.351-.352-.068-.021-.073-.048-.005-.027-.005-.204 0-.626 .451-1.034l.011-.011q.088-.078 .11-.078 .021 0 .056 .078l.011 .022q.075 .142 .142 .209 .067 .067 .188 .099 .207 .054 .39-.078 .182-.131 .182-.362 0-.067-.008-.105-.005-.037-.048-.115-.078-.175-.094-.234-.016-.062-.016-.228 0-.199 .032-.274 .078-.255 .258-.414 .182-.158 .435-.215 .177-.043 .365 0zM7.039 1.396q.156 .022 .287 .1 .298 .166 .419 .529 .032 .075 .032 .274 0 .166-.016 .228-.016 .059-.094 .234-.043 .078-.051 .115-.005 .038-.005 .105 0 .231 .182 .362 .183 .132 .39 .078 .121-.032 .188-.099 .067-.067 .142-.209l.011-.022q.035-.078 .056-.078 .022 0 .11 .078l.011 .011q.309 .274 .419 .671 .022 .078 .032 .282 .011 .202 0 .269-.01 .032-.021 .043-.011 .01-.056 .021-.285 .057-.352 .352-.033 .134 .032 .277 .035 .075 .078 .12 .043 .043 .153 .121 .529 .363 .628 .967 .043 .309-.061 .629-.105 .319-.336 .539-.363 .363-.924 .395-.153 .011-.226 .046-.069 .032-.142 .104-.07 .07-.099 .137-.027 .065-.027 .175 0 .11 .027 .177 .029 .065 .104 .143 .078 .075 .143 .104 .067 .027 .209 .027 .145 0 .242-.011 .099-.01 .11-.005 .011 .005-.051 .126-.059 .121-.113 .21-.131 .196-.341 .346-.209 .148-.451 .215-.132 .032-.341 .032-.132 0-.193-.005-.059-.005-.148-.027-.199-.056-.341-.137-.143-.083-.298-.239-.207-.207-.306-.462v-.021q-.057-.11-.068-.188-.01-.097-.021-.363l-.011-2.178 .054 .035q.11 .086 .303 .185 .194 .1 .358 .156 .231 .075 .389 .005 .161-.072 .228-.214 .022-.046 .032-.084 .011-.037 .011-.126 0-.088-.011-.121-.01-.032-.032-.078-.088-.163-.276-.231-.331-.12-.551-.306-.22-.188-.362-.475-.1-.231-.132-.526-.011-.188-.005-1.123 .005-.935 .026-1.012 .022-.078 .089-.205 .067-.126 .121-.19 .164-.177 .389-.253 .226-.078 .457-.035z"
+                      fill="#655e76"
+                    />
+                  </svg>
+                  <div
+                    data-pencil-name="E Reason Text"
+                    class="text-[10px]/[14px] box-border [flex:1_1_0] text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal italic text-left"
+                  >
+                    Lead atende critérios mid-market: 50-200 funcionários, budget verbal confirmado,
+                    decisor presente na call.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div
+              data-pencil-name="Entry: 09:55"
+              class="box-border w-full h-fit shrink-0 flex flex-row gap-0 p-[14px_0px] justify-start items-start"
+            >
+              <div
+                data-pencil-name="E Time"
+                class="text-[10px]/[normal] box-border w-[40px] shrink-0 text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left"
+              >
+                09:55
+              </div>
+              <div
+                data-pencil-name="E Dot Col"
+                class="box-border w-[24px] shrink-0 h-fit flex flex-col gap-0 p-[3px_0px_0px_0px] justify-start items-center"
+              >
+                <div
+                  data-pencil-name="E Dot"
+                  class="box-border w-[8px] h-[8px] shrink-0 bg-[#F472B6] rounded-[50%]"
+                ></div>
+              </div>
+              <div
+                data-pencil-name="E Content"
+                class="box-border [flex:1_1_0] h-fit flex flex-col gap-[4px] justify-start items-start"
+              >
+                <div
+                  data-pencil-name="E Top"
+                  class="box-border w-full h-fit shrink-0 flex flex-row gap-[6px] justify-start items-center"
+                >
+                  <div
+                    data-pencil-name="E Bar"
+                    class="box-border w-[2px] shrink-0 h-[12px] bg-[#F472B6] rounded-[1px]"
+                  ></div>
+                  <div
+                    data-pencil-name="E Agent"
+                    class="text-[11px]/[normal] box-border text-[#F472B6] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+                  >
+                    Conteúdo
+                  </div>
+                  <div
+                    data-pencil-name="E Type"
+                    class="box-border w-fit shrink-0 h-fit flex flex-row gap-[3px] p-[1px_6px] justify-start items-center bg-[#1B1726] rounded-[3px]"
+                  >
+                    <svg
+                      data-pencil-name="E Type Icon"
+                      viewBox="0 0 9 9"
+                      preserveAspectRatio="xMidYMid meet"
+                      data-icon-name="arrow-right-left"
+                      data-icon-set="lucide"
+                      xmlns="http://www.w3.org/2000/svg"
+                      class="box-border w-[9px] shrink-0 h-[9px] overflow-visible"
+                    >
+                      <path
+                        d="M5.869 .773q-.064 .029-.123 .084-.057 .053-.086 .112-.026 .057-.026 .147v.018q0 .081 .017 .127 .018 .044 .119 .152 .062 .072 .323 .325l.503 .512h-2.564q-2.555 0-2.615 .013-.059 .013-.118 .051-.058 .035-.101 .09-.082 .107-.073 .248 .009 .139 .116 .237 .082 .082 .189 .099 .073 .018 2.611 .018h2.546l-.45 .442q-.288 .296-.374 .386-.083 .09-.103 .134-.07 .154-.009 .299 .064 .143 .207 .207 .145 .061 .299-.009 .044-.02 .187-.154 .145-.134 .676-.675 .791-.793 .818-.85 .028-.059 .028-.158v-.026q.009-.073-.017-.128-.046-.061-.198-.224-.11-.108-.514-.523l-.125-.116q-.794-.8-.853-.827-.057-.028-.147-.028-.09 0-.143 .017zM2.907 4.509q-.055 .017-.108 .055-.072 .052-.244 .233l-.575 .567q-.791 .793-.82 .852-.026 .057-.026 .156v.026q-.009 .073 .017 .128 .047 .061 .198 .224 .11 .116 .523 .523l.125 .125q.567 .567 .692 .69 .128 .121 .174 .139 .134 .044 .273-.009 .14-.055 .204-.18 .026-.064 .026-.154v-.018q0-.081-.017-.125-.018-.046-.119-.154-.062-.072-.323-.325l-.503-.512h4.59q.448-.009 .576-.018 .09-.008 .125-.037l.017-.018q.137-.09 .159-.237 .022-.149-.064-.279-.086-.132-.246-.149-.073-.018-2.611-.018h-2.537l.45-.442q.288-.296 .371-.386 .086-.09 .106-.134 .061-.145 .006-.288-.052-.145-.195-.209-.046-.026-.123-.031-.077-.004-.121 .005z"
+                        fill="#60a5fa"
+                      />
+                    </svg>
+                    <div
+                      data-pencil-name="E Type Lbl"
+                      class="text-[8px]/[normal] box-border text-[#60A5FA] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                    >
+                      handoff
+                    </div>
+                  </div>
+                  <div
+                    data-pencil-name="ETF"
+                    class="box-border [flex:1_1_0] h-[1px] flex flex-row gap-0 justify-start items-start"
+                  ></div>
+                  <div
+                    data-pencil-name="E Impact"
+                    class="text-[9px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                  >
+                    1 documento, handoff para Vendas
+                  </div>
+                </div>
+                <div
+                  data-pencil-name="E Action"
+                  class="text-[12px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+                >
+                  Handoff para Vendas — case study Acme
+                </div>
+                <div
+                  data-pencil-name="E Detail"
+                  class="text-[11px]/[15px] box-border w-full text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left"
+                >
+                  Case study de 800 palavras sobre Acme Corp, formatado para envio a leads.
+                </div>
+                <div
+                  data-pencil-name="E Reason"
+                  class="box-border w-full h-fit shrink-0 flex flex-row gap-[6px] p-[6px_10px] justify-start items-start bg-[#1B1726] rounded-[4px]"
+                >
+                  <svg
+                    data-pencil-name="E Brain"
+                    viewBox="0 0 11 11"
+                    preserveAspectRatio="xMidYMid meet"
+                    data-icon-name="brain"
+                    data-icon-set="lucide"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="box-border w-[11px] shrink-0 h-[11px] overflow-visible"
+                  >
+                    <path
+                      d="M3.937 .473q-.593 .056-1.045 .47-.451 .41-.572 .993l-.01 .078-.111 .054q-.341 .164-.617 .446-.274 .279-.438 .62-.11 .242-.161 .446-.048 .204-.059 .478 0 .209 .016 .36 .016 .147 .062 .333l.043 .134-.078 .086q-.263 .33-.406 .781-.142 .452-.099 .871 .056 .461 .252 .854 .199 .389 .54 .674l.121 .099v.142q.021 .341 .148 .666 .126 .325 .325 .589 .088 .11 .236 .255 .148 .142 .271 .217 .427 .309 .972 .392 .546 .081 1.061-.094 .132-.032 .314-.126 .183-.094 .293-.175 .11-.083 .263-.225 .153-.145 .191-.204 .04-.062 .051-.062 .011 0 .048 .062 .041 .059 .194 .209 .153 .148 .252 .212 .121 .089 .309 .183 .188 .094 .33 .137 .441 .142 .881 .099 .449-.032 .835-.231 .309-.153 .562-.397 .153-.142 .247-.269 .094-.126 .193-.29 .242-.451 .274-.948v-.142l.121-.099q.341-.285 .537-.674 .199-.393 .255-.854 .043-.419-.099-.871-.143-.451-.406-.781l-.078-.086 .043-.145q.089-.306 .078-.693-.011-.263-.062-.467-.048-.204-.158-.446-.164-.341-.44-.62-.274-.282-.615-.446l-.111-.054-.032-.156q-.088-.362-.33-.674-.242-.314-.572-.502-.231-.121-.508-.18-.274-.062-.526-.029-.661 .056-1.112 .494l-.11 .11-.11-.11q-.451-.438-1.112-.494-.121-.022-.172-.022-.048 0-.169 .022zM4.313 1.396q.295 .068 .494 .288 .067 .064 .132 .19 .067 .127 .083 .205 .016 .077 .021 1.012 .006 .935-.005 1.123-.032 .295-.131 .526-.143 .287-.363 .475-.22 .186-.551 .306-.188 .068-.276 .231-.022 .046-.032 .078-.011 .033-.011 .121 0 .089 .011 .126 .01 .038 .032 .084 .067 .142 .231 .22 .11 .054 .258 .027 .15-.027 .397-.143 .247-.115 .392-.236l.054-.035v1.101q0 1.112-.022 1.265-.01 .253-.11 .457-.099 .204-.274 .389-.155 .156-.298 .239-.142 .081-.341 .137-.088 .022-.15 .027-.059 .005-.191 .005-.209 0-.341-.032-.242-.067-.451-.215-.21-.15-.341-.346-.054-.089-.116-.21-.059-.121-.048-.126 .011-.005 .107 .005 .1 .011 .242 .011 .145 0 .21-.027 .067-.029 .142-.104 .078-.078 .105-.143 .029-.067 .029-.177 0-.11-.029-.175-.027-.067-.1-.137-.07-.072-.142-.104-.07-.035-.223-.046-.32-.021-.55-.131-.594-.299-.761-.981-.01-.064-.01-.268 0-.204 .032-.314 .134-.527 .596-.836 .11-.078 .153-.121 .043-.045 .078-.12 .065-.143 .032-.277-.067-.295-.351-.352-.068-.021-.073-.048-.005-.027-.005-.204 0-.626 .451-1.034l.011-.011q.088-.078 .11-.078 .021 0 .056 .078l.011 .022q.075 .142 .142 .209 .067 .067 .188 .099 .207 .054 .39-.078 .182-.131 .182-.362 0-.067-.008-.105-.005-.037-.048-.115-.078-.175-.094-.234-.016-.062-.016-.228 0-.199 .032-.274 .078-.255 .258-.414 .182-.158 .435-.215 .177-.043 .365 0zM7.039 1.396q.156 .022 .287 .1 .298 .166 .419 .529 .032 .075 .032 .274 0 .166-.016 .228-.016 .059-.094 .234-.043 .078-.051 .115-.005 .038-.005 .105 0 .231 .182 .362 .183 .132 .39 .078 .121-.032 .188-.099 .067-.067 .142-.209l.011-.022q.035-.078 .056-.078 .022 0 .11 .078l.011 .011q.309 .274 .419 .671 .022 .078 .032 .282 .011 .202 0 .269-.01 .032-.021 .043-.011 .01-.056 .021-.285 .057-.352 .352-.033 .134 .032 .277 .035 .075 .078 .12 .043 .043 .153 .121 .529 .363 .628 .967 .043 .309-.061 .629-.105 .319-.336 .539-.363 .363-.924 .395-.153 .011-.226 .046-.069 .032-.142 .104-.07 .07-.099 .137-.027 .065-.027 .175 0 .11 .027 .177 .029 .065 .104 .143 .078 .075 .143 .104 .067 .027 .209 .027 .145 0 .242-.011 .099-.01 .11-.005 .011 .005-.051 .126-.059 .121-.113 .21-.131 .196-.341 .346-.209 .148-.451 .215-.132 .032-.341 .032-.132 0-.193-.005-.059-.005-.148-.027-.199-.056-.341-.137-.143-.083-.298-.239-.207-.207-.306-.462v-.021q-.057-.11-.068-.188-.01-.097-.021-.363l-.011-2.178 .054 .035q.11 .086 .303 .185 .194 .1 .358 .156 .231 .075 .389 .005 .161-.072 .228-.214 .022-.046 .032-.084 .011-.037 .011-.126 0-.088-.011-.121-.01-.032-.032-.078-.088-.163-.276-.231-.331-.12-.551-.306-.22-.188-.362-.475-.1-.231-.132-.526-.011-.188-.005-1.123 .005-.935 .026-1.012 .022-.078 .089-.205 .067-.126 .121-.19 .164-.177 .389-.253 .226-.078 .457-.035z"
+                      fill="#655e76"
+                    />
+                  </svg>
+                  <div
+                    data-pencil-name="E Reason Text"
+                    class="text-[10px]/[14px] box-border [flex:1_1_0] text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal italic text-left"
+                  >
+                    Case study concluído a partir do briefing aprovado. Material pronto para uso
+                    comercial.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

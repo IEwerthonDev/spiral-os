@@ -1,0 +1,1344 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      tailwind = { config: { corePlugins: { preflight: false } } };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter%3Awght%40100..900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *, ::before, ::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body style="background-color: #0B0A10">
+    <div
+      data-pencil-name="Mapa de Agentes"
+      class="box-border w-[1440px] h-[900px] flex flex-col gap-0 justify-start items-start bg-[#0B0A10] overflow-hidden"
+    >
+      <div
+        data-pencil-name="Top Bar"
+        class="[box-sizing:content-box] w-[1440px] h-[47.5px] shrink-0 flex flex-row gap-0 p-[0px_32px] justify-start items-center [border-width:0px_0px_1px_0px] [border-style:solid] [border-color:#1E1A28] [margin:0px_0px_-0.5px_0px]"
+      >
+        <div
+          data-pencil-name="Logo"
+          class="box-border w-fit shrink-0 h-fit flex flex-row gap-[7px] justify-start items-center"
+        >
+          <div
+            data-pencil-name="Mark"
+            class="box-border w-[16px] shrink-0 h-[16px] bg-[#A855F7] rounded-[4px]"
+          ></div>
+          <div
+            data-pencil-name="Wordmark"
+            class="text-[13px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-bold text-left [white-space:nowrap]"
+          >
+            Spiral OS
+          </div>
+        </div>
+        <div
+          data-pencil-name="S1"
+          class="box-border w-[32px] shrink-0 h-[1px] flex flex-row gap-0 justify-start items-start"
+        ></div>
+        <div
+          data-pencil-name="Nav"
+          class="box-border w-fit shrink-0 h-full flex flex-row gap-0 justify-start items-center"
+        >
+          <div
+            data-pencil-name="Tab Home"
+            class="box-border w-fit shrink-0 h-full flex flex-row gap-0 p-[0px_14px] justify-center items-center"
+          >
+            <div
+              data-pencil-name="Home"
+              class="text-[12px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Home
+            </div>
+          </div>
+          <div
+            data-pencil-name="Tab Agentes"
+            class="box-border w-fit shrink-0 h-full flex flex-row gap-0 p-[0px_14px] justify-center items-center"
+          >
+            <div
+              data-pencil-name="Agentes"
+              class="text-[12px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Agentes
+            </div>
+          </div>
+          <div
+            data-pencil-name="Tab Mapa"
+            class="[box-sizing:content-box] w-[61px] shrink-0 h-[47px] flex flex-row gap-0 p-[0px_14px] justify-center items-center [border-width:0px_0px_2px_0px] [border-style:solid] [border-color:#A855F7] [margin:0px_0px_-1px_0px]"
+          >
+            <div
+              data-pencil-name="Mapa"
+              class="text-[12px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+            >
+              Mapa
+            </div>
+          </div>
+          <div
+            data-pencil-name="Tab Fluxos"
+            class="box-border w-fit shrink-0 h-full flex flex-row gap-0 p-[0px_14px] justify-center items-center"
+          >
+            <div
+              data-pencil-name="Fluxos"
+              class="text-[12px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Fluxos
+            </div>
+          </div>
+          <div
+            data-pencil-name="Tab Config"
+            class="box-border w-fit shrink-0 h-full flex flex-row gap-0 p-[0px_14px] justify-center items-center"
+          >
+            <div
+              data-pencil-name="Config"
+              class="text-[12px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Config
+            </div>
+          </div>
+        </div>
+        <div
+          data-pencil-name="S2"
+          class="box-border [flex:1_1_0] h-[1px] flex flex-row gap-0 justify-start items-start"
+        ></div>
+        <div
+          data-pencil-name="Clock"
+          class="text-[10px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+        >
+          10:42
+        </div>
+      </div>
+      <div
+        data-pencil-name="Body"
+        class="box-border w-full [flex:1_1_0] flex flex-row gap-0 justify-start items-start"
+      >
+        <div
+          data-pencil-name="Canvas Area"
+          class="box-border [flex:1_1_0] h-full [background-image:radial-gradient(ellipse_80%_80%_at_40%_40%,_#1A1530_0%,_#0B0A10_100%)] bg-no-repeat bg-[length:100%_100%] relative"
+        >
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[60px] top-[40px] bg-[#2A253740] rounded-[1px] [z-index:0]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[60px] top-[120px] bg-[#2A253740] rounded-[1px] [z-index:1]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[60px] top-[200px] bg-[#2A253740] rounded-[1px] [z-index:2]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[60px] top-[280px] bg-[#2A253740] rounded-[1px] [z-index:3]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[60px] top-[360px] bg-[#2A253740] rounded-[1px] [z-index:4]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[60px] top-[440px] bg-[#2A253740] rounded-[1px] [z-index:5]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[60px] top-[520px] bg-[#2A253740] rounded-[1px] [z-index:6]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[60px] top-[600px] bg-[#2A253740] rounded-[1px] [z-index:7]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[60px] top-[680px] bg-[#2A253740] rounded-[1px] [z-index:8]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[60px] top-[760px] bg-[#2A253740] rounded-[1px] [z-index:9]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[140px] top-[40px] bg-[#2A253740] rounded-[1px] [z-index:10]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[140px] top-[120px] bg-[#2A253740] rounded-[1px] [z-index:11]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[140px] top-[200px] bg-[#2A253740] rounded-[1px] [z-index:12]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[140px] top-[280px] bg-[#2A253740] rounded-[1px] [z-index:13]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[140px] top-[360px] bg-[#2A253740] rounded-[1px] [z-index:14]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[140px] top-[440px] bg-[#2A253740] rounded-[1px] [z-index:15]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[140px] top-[520px] bg-[#2A253740] rounded-[1px] [z-index:16]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[140px] top-[600px] bg-[#2A253740] rounded-[1px] [z-index:17]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[140px] top-[680px] bg-[#2A253740] rounded-[1px] [z-index:18]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[140px] top-[760px] bg-[#2A253740] rounded-[1px] [z-index:19]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[220px] top-[40px] bg-[#2A253740] rounded-[1px] [z-index:20]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[220px] top-[120px] bg-[#2A253740] rounded-[1px] [z-index:21]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[220px] top-[200px] bg-[#2A253740] rounded-[1px] [z-index:22]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[220px] top-[280px] bg-[#2A253740] rounded-[1px] [z-index:23]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[220px] top-[360px] bg-[#2A253740] rounded-[1px] [z-index:24]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[220px] top-[440px] bg-[#2A253740] rounded-[1px] [z-index:25]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[220px] top-[520px] bg-[#2A253740] rounded-[1px] [z-index:26]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[220px] top-[600px] bg-[#2A253740] rounded-[1px] [z-index:27]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[220px] top-[680px] bg-[#2A253740] rounded-[1px] [z-index:28]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[220px] top-[760px] bg-[#2A253740] rounded-[1px] [z-index:29]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[300px] top-[40px] bg-[#2A253740] rounded-[1px] [z-index:30]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[300px] top-[120px] bg-[#2A253740] rounded-[1px] [z-index:31]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[300px] top-[200px] bg-[#2A253740] rounded-[1px] [z-index:32]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[300px] top-[280px] bg-[#2A253740] rounded-[1px] [z-index:33]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[300px] top-[360px] bg-[#2A253740] rounded-[1px] [z-index:34]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[300px] top-[440px] bg-[#2A253740] rounded-[1px] [z-index:35]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[300px] top-[520px] bg-[#2A253740] rounded-[1px] [z-index:36]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[300px] top-[600px] bg-[#2A253740] rounded-[1px] [z-index:37]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[300px] top-[680px] bg-[#2A253740] rounded-[1px] [z-index:38]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[300px] top-[760px] bg-[#2A253740] rounded-[1px] [z-index:39]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[380px] top-[40px] bg-[#2A253740] rounded-[1px] [z-index:40]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[380px] top-[120px] bg-[#2A253740] rounded-[1px] [z-index:41]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[380px] top-[200px] bg-[#2A253740] rounded-[1px] [z-index:42]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[380px] top-[280px] bg-[#2A253740] rounded-[1px] [z-index:43]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[380px] top-[360px] bg-[#2A253740] rounded-[1px] [z-index:44]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[380px] top-[440px] bg-[#2A253740] rounded-[1px] [z-index:45]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[380px] top-[520px] bg-[#2A253740] rounded-[1px] [z-index:46]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[380px] top-[600px] bg-[#2A253740] rounded-[1px] [z-index:47]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[380px] top-[680px] bg-[#2A253740] rounded-[1px] [z-index:48]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[380px] top-[760px] bg-[#2A253740] rounded-[1px] [z-index:49]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[460px] top-[40px] bg-[#2A253740] rounded-[1px] [z-index:50]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[460px] top-[120px] bg-[#2A253740] rounded-[1px] [z-index:51]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[460px] top-[200px] bg-[#2A253740] rounded-[1px] [z-index:52]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[460px] top-[280px] bg-[#2A253740] rounded-[1px] [z-index:53]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[460px] top-[360px] bg-[#2A253740] rounded-[1px] [z-index:54]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[460px] top-[440px] bg-[#2A253740] rounded-[1px] [z-index:55]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[460px] top-[520px] bg-[#2A253740] rounded-[1px] [z-index:56]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[460px] top-[600px] bg-[#2A253740] rounded-[1px] [z-index:57]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[460px] top-[680px] bg-[#2A253740] rounded-[1px] [z-index:58]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[460px] top-[760px] bg-[#2A253740] rounded-[1px] [z-index:59]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[540px] top-[40px] bg-[#2A253740] rounded-[1px] [z-index:60]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[540px] top-[120px] bg-[#2A253740] rounded-[1px] [z-index:61]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[540px] top-[200px] bg-[#2A253740] rounded-[1px] [z-index:62]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[540px] top-[280px] bg-[#2A253740] rounded-[1px] [z-index:63]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[540px] top-[360px] bg-[#2A253740] rounded-[1px] [z-index:64]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[540px] top-[440px] bg-[#2A253740] rounded-[1px] [z-index:65]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[540px] top-[520px] bg-[#2A253740] rounded-[1px] [z-index:66]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[540px] top-[600px] bg-[#2A253740] rounded-[1px] [z-index:67]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[540px] top-[680px] bg-[#2A253740] rounded-[1px] [z-index:68]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[540px] top-[760px] bg-[#2A253740] rounded-[1px] [z-index:69]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[620px] top-[40px] bg-[#2A253740] rounded-[1px] [z-index:70]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[620px] top-[120px] bg-[#2A253740] rounded-[1px] [z-index:71]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[620px] top-[200px] bg-[#2A253740] rounded-[1px] [z-index:72]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[620px] top-[280px] bg-[#2A253740] rounded-[1px] [z-index:73]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[620px] top-[360px] bg-[#2A253740] rounded-[1px] [z-index:74]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[620px] top-[440px] bg-[#2A253740] rounded-[1px] [z-index:75]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[620px] top-[520px] bg-[#2A253740] rounded-[1px] [z-index:76]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[620px] top-[600px] bg-[#2A253740] rounded-[1px] [z-index:77]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[620px] top-[680px] bg-[#2A253740] rounded-[1px] [z-index:78]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[620px] top-[760px] bg-[#2A253740] rounded-[1px] [z-index:79]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[700px] top-[40px] bg-[#2A253740] rounded-[1px] [z-index:80]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[700px] top-[120px] bg-[#2A253740] rounded-[1px] [z-index:81]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[700px] top-[200px] bg-[#2A253740] rounded-[1px] [z-index:82]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[700px] top-[280px] bg-[#2A253740] rounded-[1px] [z-index:83]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[700px] top-[360px] bg-[#2A253740] rounded-[1px] [z-index:84]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[700px] top-[440px] bg-[#2A253740] rounded-[1px] [z-index:85]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[700px] top-[520px] bg-[#2A253740] rounded-[1px] [z-index:86]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[700px] top-[600px] bg-[#2A253740] rounded-[1px] [z-index:87]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[700px] top-[680px] bg-[#2A253740] rounded-[1px] [z-index:88]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[700px] top-[760px] bg-[#2A253740] rounded-[1px] [z-index:89]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[780px] top-[40px] bg-[#2A253740] rounded-[1px] [z-index:90]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[780px] top-[120px] bg-[#2A253740] rounded-[1px] [z-index:91]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[780px] top-[200px] bg-[#2A253740] rounded-[1px] [z-index:92]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[780px] top-[280px] bg-[#2A253740] rounded-[1px] [z-index:93]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[780px] top-[360px] bg-[#2A253740] rounded-[1px] [z-index:94]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[780px] top-[440px] bg-[#2A253740] rounded-[1px] [z-index:95]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[780px] top-[520px] bg-[#2A253740] rounded-[1px] [z-index:96]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[780px] top-[600px] bg-[#2A253740] rounded-[1px] [z-index:97]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[780px] top-[680px] bg-[#2A253740] rounded-[1px] [z-index:98]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[780px] top-[760px] bg-[#2A253740] rounded-[1px] [z-index:99]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[860px] top-[40px] bg-[#2A253740] rounded-[1px] [z-index:100]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[860px] top-[120px] bg-[#2A253740] rounded-[1px] [z-index:101]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[860px] top-[200px] bg-[#2A253740] rounded-[1px] [z-index:102]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[860px] top-[280px] bg-[#2A253740] rounded-[1px] [z-index:103]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[860px] top-[360px] bg-[#2A253740] rounded-[1px] [z-index:104]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[860px] top-[440px] bg-[#2A253740] rounded-[1px] [z-index:105]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[860px] top-[520px] bg-[#2A253740] rounded-[1px] [z-index:106]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[860px] top-[600px] bg-[#2A253740] rounded-[1px] [z-index:107]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[860px] top-[680px] bg-[#2A253740] rounded-[1px] [z-index:108]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[860px] top-[760px] bg-[#2A253740] rounded-[1px] [z-index:109]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[940px] top-[40px] bg-[#2A253740] rounded-[1px] [z-index:110]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[940px] top-[120px] bg-[#2A253740] rounded-[1px] [z-index:111]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[940px] top-[200px] bg-[#2A253740] rounded-[1px] [z-index:112]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[940px] top-[280px] bg-[#2A253740] rounded-[1px] [z-index:113]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[940px] top-[360px] bg-[#2A253740] rounded-[1px] [z-index:114]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[940px] top-[440px] bg-[#2A253740] rounded-[1px] [z-index:115]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[940px] top-[520px] bg-[#2A253740] rounded-[1px] [z-index:116]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[940px] top-[600px] bg-[#2A253740] rounded-[1px] [z-index:117]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[940px] top-[680px] bg-[#2A253740] rounded-[1px] [z-index:118]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[940px] top-[760px] bg-[#2A253740] rounded-[1px] [z-index:119]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[1020px] top-[40px] bg-[#2A253740] rounded-[1px] [z-index:120]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[1020px] top-[120px] bg-[#2A253740] rounded-[1px] [z-index:121]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[1020px] top-[200px] bg-[#2A253740] rounded-[1px] [z-index:122]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[1020px] top-[280px] bg-[#2A253740] rounded-[1px] [z-index:123]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[1020px] top-[360px] bg-[#2A253740] rounded-[1px] [z-index:124]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[1020px] top-[440px] bg-[#2A253740] rounded-[1px] [z-index:125]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[1020px] top-[520px] bg-[#2A253740] rounded-[1px] [z-index:126]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[1020px] top-[600px] bg-[#2A253740] rounded-[1px] [z-index:127]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[1020px] top-[680px] bg-[#2A253740] rounded-[1px] [z-index:128]"
+          ></div>
+          <div
+            data-pencil-name="Grid Dot"
+            class="box-border w-[1px] h-[1px] absolute left-[1020px] top-[760px] bg-[#2A253740] rounded-[1px] [z-index:129]"
+          ></div>
+          <svg
+            data-pencil-name="Conn: Vendas→Operações"
+            viewBox="0 0 1060 852"
+            preserveAspectRatio="none"
+            xmlns="http://www.w3.org/2000/svg"
+            class="box-border w-[1060px] h-[852px] opacity-[0.6] absolute left-0 top-0 overflow-visible [z-index:130]"
+          >
+            <path
+              d="M280 279q14.71 0 30.088 1.352 14.652 1.287 30.074 3.817 14.576 2.392 30.061 5.93 14.468 3.307 30.048 7.688 14.303 4.023 30.036 9.093 14.012 4.516 30.025 10.145 13.34 4.69 30.014 10.845 6.668 2.462 15.004 5.576 5.021 1.875 15.001 5.618 10.019 3.757 14.999 5.617 8.33 3.112 14.996 5.572 16.66 6.15 29.986 10.835 15.988 5.621 29.975 10.128 15.696 5.058 29.964 9.071 15.531 4.369 29.952 7.664 15.424 3.525 29.939 5.906 15.348 2.518 29.926 3.799 15.289 1.344 29.912 1.344 .199 0 .383 .076 .183 .076 .324 .217 .141 .141 .217 .324 .076 .184 .076 .383 0 .199-.076 .383-.076 .183-.217 .324-.141 .141-.324 .217-.184 .076-.383 .076-14.71 0-30.088-1.352-14.653-1.287-30.074-3.817-14.576-2.392-30.061-5.93-14.468-3.307-30.048-7.688-14.303-4.023-30.036-9.093-14.013-4.516-30.025-10.145-13.34-4.69-30.014-10.845-6.667-2.462-15.004-5.576-5.021-1.875-15.001-5.618-10.02-3.757-14.999-5.617-8.33-3.112-14.996-5.572-16.66-6.15-29.986-10.835-15.987-5.621-29.975-10.128-15.696-5.059-29.964-9.071-15.531-4.369-29.952-7.664-15.424-3.525-29.939-5.906-15.348-2.518-29.926-3.799-15.289-1.344-29.912-1.344-.199 0-.383-.076-.183-.076-.324-.217-.141-.141-.217-.324-.076-.184-.076-.383 0-.199 .076-.383 .076-.183 .217-.324 .141-.141 .324-.217 .184-.076 .383-.076z"
+              fill="#a855f7"
+            />
+          </svg>
+          <svg
+            data-pencil-name="Conn: Vendas→Atendimento"
+            viewBox="0 0 1060 852"
+            preserveAspectRatio="none"
+            xmlns="http://www.w3.org/2000/svg"
+            class="box-border w-[1060px] h-[852px] opacity-[0.25] absolute left-0 top-0 overflow-visible [z-index:131]"
+          >
+            <path
+              d="M279.646 279.646q15.788-15.787 32.264-30.72 18.012-16.324 36.369-31.19 19.92-16.131 39.889-30.254 21.52-15.218 42.826-27.912 22.817-13.592 45.179-24.163 23.816-11.257 46.949-19.006 24.519-8.213 48.138-12.44 24.927-4.461 48.74-4.461 .099 0 .191 .038 .092 .038 .163 .108 .07 .071 .108 .163 .038 .092 .038 .191 0 .099-.038 .191-.038 .092-.108 .163-.071 .07-.163 .108-.092 .038-.191 .038-23.725 0-48.564 4.445-23.546 4.214-47.996 12.404-23.077 7.731-46.84 18.962-22.319 10.55-45.094 24.119-21.273 12.673-42.76 27.869-19.943 14.104-39.838 30.215-18.334 14.847-36.326 31.153-16.459 14.917-32.228 30.687-.071 .07-.163 .108-.092 .038-.191 .038-.099 0-.191-.038-.092-.038-.163-.108-.07-.071-.108-.163-.038-.092-.038-.191 0-.099 .038-.191 .038-.092 .108-.163z"
+              fill="#a855f7"
+              fill-opacity="0.3137"
+            />
+          </svg>
+          <svg
+            data-pencil-name="Conn: Vendas→Conteúdo"
+            viewBox="0 0 1060 852"
+            preserveAspectRatio="none"
+            xmlns="http://www.w3.org/2000/svg"
+            class="box-border w-[1060px] h-[852px] opacity-[0.2] absolute left-0 top-0 overflow-visible [z-index:132]"
+          >
+            <path
+              d="M280.485 280.121q-3.039 12.155-7 25.511-3.541 11.939-8.063 25.647-3.78 11.459-8.839 25.928-2.031 5.81-4.621 13.115-1.553 4.381-4.707 13.238-4.298 12.069-6.457 18.183-3.604 10.202-6.462 18.488-7.174 20.808-12.576 38.075-6.509 20.809-11.52 39.836-5.649 21.451-9.75 41.956-.019 .098-.075 .18-.055 .083-.138 .138-.082 .055-.18 .074-.098 .02-.195 0-.098-.019-.18-.075-.083-.055-.138-.138-.055-.082-.075-.18-.019-.098 .001-.195 4.107-20.534 9.763-42.014 5.017-19.05 11.533-39.88 5.406-17.282 12.585-38.103 2.859-8.29 6.464-18.495 2.159-6.112 6.458-18.186 3.151-8.848 4.707-13.237 2.589-7.303 4.619-13.11 5.056-14.461 8.834-25.911 4.516-13.692 8.053-25.619 3.956-13.335 6.989-25.468 .024-.097 .083-.177 .059-.08 .145-.131 .085-.051 .183-.066 .099-.014 .195 .01 .097 .024 .177 .083 .08 .059 .131 .145 .051 .085 .066 .183 .014 .099-.01 .195z"
+              fill="#f472b6"
+              fill-opacity="0.251"
+            />
+          </svg>
+          <svg
+            data-pencil-name="Conn: Atendimento→Operações"
+            viewBox="0 0 1060 852"
+            preserveAspectRatio="none"
+            xmlns="http://www.w3.org/2000/svg"
+            class="box-border w-[1060px] h-[852px] opacity-[0.2] absolute left-0 top-0 overflow-visible [z-index:133]"
+          >
+            <path
+              d="M620.39 99.688q28.875 36.093 52.852 76.463 21.991 37.025 39.716 77.398 16.045 36.547 28.456 75.518 11.036 34.654 19.074 70.825 .022 .097 .004 .195-.017 .097-.07 .181-.054 .084-.135 .141-.082 .057-.179 .079-.097 .022-.195 .004-.098-.017-.181-.07-.084-.054-.142-.135-.057-.081-.078-.179-8.028-36.126-19.051-70.738-12.395-38.921-28.419-75.419-17.7-40.317-39.659-77.289-23.942-40.31-52.773-76.35-.063-.077-.09-.173-.028-.095-.017-.194 .011-.099 .059-.186 .048-.087 .126-.149 .077-.063 .173-.09 .095-.028 .194-.017 .099 .011 .186 .059 .087 .048 .149 .126z"
+              fill="#60a5fa"
+              fill-opacity="0.251"
+            />
+          </svg>
+          <svg
+            data-pencil-name="Conn: Conteúdo→Vendas"
+            viewBox="0 0 1060 852"
+            preserveAspectRatio="none"
+            xmlns="http://www.w3.org/2000/svg"
+            class="box-border w-[1060px] h-[852px] opacity-[0.15] absolute left-0 top-0 overflow-visible [z-index:134]"
+          >
+            <path
+              d="M199.51 540.098q-3.011-15.054-3.745-30.203-.699-14.418 .659-29.068 1.282-13.829 4.416-28.058 2.924-13.277 7.523-27.174 4.215-12.741 9.98-26.418 5.126-12.164 11.79-25.792 5.544-11.338 12.953-25.296 2.96-5.576 6.71-12.502 2.248-4.15 6.759-12.427 3.959-7.262 5.925-10.888 3.275-6.039 5.844-10.852 6.421-12.027 11.229-21.644 .044-.089 .119-.154 .075-.065 .17-.096 .094-.032 .193-.025 .1 .007 .189 .052 .089 .044 .154 .119 .065 .075 .096 .17 .032 .094 .025 .193-.007 .1-.052 .189-4.814 9.628-11.241 21.667-2.573 4.82-5.847 10.858-1.965 3.623-5.926 10.889-4.508 8.271-6.757 12.425-3.75 6.925-6.707 12.495-7.401 13.944-12.938 25.266-6.651 13.603-11.767 25.741-5.749 13.641-9.952 26.344-4.582 13.848-7.495 27.075-3.121 14.168-4.397 27.935-1.351 14.58-.656 28.928 .73 15.074 3.726 30.055 .02 .097 0 .195-.019 .098-.074 .18-.055 .083-.138 .138-.082 .056-.18 .075-.097 .02-.195 0-.098-.019-.18-.074-.083-.055-.138-.138-.056-.082-.075-.18z"
+              fill="#f472b6"
+              fill-opacity="0.1882"
+            />
+          </svg>
+          <svg
+            data-pencil-name="Conn Glow: Vendas→Ops"
+            viewBox="0 0 1060 852"
+            preserveAspectRatio="none"
+            xmlns="http://www.w3.org/2000/svg"
+            class="box-border w-[1060px] h-[852px] opacity-[0.12] [filter:blur(4px)] absolute left-0 top-0 overflow-visible [z-index:135]"
+          >
+            <path
+              d="M280 277q14.798 0 30.263 1.359 14.727 1.295 30.223 3.837 14.637 2.401 30.182 5.954 14.517 3.317 30.144 7.712 14.34 4.033 30.108 9.115 14.038 4.524 30.075 10.162 13.355 4.694 30.044 10.855 6.673 2.464 15.011 5.578 4.997 1.867 15.003 5.619 10.002 3.751 14.997 5.616 8.329 3.112 14.989 5.57 16.643 6.144 29.956 10.824 15.964 5.612 29.925 10.112 15.661 5.046 29.892 9.049 15.484 4.355 29.856 7.639 15.364 3.511 29.818 5.882 15.274 2.506 29.777 3.781 15.202 1.336 29.737 1.336 .597 0 1.148 .228 .551 .229 .973 .651 .422 .422 .651 .973 .228 .551 .228 1.148 0 .597-.228 1.148-.229 .551-.651 .973-.422 .422-.973 .651-.551 .228-1.148 .228-14.798 0-30.263-1.359-14.727-1.295-30.223-3.837-14.637-2.401-30.182-5.954-14.517-3.317-30.144-7.712-14.34-4.033-30.108-9.115-14.039-4.524-30.075-10.162-13.354-4.694-30.044-10.855-6.673-2.464-15.011-5.578-5.005-1.87-15.003-5.619-9.994-3.748-14.997-5.616-8.329-3.112-14.989-5.57-16.644-6.144-29.956-10.824-15.963-5.612-29.925-10.112-15.661-5.047-29.892-9.049-15.484-4.355-29.856-7.639-15.364-3.511-29.818-5.882-15.273-2.506-29.777-3.781-15.202-1.336-29.737-1.336-.597 0-1.148-.228-.551-.229-.973-.651-.422-.422-.651-.973-.228-.551-.228-1.148 0-.597 .228-1.148 .229-.551 .651-.973 .422-.422 .973-.651 .551-.228 1.148-.228z"
+              fill="#a855f7"
+            />
+          </svg>
+          <div
+            data-pencil-name="Vendas Glow"
+            class="box-border w-[180px] h-[180px] absolute left-[190px] top-[190px] [background-image:radial-gradient(ellipse_50%_50%_at_50%_50%,_#A855F730_0%,_#A855F700_100%)] bg-no-repeat bg-[length:100%_100%] rounded-[50%] [z-index:136]"
+          ></div>
+          <div
+            data-pencil-name="Node: Vendas"
+            class="box-border w-[110px] h-fit absolute left-[225px] top-[238px] flex flex-col gap-[6px] justify-start items-center [z-index:137]"
+          >
+            <div
+              data-pencil-name="Vendas Circle"
+              class="box-border w-[64px] h-[64px] shrink-0 [box-shadow:0px_0px_20px_#A855F740] flex flex-col gap-0 justify-center items-center [background-image:radial-gradient(ellipse_50%_50%_at_40%_30%,_#A855F7_0%,_#A855F7AA_100%)] bg-no-repeat bg-[length:100%_100%] rounded-[32px]"
+            >
+              <div
+                data-pencil-name="Vendas Init"
+                class="text-[22px]/[normal] box-border text-[#FFFFFF] font-[Inter,system-ui,sans-serif] font-bold text-left [white-space:nowrap]"
+              >
+                V
+              </div>
+            </div>
+            <div
+              data-pencil-name="Vendas Label"
+              class="text-[12px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-semibold text-center [white-space:nowrap]"
+            >
+              Vendas
+            </div>
+            <div
+              data-pencil-name="Vendas Task"
+              class="text-[9px]/[normal] box-border text-[#A855F7] font-[Inter,system-ui,sans-serif] font-normal text-center [white-space:nowrap]"
+            >
+              Lead Acme Corp
+            </div>
+          </div>
+          <div
+            data-pencil-name="Atendimento Glow"
+            class="box-border w-[180px] h-[180px] absolute left-[530px] top-[10px] [background-image:radial-gradient(ellipse_50%_50%_at_50%_50%,_#60A5FA30_0%,_#60A5FA00_100%)] bg-no-repeat bg-[length:100%_100%] rounded-[50%] [z-index:138]"
+          ></div>
+          <div
+            data-pencil-name="Node: Atendimento"
+            class="box-border w-[110px] h-fit absolute left-[565px] top-[58px] flex flex-col gap-[6px] justify-start items-center [z-index:139]"
+          >
+            <div
+              data-pencil-name="Atendimento Circle"
+              class="box-border w-[64px] h-[64px] shrink-0 [box-shadow:0px_0px_20px_#60A5FA40] flex flex-col gap-0 justify-center items-center [background-image:radial-gradient(ellipse_50%_50%_at_40%_30%,_#60A5FA_0%,_#60A5FAAA_100%)] bg-no-repeat bg-[length:100%_100%] rounded-[32px]"
+            >
+              <div
+                data-pencil-name="Atendimento Init"
+                class="text-[22px]/[normal] box-border text-[#FFFFFF] font-[Inter,system-ui,sans-serif] font-bold text-left [white-space:nowrap]"
+              >
+                A
+              </div>
+            </div>
+            <div
+              data-pencil-name="Atendimento Label"
+              class="text-[12px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-semibold text-center [white-space:nowrap]"
+            >
+              Atendimento
+            </div>
+            <div
+              data-pencil-name="Atendimento Task"
+              class="text-[9px]/[normal] box-border text-[#60A5FA] font-[Inter,system-ui,sans-serif] font-normal text-center [white-space:nowrap]"
+            >
+              Ticket #847
+            </div>
+          </div>
+          <div
+            data-pencil-name="Conteúdo Glow"
+            class="box-border w-[180px] h-[180px] absolute left-[110px] top-[450px] [background-image:radial-gradient(ellipse_50%_50%_at_50%_50%,_#F472B630_0%,_#F472B600_100%)] bg-no-repeat bg-[length:100%_100%] rounded-[50%] [z-index:140]"
+          ></div>
+          <div
+            data-pencil-name="Node: Conteúdo"
+            class="box-border w-[110px] h-fit absolute left-[145px] top-[498px] flex flex-col gap-[6px] justify-start items-center [z-index:141]"
+          >
+            <div
+              data-pencil-name="Conteúdo Circle"
+              class="box-border w-[64px] h-[64px] shrink-0 [box-shadow:0px_0px_20px_#F472B640] flex flex-col gap-0 justify-center items-center [background-image:radial-gradient(ellipse_50%_50%_at_40%_30%,_#F472B6_0%,_#F472B6AA_100%)] bg-no-repeat bg-[length:100%_100%] rounded-[32px]"
+            >
+              <div
+                data-pencil-name="Conteúdo Init"
+                class="text-[22px]/[normal] box-border text-[#FFFFFF] font-[Inter,system-ui,sans-serif] font-bold text-left [white-space:nowrap]"
+              >
+                C
+              </div>
+            </div>
+            <div
+              data-pencil-name="Conteúdo Label"
+              class="text-[12px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-semibold text-center [white-space:nowrap]"
+            >
+              Conteúdo
+            </div>
+            <div
+              data-pencil-name="Conteúdo Task"
+              class="text-[9px]/[normal] box-border text-[#F472B6] font-[Inter,system-ui,sans-serif] font-normal text-center [white-space:nowrap]"
+            >
+              Post IG Acme
+            </div>
+          </div>
+          <div
+            data-pencil-name="Operações Glow"
+            class="box-border w-[180px] h-[180px] absolute left-[670px] top-[310px] [background-image:radial-gradient(ellipse_50%_50%_at_50%_50%,_#C084FC30_0%,_#C084FC00_100%)] bg-no-repeat bg-[length:100%_100%] rounded-[50%] [z-index:142]"
+          ></div>
+          <div
+            data-pencil-name="Node: Operações"
+            class="box-border w-[110px] h-fit absolute left-[705px] top-[358px] flex flex-col gap-[6px] justify-start items-center [z-index:143]"
+          >
+            <div
+              data-pencil-name="Operações Circle"
+              class="box-border w-[64px] h-[64px] shrink-0 [box-shadow:0px_0px_20px_#C084FC40] flex flex-col gap-0 justify-center items-center [background-image:radial-gradient(ellipse_50%_50%_at_40%_30%,_#C084FC_0%,_#C084FCAA_100%)] bg-no-repeat bg-[length:100%_100%] rounded-[32px]"
+            >
+              <div
+                data-pencil-name="Operações Init"
+                class="text-[22px]/[normal] box-border text-[#FFFFFF] font-[Inter,system-ui,sans-serif] font-bold text-left [white-space:nowrap]"
+              >
+                O
+              </div>
+            </div>
+            <div
+              data-pencil-name="Operações Label"
+              class="text-[12px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-semibold text-center [white-space:nowrap]"
+            >
+              Operações
+            </div>
+            <div
+              data-pencil-name="Operações Task"
+              class="text-[9px]/[normal] box-border text-[#C084FC] font-[Inter,system-ui,sans-serif] font-normal text-center [white-space:nowrap]"
+            >
+              Onboarding Acme
+            </div>
+          </div>
+          <div
+            data-pencil-name="Flow: Lead qualificado"
+            class="box-border w-fit h-fit absolute left-[350px] top-[265px] flex flex-row gap-[4px] p-[3px_8px] justify-start items-center bg-[#1A1030] [outline:1px_solid_#A855F730] [outline-offset:-0.5px] rounded-[10px] [z-index:144]"
+          >
+            <div
+              data-pencil-name="Flow Dot"
+              class="box-border w-[4px] shrink-0 h-[4px] bg-[#A855F7] rounded-[2px]"
+            ></div>
+            <div
+              data-pencil-name="Flow Text"
+              class="text-[8px]/[normal] box-border text-[#A855F7CC] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Lead qualificado
+            </div>
+          </div>
+          <div
+            data-pencil-name="Flow: Proposta R$18k"
+            class="box-border w-fit h-fit absolute left-[500px] top-[310px] flex flex-row gap-[4px] p-[3px_8px] justify-start items-center bg-[#1A1030] [outline:1px_solid_#A855F730] [outline-offset:-0.5px] rounded-[10px] [z-index:145]"
+          >
+            <div
+              data-pencil-name="Flow Dot"
+              class="box-border w-[4px] shrink-0 h-[4px] bg-[#A855F7] rounded-[2px]"
+            ></div>
+            <div
+              data-pencil-name="Flow Text"
+              class="text-[8px]/[normal] box-border text-[#A855F7CC] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Proposta R$18k
+            </div>
+          </div>
+          <div
+            data-pencil-name="Flow: Contrato?"
+            class="box-border w-fit h-fit absolute left-[630px] top-[365px] flex flex-row gap-[4px] p-[3px_8px] justify-start items-center bg-[#1A1030] [outline:1px_solid_#A855F730] [outline-offset:-0.5px] rounded-[10px] [z-index:146]"
+          >
+            <div
+              data-pencil-name="Flow Dot"
+              class="box-border w-[4px] shrink-0 h-[4px] bg-[#A855F7] rounded-[2px]"
+            ></div>
+            <div
+              data-pencil-name="Flow Text"
+              class="text-[8px]/[normal] box-border text-[#A855F7CC] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+            >
+              Contrato?
+            </div>
+          </div>
+          <div
+            data-pencil-name="Selected Indicator"
+            class="box-border w-fit h-fit absolute left-[470px] top-[345px] flex flex-row gap-[5px] p-[4px_10px] justify-start items-center bg-[#1A1030] [outline:1px_solid_#A855F7] [outline-offset:-0.5px] rounded-[4px] [z-index:147]"
+          >
+            <svg
+              data-pencil-name="SI Icon"
+              viewBox="0 0 11 11"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="message-square"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[11px] shrink-0 h-[11px] overflow-visible"
+            >
+              <path
+                d="M1.552 .945q-.309 .067-.564 .266-.252 .196-.394 .484-.1 .22-.132 .461-.011 .132 0 3.938v3.279q.011 .537 .021 .593 .089 .263 .293 .419 .204 .153 .457 .153 .185 0 .362-.089 .078-.032 .175-.126 .099-.094 .518-.499 .583-.583 .65-.618l.064-.032 6.36-.011 .131-.032q.199-.057 .347-.142 .148-.089 .29-.231 .145-.145 .231-.293 .089-.148 .145-.347l.032-.131 .011-4.95q-.011-.639-.022-.848-.01-.153-.032-.263-.11-.374-.397-.637-.285-.266-.661-.344-.086-.021-.636-.021h-3.312-3.279q-.572 .011-.658 .021zM9.241 1.848q.242 .032 .341 .252l.032 .078v5.72l-.021 .067q-.1 .196-.277 .264-.043 .01-3.222 .021l-3.167 .011-.123 .021q-.108 .035-.207 .078-.167 .067-.287 .167-.121 .096-.473 .459l-.462 .451 .011-7.259 .032-.078q.046-.099 .132-.169 .088-.073 .182-.089 .094-.016 3.757-.016 3.663 0 3.752 .022z"
+                fill="#a855f7"
+              />
+            </svg>
+            <div
+              data-pencil-name="SI Text"
+              class="text-[10px]/[normal] box-border text-[#A855F7] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+            >
+              4 mensagens · ativo agora
+            </div>
+          </div>
+        </div>
+        <div
+          data-pencil-name="Side Panel"
+          class="[box-sizing:content-box] w-[379.5px] shrink-0 h-[852px] flex flex-col gap-0 justify-start items-start bg-[#13111C] [border-width:0px_0px_0px_1px] [border-style:solid] [border-color:#1E1A28] [margin:0px_0px_0px_-0.5px]"
+        >
+          <div
+            data-pencil-name="Panel Header"
+            class="[box-sizing:content-box] w-[380px] h-[71.5px] shrink-0 flex flex-col gap-[6px] p-[16px_16px_12px_16px] justify-start items-start [border-width:0px_0px_1px_0px] [border-style:solid] [border-color:#1E1A28] [margin:0px_0px_-0.5px_0px]"
+          >
+            <div
+              data-pencil-name="Panel Top"
+              class="box-border w-full h-fit shrink-0 flex flex-row gap-0 justify-start items-center"
+            >
+              <div
+                data-pencil-name="Panel Title"
+                class="text-[13px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+              >
+                Conversa entre agentes
+              </div>
+              <div
+                data-pencil-name="PTF"
+                class="box-border [flex:1_1_0] h-[1px] flex flex-row gap-0 justify-start items-start"
+              ></div>
+              <div
+                data-pencil-name="Close"
+                class="box-border w-[24px] shrink-0 h-[24px] flex flex-row gap-0 justify-center items-center bg-[#1B1726] rounded-[4px]"
+              >
+                <svg
+                  data-pencil-name="X"
+                  viewBox="0 0 12 12"
+                  preserveAspectRatio="xMidYMid meet"
+                  data-icon-name="x"
+                  data-icon-set="lucide"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="box-border w-[12px] shrink-0 h-[12px] overflow-visible"
+                >
+                  <path
+                    d="M2.868 2.52q-.217 .073-.325 .263-.035 .073-.035 .217 0 .144 .035 .217 .038 .07 1.392 1.427l1.356 1.356-1.356 1.356q-1.354 1.357-1.392 1.43-.035 .07-.035 .202 0 .132 .029 .205 .032 .071 .114 .156 .085 .082 .156 .114 .073 .029 .205 .029 .132 0 .202-.035 .073-.038 1.43-1.392l1.356-1.356 1.356 1.356q1.357 1.354 1.427 1.392 .073 .035 .205 .035 .132 0 .202-.029 .074-.032 .156-.114 .085-.085 .114-.156 .032-.073 .032-.205 0-.132-.038-.202-.035-.073-1.389-1.43l-1.356-1.356 1.356-1.356q1.354-1.357 1.389-1.427 .038-.073 .038-.217 0-.144-.035-.217-.085-.143-.24-.228-.05-.024-.085-.035-.035-.012-.132-.012-.097 0-.132 .012-.035 .011-.096 .035-.085 .049-1.427 1.394l-1.345 1.342-2.423-2.411q-.266-.252-.36-.325-.073-.047-.17-.047h-.024q-.12 0-.155 .012z"
+                    fill="#655e76"
+                  />
+                </svg>
+              </div>
+            </div>
+            <div
+              data-pencil-name="Conn Info"
+              class="box-border w-full h-fit shrink-0 flex flex-row gap-[6px] justify-start items-center"
+            >
+              <div
+                data-pencil-name="From Dot"
+                class="box-border w-[14px] shrink-0 h-[14px] flex flex-col gap-0 justify-center items-center bg-[#A855F7] rounded-[7px]"
+              >
+                <div
+                  data-pencil-name="FI"
+                  class="text-[7px]/[normal] box-border text-[#FFFFFF] font-[Inter,system-ui,sans-serif] font-bold text-left [white-space:nowrap]"
+                >
+                  V
+                </div>
+              </div>
+              <div
+                data-pencil-name="From Name"
+                class="text-[11px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+              >
+                Vendas
+              </div>
+              <svg
+                data-pencil-name="Arrow"
+                viewBox="0 0 10 10"
+                preserveAspectRatio="xMidYMid meet"
+                data-icon-name="arrow-right"
+                data-icon-set="lucide"
+                xmlns="http://www.w3.org/2000/svg"
+                class="box-border w-[10px] shrink-0 h-[10px] overflow-visible"
+              >
+                <path
+                  d="M4.929 1.68q-.129 .019-.229 .119-.081 .081-.105 .2-.025 .12 .014 .23 .02 .061 .186 .232 .166 .168 .974 .979 1.13 1.13 1.13 1.14 0 .01-2.468 .01h-2.461l-.061 .029q-.159 .081-.215 .242-.053 .159 .005 .31 .042 .068 .1 .129 .061 .059 .12 .086 .061 .024 .381 .024h2.151q2.448 0 2.448 .01 0 .01-1.13 1.14-.808 .811-.974 .982-.166 .168-.186 .229-.039 .11-.014 .23 .024 .119 .105 .2 .129 .129 .3 .129h.029q.081 0 .142-.039 .1-.071 .369-.332l1.201-1.199q1.509-1.501 1.538-1.56 .051-.09 .051-.2 0-.11-.051-.2-.029-.059-1.536-1.558-1.504-1.501-1.555-1.526-.049-.027-.168-.046-.03 0-.091 .01z"
+                  fill="#655e76"
+                />
+              </svg>
+              <div
+                data-pencil-name="To Dot"
+                class="box-border w-[14px] shrink-0 h-[14px] flex flex-col gap-0 justify-center items-center bg-[#C084FC] rounded-[7px]"
+              >
+                <div
+                  data-pencil-name="TI"
+                  class="text-[7px]/[normal] box-border text-[#FFFFFF] font-[Inter,system-ui,sans-serif] font-bold text-left [white-space:nowrap]"
+                >
+                  O
+                </div>
+              </div>
+              <div
+                data-pencil-name="To Name"
+                class="text-[11px]/[normal] box-border text-[#F4F0FF] font-[Inter,system-ui,sans-serif] font-medium text-left [white-space:nowrap]"
+              >
+                Operações
+              </div>
+              <div
+                data-pencil-name="CIF"
+                class="box-border [flex:1_1_0] h-[1px] flex flex-row gap-0 justify-start items-start"
+              ></div>
+              <div
+                data-pencil-name="Conn Time"
+                class="text-[9px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+              >
+                há 4min
+              </div>
+            </div>
+          </div>
+          <div
+            data-pencil-name="Context Banner"
+            class="[box-sizing:content-box] w-[380px] h-[27.5px] shrink-0 flex flex-row gap-[6px] p-[8px_16px] justify-start items-center bg-[#1A1030] [border-width:0px_0px_1px_0px] [border-style:solid] [border-color:#1E1A28] [margin:0px_0px_-0.5px_0px]"
+          >
+            <svg
+              data-pencil-name="Ctx Icon"
+              viewBox="0 0 12 12"
+              preserveAspectRatio="xMidYMid meet"
+              data-icon-name="info"
+              data-icon-set="lucide"
+              xmlns="http://www.w3.org/2000/svg"
+              class="box-border w-[12px] shrink-0 h-[12px] overflow-visible"
+            >
+              <path
+                d="M5.736 .516q-.996 .035-1.91 .433-.911 .396-1.632 1.087-.717 .689-1.151 1.588-.419 .864-.516 1.849-.023 .167-.023 .527 0 .36 .023 .527 .097 .985 .516 1.849 .565 1.201 1.626 2.004 1.063 .803 2.358 1.031 .457 .085 .973 .085 .647 0 1.228-.132 .583-.132 1.16-.407 1.081-.53 1.854-1.459 .774-.929 1.075-2.095 .252-.958 .156-1.93-.097-.973-.516-1.861-.504-1.031-1.389-1.787-.881-.756-1.983-1.093-.864-.263-1.849-.216zM6.565 1.535q.923 .12 1.708 .583 .786 .463 1.339 1.207 .709 .946 .865 2.183 .011 .143 .011 .492 0 .349-.011 .492-.121 .996-.619 1.825-.498 .827-1.315 1.392-.407 .287-.899 .48-.493 .191-1.02 .264-.217 .035-.624 .035-.407 0-.624-.035-.923-.132-1.679-.589-.756-.457-1.309-1.189-.709-.946-.865-2.183-.011-.143-.011-.492 0-.349 .011-.492 .121-.961 .575-1.758 .457-.797 1.227-1.362 .466-.349 1.034-.575 .572-.228 1.137-.278l.217-.023q.082-.012 .407 0 .325 .011 .445 .023zM5.915 3.516q-.155 .023-.275 .143-.179 .182-.132 .434 .047 .252 .275 .36 .085 .035 .217 .035 .217 0 .36-.143 .109-.109 .132-.264 .047-.252-.135-.431-.178-.181-.442-.134zM5.868 5.52q-.217 .073-.325 .263l-.035 .073v2.113q0 .155 .029 .228 .032 .071 .103 .144 .073 .07 .161 .114 .091 .041 .199 .041 .108 0 .196-.041 .091-.044 .161-.114 .074-.073 .103-.144 .032-.073 .032-.228v-2.113l-.035-.073q-.085-.155-.24-.228-.073-.035-.194-.041-.12-.006-.155 .006z"
+                fill="#a855f7"
+              />
+            </svg>
+            <div
+              data-pencil-name="Ctx Text"
+              class="text-[10px]/[normal] box-border [flex:1_1_0] text-[#A855F7] font-[Inter,system-ui,sans-serif] font-normal text-left"
+            >
+              Handoff ativo — Lead Acme Corp em transição
+            </div>
+          </div>
+          <div
+            data-pencil-name="Thread"
+            class="box-border w-full [flex:1_1_0] flex flex-col gap-[10px] p-[12px_16px] justify-start items-start"
+          >
+            <div
+              data-pencil-name="Msg: Vendas 10:38"
+              class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] justify-start items-start"
+            >
+              <div
+                data-pencil-name="Msg Avatar"
+                class="box-border w-[24px] shrink-0 h-[24px] flex flex-col gap-0 justify-center items-center bg-[#A855F7] rounded-[12px]"
+              >
+                <div
+                  data-pencil-name="Msg Init"
+                  class="text-[9px]/[normal] box-border text-[#FFFFFF] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+                >
+                  V
+                </div>
+              </div>
+              <div
+                data-pencil-name="Msg Content"
+                class="box-border [flex:1_1_0] h-fit flex flex-col gap-[3px] justify-start items-start"
+              >
+                <div
+                  data-pencil-name="Msg Top"
+                  class="box-border w-fit h-fit shrink-0 flex flex-row gap-[6px] justify-start items-center"
+                >
+                  <div
+                    data-pencil-name="Msg Name"
+                    class="text-[11px]/[normal] box-border text-[#A855F7] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+                  >
+                    Vendas
+                  </div>
+                  <div
+                    data-pencil-name="Msg Time"
+                    class="text-[9px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                  >
+                    10:38
+                  </div>
+                </div>
+                <div
+                  data-pencil-name="Msg Text"
+                  class="text-[12px]/[18px] box-border w-full text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left"
+                >
+                  Lead Acme Corp qualificado. Decisor é o CTO (Rafael). Orçamento confirmado de
+                  R$18k/mês. Proposta aprovada pelo cliente via e-mail hoje às 10h15.
+                </div>
+              </div>
+            </div>
+            <div
+              data-pencil-name="Msg: Operações 10:39"
+              class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] justify-start items-start"
+            >
+              <div
+                data-pencil-name="Msg Avatar"
+                class="box-border w-[24px] shrink-0 h-[24px] flex flex-col gap-0 justify-center items-center bg-[#C084FC] rounded-[12px]"
+              >
+                <div
+                  data-pencil-name="Msg Init"
+                  class="text-[9px]/[normal] box-border text-[#FFFFFF] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+                >
+                  O
+                </div>
+              </div>
+              <div
+                data-pencil-name="Msg Content"
+                class="box-border [flex:1_1_0] h-fit flex flex-col gap-[3px] justify-start items-start"
+              >
+                <div
+                  data-pencil-name="Msg Top"
+                  class="box-border w-fit h-fit shrink-0 flex flex-row gap-[6px] justify-start items-center"
+                >
+                  <div
+                    data-pencil-name="Msg Name"
+                    class="text-[11px]/[normal] box-border text-[#C084FC] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+                  >
+                    Operações
+                  </div>
+                  <div
+                    data-pencil-name="Msg Time"
+                    class="text-[9px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                  >
+                    10:39
+                  </div>
+                </div>
+                <div
+                  data-pencil-name="Msg Text"
+                  class="text-[12px]/[18px] box-border w-full text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left"
+                >
+                  Recebido. Vou preparar o contrato enterprise com SLA de 48h e agendar kick-off.
+                  Preciso dos dados de faturamento.
+                </div>
+              </div>
+            </div>
+            <div
+              data-pencil-name="Msg: Vendas 10:40"
+              class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] justify-start items-start"
+            >
+              <div
+                data-pencil-name="Msg Avatar"
+                class="box-border w-[24px] shrink-0 h-[24px] flex flex-col gap-0 justify-center items-center bg-[#A855F7] rounded-[12px]"
+              >
+                <div
+                  data-pencil-name="Msg Init"
+                  class="text-[9px]/[normal] box-border text-[#FFFFFF] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+                >
+                  V
+                </div>
+              </div>
+              <div
+                data-pencil-name="Msg Content"
+                class="box-border [flex:1_1_0] h-fit flex flex-col gap-[3px] justify-start items-start"
+              >
+                <div
+                  data-pencil-name="Msg Top"
+                  class="box-border w-fit h-fit shrink-0 flex flex-row gap-[6px] justify-start items-center"
+                >
+                  <div
+                    data-pencil-name="Msg Name"
+                    class="text-[11px]/[normal] box-border text-[#A855F7] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+                  >
+                    Vendas
+                  </div>
+                  <div
+                    data-pencil-name="Msg Time"
+                    class="text-[9px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                  >
+                    10:40
+                  </div>
+                </div>
+                <div
+                  data-pencil-name="Msg Text"
+                  class="text-[12px]/[18px] box-border w-full text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left"
+                >
+                  CNPJ: 12.345.678/0001-90, razão social Acme Corp Tecnologia Ltda. Contato
+                  financeiro: ana@acme.com.br. Enviei os dados completos no handoff.
+                </div>
+              </div>
+            </div>
+            <div
+              data-pencil-name="Msg: Operações 10:41"
+              class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] justify-start items-start"
+            >
+              <div
+                data-pencil-name="Msg Avatar"
+                class="box-border w-[24px] shrink-0 h-[24px] flex flex-col gap-0 justify-center items-center bg-[#C084FC] rounded-[12px]"
+              >
+                <div
+                  data-pencil-name="Msg Init"
+                  class="text-[9px]/[normal] box-border text-[#FFFFFF] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+                >
+                  O
+                </div>
+              </div>
+              <div
+                data-pencil-name="Msg Content"
+                class="box-border [flex:1_1_0] h-fit flex flex-col gap-[3px] justify-start items-start"
+              >
+                <div
+                  data-pencil-name="Msg Top"
+                  class="box-border w-fit h-fit shrink-0 flex flex-row gap-[6px] justify-start items-center"
+                >
+                  <div
+                    data-pencil-name="Msg Name"
+                    class="text-[11px]/[normal] box-border text-[#C084FC] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+                  >
+                    Operações
+                  </div>
+                  <div
+                    data-pencil-name="Msg Time"
+                    class="text-[9px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                  >
+                    10:41
+                  </div>
+                </div>
+                <div
+                  data-pencil-name="Msg Text"
+                  class="text-[12px]/[18px] box-border w-full text-[#A8A1BA] font-[Inter,system-ui,sans-serif] font-normal text-left"
+                >
+                  Contrato gerado a partir do template enterprise. Incluí cláusula de onboarding em
+                  5 dias úteis. Envio para assinatura agora?
+                </div>
+              </div>
+            </div>
+            <div
+              data-pencil-name="Approval Needed"
+              class="box-border w-full h-fit shrink-0 flex flex-row gap-[8px] p-[10px_12px] justify-start items-center bg-[#1C1810] [outline:1px_solid_#FBBF24] [outline-offset:-0.5px] rounded-[5px]"
+            >
+              <div
+                data-pencil-name="AB"
+                class="box-border w-[2px] shrink-0 h-[14px] bg-[#FBBF24] rounded-[1px]"
+              ></div>
+              <div
+                data-pencil-name="AB Info"
+                class="box-border [flex:1_1_0] h-fit flex flex-col gap-[1px] justify-start items-start"
+              >
+                <div
+                  data-pencil-name="AB Title"
+                  class="text-[11px]/[normal] box-border text-[#FBBF24] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+                >
+                  Operações aguarda sua aprovação
+                </div>
+                <div
+                  data-pencil-name="AB Desc"
+                  class="text-[10px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+                >
+                  Enviar contrato para assinatura do cliente
+                </div>
+              </div>
+              <div
+                data-pencil-name="AB Actions"
+                class="box-border w-fit shrink-0 h-fit flex flex-row gap-[6px] justify-start items-start"
+              >
+                <div
+                  data-pencil-name="AB Approve"
+                  class="box-border w-fit shrink-0 h-fit flex flex-row gap-0 p-[4px_12px] justify-start items-start bg-[#A855F7] rounded-[3px]"
+                >
+                  <div
+                    data-pencil-name="AB App Lbl"
+                    class="text-[10px]/[normal] box-border text-[#0B0A10] font-[Inter,system-ui,sans-serif] font-semibold text-left [white-space:nowrap]"
+                  >
+                    Aprovar
+                  </div>
+                </div>
+                <div
+                  data-pencil-name="AB Reject"
+                  class="box-border w-fit shrink-0 h-fit flex flex-row gap-0 p-[4px_8px] justify-start items-start bg-[#231E30] [outline:1px_solid_#2A2537] [outline-offset:-0.5px] rounded-[3px]"
+                >
+                  <svg
+                    data-pencil-name="AB X"
+                    viewBox="0 0 10 10"
+                    preserveAspectRatio="xMidYMid meet"
+                    data-icon-name="x"
+                    data-icon-set="lucide"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="box-border w-[10px] shrink-0 h-[10px] overflow-visible"
+                  >
+                    <path
+                      d="M2.39 2.1q-.181 .061-.271 .219-.029 .061-.029 .181 0 .12 .029 .181 .032 .058 1.16 1.189l1.13 1.13-1.13 1.13q-1.128 1.131-1.16 1.192-.029 .058-.029 .168 0 .11 .024 .171 .027 .059 .095 .13 .071 .068 .13 .095 .061 .024 .171 .024 .11 0 .168-.029 .061-.032 1.192-1.16l1.13-1.13 1.13 1.13q1.131 1.128 1.189 1.16 .061 .029 .171 .029 .11 0 .169-.024 .061-.027 .129-.095 .071-.071 .095-.13 .027-.061 .027-.171 0-.11-.032-.168-.029-.061-1.157-1.192l-1.13-1.13 1.13-1.13q1.128-1.131 1.157-1.189 .032-.061 .032-.181 0-.12-.029-.181-.071-.119-.2-.19-.042-.02-.071-.029-.029-.01-.11-.01-.081 0-.11 .01-.029 .009-.08 .029-.071 .041-1.189 1.162l-1.121 1.118-2.019-2.009q-.222-.21-.3-.271-.061-.039-.142-.039h-.019q-.101 0-.13 .01z"
+                      fill="#655e76"
+                    />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            data-pencil-name="Input Bar"
+            class="[box-sizing:content-box] w-[380px] h-[51.5px] shrink-0 flex flex-row gap-[8px] p-[10px_16px] justify-start items-center [border-width:1px_0px_0px_0px] [border-style:solid] [border-color:#1E1A28] [margin:-0.5px_0px_0px_0px]"
+          >
+            <div
+              data-pencil-name="Input Field"
+              class="box-border [flex:1_1_0] h-fit flex flex-row gap-0 p-[8px_12px] justify-start items-center bg-[#1B1726] [outline:1px_solid_#2A2537] [outline-offset:-0.5px] rounded-[4px]"
+            >
+              <div
+                data-pencil-name="Input Placeholder"
+                class="text-[11px]/[normal] box-border text-[#655E76] font-[Inter,system-ui,sans-serif] font-normal text-left [white-space:nowrap]"
+              >
+                Intervir na conversa…
+              </div>
+            </div>
+            <div
+              data-pencil-name="Send Btn"
+              class="box-border w-[32px] shrink-0 h-[32px] flex flex-row gap-0 justify-center items-center bg-[#A855F7] rounded-[4px]"
+            >
+              <svg
+                data-pencil-name="Send Icon"
+                viewBox="0 0 14 14"
+                preserveAspectRatio="xMidYMid meet"
+                data-icon-name="send"
+                data-icon-set="lucide"
+                xmlns="http://www.w3.org/2000/svg"
+                class="box-border w-[14px] shrink-0 h-[14px] overflow-visible"
+              >
+                <path
+                  d="M12.431 .588q-.013 .014-.027 .014-.041 0-.602 .181l-5.195 1.78q-5.404 1.846-5.53 1.904-.264 .123-.397 .383-.133 .26-.078 .526 .027 .195 .147 .373 .119 .174 .287 .27 .099 .044 2.399 .967 2.304 .923 2.403 .981 .14 .069 .208 .222 .045 .059 .968 2.362 .923 2.301 .967 2.413 .096 .168 .27 .287 .178 .12 .373 .161 .239 .027 .468-.068 .232-.099 .359-.298 .082-.095 .154-.307 .208-.574 1.999-5.831 1.794-5.257 1.808-5.326 .014-.099 0-.211-.041-.363-.328-.592-.287-.232-.653-.191zM8.555 4.621l-2.269 2.253-1.99-.797q-1.985-.8-1.972-.813l8.47-2.899q.014 0-2.239 2.256zM11.481 3.681q-.099 .267-1.456 4.228-1.275 3.753-1.289 3.767-.013 .013-.574-1.384l-1.036-2.578 4.509-4.508q0 0-.154 .475z"
+                  fill="#0b0a10"
+                />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

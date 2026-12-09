@@ -1,0 +1,32 @@
+import { createBrowserRouter, RouterProvider } from "react-router";
+import { AgentDeskPage } from "../features/agent-desk/AgentDeskPage.tsx";
+import { CreateAgentPage } from "../features/create-agent/CreateAgentPage.tsx";
+import { FlowPage } from "../features/flow/FlowPage.tsx";
+import { HomePage } from "../features/home/HomePage.tsx";
+import { RosterPage } from "../features/roster/RosterPage.tsx";
+import { WorkspaceProvider } from "../shared/state/workspace.tsx";
+import { ToastProvider } from "../shared/ui/Toast.tsx";
+import { Layout } from "./Layout.tsx";
+
+const router = createBrowserRouter([
+  {
+    element: <Layout />,
+    children: [
+      { path: "/", element: <HomePage /> },
+      { path: "/agentes", element: <RosterPage /> },
+      { path: "/agentes/novo", element: <CreateAgentPage /> },
+      { path: "/agentes/:id", element: <AgentDeskPage /> },
+      { path: "/fluxos", element: <FlowPage /> },
+    ],
+  },
+]);
+
+export function App() {
+  return (
+    <ToastProvider>
+      <WorkspaceProvider>
+        <RouterProvider router={router} />
+      </WorkspaceProvider>
+    </ToastProvider>
+  );
+}
