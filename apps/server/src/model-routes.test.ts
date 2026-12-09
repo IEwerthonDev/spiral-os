@@ -1,8 +1,5 @@
 import {
   createAgent,
-  InMemoryAgentRepository,
-  InMemoryApprovalRepository,
-  InMemoryTaskRepository,
   makeUseCases,
   ModelProviderError,
   ModelRegistry,
@@ -11,6 +8,7 @@ import {
 } from "@spiral/domain";
 import { describe, expect, it } from "vitest";
 import { createApp } from "./app.ts";
+import { createSqliteRepositories, IN_MEMORY, openDatabase } from "./infrastructure/sqlite/index.ts";
 
 class FakeProvider implements ModelProvider {
   constructor(readonly id: string, private readonly down = false) {}
@@ -24,24 +22,21 @@ class FakeProvider implements ModelProvider {
   }
 }
 
-function setup() {
-  const agents = new InMemoryAgentRepository([
-    createAgent({ id: "a1", name: "Vendas", role: "vendas", model: "claude-sonnet" }),
-    createAgent({ id: "a2", name: "Local", role: "operacoes", model: "ollama/llama3" }),
-    createAgent({ id: "a3", name: "Sem provedor", role: "operacoes", model: "openai/gpt-4.1" }),
-  ]);
-  const tasks = new InMemoryTaskRepository();
-  const approvals = new InMemoryApprovalRepository();
+async function setup() {
+  const repos = createSqliteRepositories(openDatabase(IN_MEMORY));
+  await repos.agents.save(createAgent({ id: "a1", name: "Vendas", role: "vendas", model: "claude-sonnet" }));
+  await repos.agents.save(createAgent({ id: "a2", name: "Local", role: "operacoes", model: "ollama/llama3" }));
+  await repos.agents.save(createAgent({ id: "a3", name: "Sem provedor", role: "operacoes", model: "openai/gpt-4.1" }));
   const models = new ModelRegistry([new FakeProvider("anthropic"), new FakeProvider("ollama", true)]);
-  return createApp({ useCases: makeUseCases({ agents, tasks, approvals }), agents, tasks, approvals, models });
+  return createApp({ ...repos, models, useCases: makeUseCases({ ...repos, newId: () => crypto.randomUUID() }) });
 }
 
-const run = (id: string, body: unknown) =>
-  setup().request(`/api/agents/${id}/run`, { method: "POST", body: JSON.stringify(body), headers: { "content-type": "application/json" } });
+const run = async (id: string, body: unknown) =>
+  (await setup()).request(`/api/agents/${id}/run`, { method: "POST", body: JSON.stringify(body), headers: { "content-type": "application/json" } });
 
 describe("HTTP de modelos", () => {
   it("lista provedores tolerando um fora do ar", async () => {
-    const res = await setup().request("/api/models");
+    const res = await (await setup()).request("/api/models");
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual([
       { provider: "anthropic", models: ["m1"] },

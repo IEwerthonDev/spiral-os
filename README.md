@@ -2,7 +2,7 @@
 
 Camada de orquestração **local, open source e sem mensalidade** que transforma agentes de IA num time operável: cada agente tem papel, mesa, responsabilidades e permissões, e o humano continua no controle (aprovações, handoffs, visibilidade). Seus dados nunca saem da sua máquina.
 
-> Status: MVP em construção. As 5 telas principais funcionam com dados locais de exemplo; a conexão com modelos reais vem a seguir (veja o [Roadmap](#roadmap)).
+> Status: MVP em construção. As 5 telas principais funcionam sobre a API local, com dados persistidos em SQLite; a conexão com modelos reais vem a seguir (veja o [Roadmap](#roadmap)).
 
 ## Telas
 
@@ -27,6 +27,28 @@ pnpm test         # testes de domínio e HTTP
 pnpm typecheck
 ```
 
+### Onde ficam os dados
+
+Tudo fica num arquivo SQLite na sua máquina, usando o `node:sqlite` embutido no Node 22 (sem dependência nativa):
+
+- Padrão: `~/.spiral-os/spiral.db` (a pasta é criada na primeira execução).
+- Para usar outro arquivo: `SPIRAL_DB=/caminho/meu.db pnpm dev`. Com `SPIRAL_DB=:memory:` nada é gravado em disco (os testes usam assim).
+- Na primeira execução, com o banco vazio, o servidor cria um time de exemplo (4 agentes, tarefas, aprovações). Para recomeçar do zero, apague o arquivo.
+- O schema é criado por migrações simples em `apps/server/src/infrastructure/sqlite/migrations.ts` (versão em `PRAGMA user_version`).
+
+A web não guarda estado próprio: carrega tudo de `/api` (o Vite faz proxy para `127.0.0.1:4317`) e, se o servidor estiver fora do ar, mostra um aviso com botão para tentar de novo.
+
+| Endpoint | O que faz |
+|---|---|
+| `GET /api/agents` · `POST /api/agents` | Lista e cria agentes |
+| `GET /api/tasks` | Lista tarefas |
+| `POST /api/tasks/:id/handoff` | Transfere a tarefa (`{ to, context }`) |
+| `POST /api/tasks/:id/stage` | Move a tarefa uma etapa (`{ stage }`) |
+| `GET /api/approvals` · `POST /api/approvals/:id/approved\|rejected` | Aprovações pendentes e decisão |
+| `GET /api/activity` · `GET /api/workload` | Feed de atividade e carga por agente |
+
+Regra de negócio violada responde `422`; corpo malformado, `400`.
+
 ## Stack e por quê
 
 | Camada | Escolha | Motivo |
@@ -50,9 +72,9 @@ docs/design          ← brief, guia de efeitos, telas de referência
 ```
 
 - **Domínio** (`packages/domain`): `Agent`, `Task`, `Handoff`, `Approval`. Factories (`createAgent`) garantem que só existem objetos válidos; regras como "handoff exige contexto" e "tarefa avança uma etapa por vez" vivem aqui, uma vez só.
-- **Portas** (`ports.ts`): interfaces `AgentRepository`, `TaskRepository`, `ApprovalRepository`. O domínio não sabe se os dados estão em memória, SQLite ou outro lugar.
-- **Casos de uso** (`use-cases.ts`): orquestram entidades e portas (`registerAgent`, `handoff`, `decideApproval`).
-- **Adaptadores**: `in-memory.ts` (testes e seed), servidor HTTP em `apps/server`, UI em `apps/web`.
+- **Portas** (`ports.ts`): interfaces `AgentRepository`, `TaskRepository`, `ApprovalRepository`, `ActivityRepository`, `WorkloadRepository`. O domínio não sabe se os dados estão em memória, SQLite ou outro lugar.
+- **Casos de uso** (`use-cases.ts`): orquestram entidades e portas (`registerAgent`, `handoff`, `moveTask`, `decideApproval`).
+- **Adaptadores**: `in-memory.ts` (testes), SQLite em `apps/server/src/infrastructure/sqlite`, servidor HTTP em `apps/server`, UI em `apps/web` (cliente da API em `src/shared/api`).
 - **Web por feature** (`apps/web/src/features/*`): cada tela é dona dos seus componentes; o que é compartilhado mora em `src/shared` (estado, UI base, utilitários).
 
 ## Boas práticas que este projeto segue
@@ -90,9 +112,10 @@ API:
 
 ## Roadmap
 
-- [ ] Persistência em SQLite (adaptador para as portas existentes)
+- [x] Persistência em SQLite (adaptador para as portas existentes)
 - [x] Conectores de modelo: Anthropic, OpenAI, Ollama e qualquer endpoint OpenAI-compatível
-- [ ] Web consumindo a API local em vez do seed
+- [x] Web consumindo a API local em vez do seed
+- [ ] Tela para rodar tarefas com o modelo do agente (a API já existe)
 - [ ] Telas restantes: Mapa de agentes, Audit log, Configurações, Integrações, Onboarding
 - [ ] Empacotamento desktop com Tauri
 

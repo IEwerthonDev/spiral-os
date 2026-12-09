@@ -50,9 +50,9 @@ export function FlowPage() {
     return map;
   }, [tasks]);
 
-  const move = (task: Task, stage: FlowStage) => {
+  const move = async (task: Task, stage: FlowStage) => {
     try {
-      moveTask(task.id, stage);
+      await moveTask(task.id, stage);
       toast(`"${task.title}" movida para ${STAGE_LABEL[stage]}`, "success");
     } catch (e) {
       toast(e instanceof Error ? e.message : "Não foi possível mover a tarefa", "error");
@@ -68,7 +68,7 @@ export function FlowPage() {
     const task = tasks.find((t) => t.id === id);
     setOver(null);
     setDragging(null);
-    if (task && task.stage !== stage) move(task, stage);
+    if (task && task.stage !== stage) void move(task, stage);
   };
 
   return (

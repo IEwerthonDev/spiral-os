@@ -1,6 +1,5 @@
-import type { Agent } from "@spiral/domain";
+import type { Agent, AgentWorkload } from "@spiral/domain";
 import { Link } from "react-router";
-import type { AgentWorkload } from "../../shared/state/seed.ts";
 import { AgentAvatar, ROLE_COLOR, ROLE_LABEL, StatusBadge } from "../../shared/ui/agent.tsx";
 import { minutesSince } from "../../shared/lib/time.ts";
 

@@ -58,11 +58,11 @@ export function CreateAgentPage() {
   const id = slugify(name);
   const setLevel = (cap: Capability, level: PermissionLevel) => setPermissions((p) => ({ ...p, [cap]: level }));
 
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
     try {
       if (!id) throw new Error("Dê um nome ao agente");
-      const agent = addAgent({ id, name, role, model, instructions, permissions });
+      const agent = await addAgent({ id, name, role, model, instructions, permissions });
       toast(`Agente ${agent.name} criado`, "success");
       void navigate(`/agentes/${agent.id}`);
     } catch (err) {

@@ -56,9 +56,9 @@ export function AgentDeskPage() {
     .filter(Boolean);
   const canHandoff = openTasks.length > 0 && destinations.length > 0;
 
-  function submit(taskId: string, toId: string, context: string) {
+  async function submit(taskId: string, toId: string, context: string) {
     try {
-      handoff(taskId, toId, context);
+      await handoff(taskId, toId, context);
       const to = agentById(toId);
       toast(`Handoff enviado${to ? ` para ${to.name}` : ""}`, "success");
       setHandoffTaskId(null);
