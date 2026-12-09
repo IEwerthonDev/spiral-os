@@ -8,6 +8,7 @@ import { AgentAvatar, ROLE_COLOR, ROLE_LABEL, StatusBadge } from "../../shared/u
 import { Button } from "../../shared/ui/Button.tsx";
 import { useToast } from "../../shared/ui/Toast.tsx";
 import { HandoffModal } from "./HandoffModal.tsx";
+import { RunPanel } from "./run/RunPanel.tsx";
 
 const TASK_STATUS: Record<TaskStatus, { label: string; color: string }> = {
   todo: { label: "na fila", color: "var(--color-tertiary)" },
@@ -109,6 +110,8 @@ export function AgentDeskPage() {
               <p className="text-sm text-tertiary">Nenhuma tarefa em execução agora.</p>
             )}
           </section>
+
+          <RunPanel key={agent.id} agent={agent} />
 
           <section>
             <h2 className="mb-3 font-mono text-[11px] text-tertiary">TAREFAS ({myTasks.length})</h2>
