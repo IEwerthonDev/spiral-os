@@ -3,6 +3,7 @@ import { DomainError } from "./errors.ts";
 
 export const FLOW_STAGES = ["lead", "qualificacao", "proposta", "contrato", "cliente"] as const;
 export type FlowStage = (typeof FLOW_STAGES)[number];
+export const isFlowStage = (value: string): value is FlowStage => (FLOW_STAGES as readonly string[]).includes(value);
 
 export type TaskStatus = "todo" | "in_progress" | "awaiting_approval" | "done" | "error";
 

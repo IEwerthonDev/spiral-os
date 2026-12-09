@@ -1,0 +1,53 @@
+import { CAPABILITIES, type AgentRole, type CreateAgentInput, type PermissionLevel, type Permissions } from "@spiral/domain";
+
+/** Corpo de requisição malformado (tipos errados, campo faltando). Vira 400; regra de negócio continua no domínio (422). */
+export class BadRequest extends Error {
+  override readonly name = "BadRequest";
+}
+
+type Body = Record<string, unknown>;
+
+export function asBody(value: unknown): Body {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) throw new BadRequest("Corpo JSON inválido");
+  return value as Body;
+}
+
+export function str(body: Body, key: string): string {
+  const value = body[key];
+  if (typeof value !== "string") throw new BadRequest(`Campo "${key}" deve ser texto`);
+  return value;
+}
+
+function optionalStr(body: Body, key: string): string | undefined {
+  return body[key] === undefined ? undefined : str(body, key);
+}
+
+const LEVELS: readonly PermissionLevel[] = ["autonomous", "approval", "blocked"];
+
+function permissions(value: unknown): Partial<Permissions> | undefined {
+  if (value === undefined) return undefined;
+  const out: Partial<Record<keyof Permissions, PermissionLevel>> = {};
+  for (const [key, level] of Object.entries(asBody(value))) {
+    const cap = CAPABILITIES.find((c) => c === key);
+    const lvl = LEVELS.find((l) => l === level);
+    if (!cap || !lvl) throw new BadRequest(`Permissão inválida: ${key}`);
+    out[cap] = lvl;
+  }
+  return out;
+}
+
+export function createAgentInput(raw: unknown): CreateAgentInput {
+  const body = asBody(raw);
+  const role = str(body, "role");
+  const instructions = optionalStr(body, "instructions");
+  const perms = permissions(body.permissions);
+  return {
+    id: str(body, "id"),
+    name: str(body, "name"),
+    // Papel desconhecido passa adiante: o domínio é quem recusa (422).
+    role: role as AgentRole,
+    model: str(body, "model"),
+    ...(instructions !== undefined && { instructions }),
+    ...(perms !== undefined && { permissions: perms }),
+  };
+}

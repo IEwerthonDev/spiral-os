@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router";
+import { WorkspaceGate } from "../shared/state/WorkspaceGate.tsx";
 
 const TABS = [
   { to: "/", label: "Home", end: true },
@@ -55,7 +56,9 @@ export function Layout() {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
         >
-          <Outlet />
+          <WorkspaceGate>
+            <Outlet />
+          </WorkspaceGate>
         </motion.main>
       </AnimatePresence>
 

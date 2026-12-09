@@ -1,6 +1,13 @@
+import type { ActivityItem, AgentWorkload } from "./activity.ts";
 import type { Agent, AgentId } from "./agent.ts";
 import type { Approval } from "./approval.ts";
-import type { AgentRepository, ApprovalRepository, TaskRepository } from "./ports.ts";
+import type {
+  ActivityRepository,
+  AgentRepository,
+  ApprovalRepository,
+  TaskRepository,
+  WorkloadRepository,
+} from "./ports.ts";
 import type { Task } from "./task.ts";
 
 /** Adaptadores em memória: usados em testes, no seed da UI e como referência para novos adaptadores. */
@@ -28,4 +35,18 @@ export class InMemoryApprovalRepository implements ApprovalRepository {
   async pending() { return [...this.items.values()].filter((a) => a.state === "pending"); }
   async get(id: string) { return this.items.get(id); }
   async save(approval: Approval) { this.items.set(approval.id, approval); }
+}
+
+export class InMemoryActivityRepository implements ActivityRepository {
+  private items: ActivityItem[];
+  constructor(seed: ActivityItem[] = []) { this.items = [...seed]; }
+  async recent(limit = 50) { return [...this.items].sort((a, b) => b.at.getTime() - a.at.getTime()).slice(0, limit); }
+  async add(item: ActivityItem) { this.items = [...this.items, item]; }
+}
+
+export class InMemoryWorkloadRepository implements WorkloadRepository {
+  private readonly items = new Map<string, AgentWorkload>();
+  constructor(seed: Record<string, AgentWorkload> = {}) { Object.entries(seed).forEach(([id, w]) => this.items.set(id, w)); }
+  async all() { return Object.fromEntries(this.items); }
+  async save(agentId: AgentId, workload: AgentWorkload) { this.items.set(agentId, workload); }
 }

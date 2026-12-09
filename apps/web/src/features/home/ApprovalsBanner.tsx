@@ -12,9 +12,9 @@ export function ApprovalsBanner({ pending }: { pending: Approval[] }) {
   const { agentById, decideApproval } = useWorkspace();
   const toast = useToast();
 
-  const decide = (a: Approval, decision: "approved" | "rejected") => {
+  const decide = async (a: Approval, decision: "approved" | "rejected") => {
     try {
-      decideApproval(a.id, decision);
+      await decideApproval(a.id, decision);
       toast(decision === "approved" ? "Ação aprovada" : "Ação rejeitada", decision === "approved" ? "success" : "info");
     } catch (e) {
       toast(e instanceof Error ? e.message : "Não foi possível decidir", "error");
