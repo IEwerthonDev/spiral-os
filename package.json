@@ -5,13 +5,12 @@
   "description": "Camada de orquestração local e open source que transforma agentes de IA num time operável.",
   "license": "MIT",
   "type": "module",
-  "packageManager": "pnpm@10.0.0",
+  "packageManager": "pnpm@11.13.1",
   "engines": { "node": ">=22" },
   "scripts": {
-    "dev": "pnpm -r --parallel --filter ./apps/* dev",
-    "build": "pnpm -r build",
+    "dev": "pnpm --parallel --filter @spiral/web --filter @spiral/server dev",
+    "build": "pnpm --filter @spiral/web build",
     "test": "pnpm -r test",
-    "typecheck": "pnpm -r typecheck",
-    "lint": "pnpm -r lint"
+    "typecheck": "pnpm -r typecheck"
   }
 }

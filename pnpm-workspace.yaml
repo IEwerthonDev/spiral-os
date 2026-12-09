@@ -1,3 +1,6 @@
 packages:
   - apps/*
   - packages/*
+# Só o esbuild (usado pelo Vite/tsx) pode rodar script de instalação.
+allowBuilds:
+  esbuild: true
