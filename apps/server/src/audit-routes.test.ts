@@ -14,7 +14,9 @@ let app: ReturnType<typeof createApp>;
 beforeEach(async () => {
   const repos = createSqliteRepositories(openDatabase(IN_MEMORY));
   await seedIfEmpty(repos);
-  app = createApp({ ...repos, useCases: makeUseCases({ ...repos, newId: () => crypto.randomUUID() }) });
+  // Ids crescentes: eventos no mesmo milissegundo desempatam pela ordem de criação.
+  let n = 0;
+  app = createApp({ ...repos, useCases: makeUseCases({ ...repos, newId: () => `ev-${String(++n).padStart(4, "0")}` }) });
 });
 
 const post = (path: string, body?: unknown) =>
