@@ -107,9 +107,23 @@ body,
   border-radius: var(--radius-sm);
 }
 
-/* P2 Connection flow */
+/* P2 Connection flow: tracejado correndo na direção do handoff + partículas ao longo da curva */
 @keyframes flow-dash { to { stroke-dashoffset: -20; } }
 .connection-active { stroke-dasharray: 6 4; animation: flow-dash 1s linear infinite; }
+@keyframes flow-along {
+  0% { offset-distance: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+.flow-particle { opacity: 0; offset-rotate: 0deg; animation: flow-along 3s linear infinite; }
+
+/* P3 Drag affordance: linha tracejada na cor do agente de origem e destino que "acende" */
+@keyframes dash-flow { to { stroke-dashoffset: -10; } }
+.drag-line { stroke: var(--agent-color); stroke-width: 2; stroke-dasharray: 6 4; animation: dash-flow 500ms linear infinite; }
+.agent-node[data-dragging] { filter: drop-shadow(0 8px 16px rgb(0 0 0 / 0.5)); }
+.agent-node[data-drop-target] { transform: scale(1.05); transition: transform 200ms ease-out; }
+.agent-node[data-drop-target] .agent-glow { opacity: 0.4; animation: none; transition: opacity 200ms ease-out; }
 
 /* P2 Focus ring */
 :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }

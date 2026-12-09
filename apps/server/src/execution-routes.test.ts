@@ -8,9 +8,11 @@ import {
 import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { DatabaseSync } from "node:sqlite";
 import { describe, expect, it } from "vitest";
 import { createApp } from "./app.ts";
 import { createSqliteRepositories, IN_MEMORY, openDatabase } from "./infrastructure/sqlite/index.ts";
+import { migrate } from "./infrastructure/sqlite/migrations.ts";
 
 class FakeProvider implements ModelProvider {
   readonly id = "ollama";
@@ -96,11 +98,11 @@ describe("HTTP: execução com permissões", () => {
 
   it("migração troca o modelo openbot-local por ollama/llama3.2 em bancos existentes", () => {
     const path = join(mkdtempSync(join(tmpdir(), "spiral-")), "t.db");
-    const old = openDatabase(path);
+    const old = new DatabaseSync(path);
+    migrate(old, 2); // banco como estava antes da migração do modelo
     old.prepare("INSERT INTO agents VALUES ('x','X','vendas','openbot-local','','idle','{}','2026-01-01T00:00:00.000Z')").run();
     old.prepare("INSERT INTO agents VALUES ('y','Y','vendas','claude-sonnet','','idle','{}','2026-01-01T00:00:00.000Z')").run();
     old.prepare("INSERT INTO agents VALUES ('z','Z','vendas','ollama/qwen','','idle','{}','2026-01-01T00:00:00.000Z')").run();
-    old.exec("PRAGMA user_version = 2"); // como se a última migração ainda não tivesse rodado
     old.close();
     const db = openDatabase(path);
     expect(db.prepare("SELECT model FROM agents WHERE id='x'").get()?.model).toBe("ollama/llama3.2");

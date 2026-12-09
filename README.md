@@ -11,6 +11,7 @@ Camada de orquestração **local, open source e sem mensalidade** que transforma
 | Home (command center) | `/` | Status do time, aprovações pendentes com raciocínio do agente, estações, handoffs recentes |
 | Agentes (roster) | `/agentes` | O elenco: papel, modelo, status, carga |
 | Mesa do agente | `/agentes/:id` | Responsabilidades, tarefas, timeline e handoff explícito |
+| Mapa de Agentes | `/mapa` | Canvas com os agentes como nós (glow quando trabalhando, status em texto) e conexões pelo volume de handoffs; arraste nós (a posição é salva), dê zoom/pan, clique num nó para ver a conversa (handoffs e eventos) e use **Abrir mesa** / **Intervir**; arrastar um nó sobre outro abre o handoff da tarefa atual. No celular vira uma lista |
 | Fluxos (kanban) | `/fluxos` | Pipeline Lead → Cliente com o agente dono de cada etapa |
 | Criar agente | `/agentes/novo` | Papel, modelo, instruções e permissões (autônomo / aprovação / bloqueado) |
 | Config | `/config` | Abas **Modelos** (provedores com status, modelos disponíveis, chave/URL e "Testar conexão"), **Integrações** (conectados, disponíveis e "em breve") e **Notificações** (quando avisar) |
@@ -51,6 +52,8 @@ A web não guarda estado próprio: carrega tudo de `/api` (o Vite faz proxy para
 | `GET /api/settings/providers` · `PUT /api/settings/providers/:id` | Config dos 4 provedores (`{ enabled?, baseUrl?, apiKey? }`; `null` remove). A chave nunca volta inteira: só `hasKey` e `keyMask` (`sk-…abcd`) |
 | `POST /api/settings/providers/:id/test` | Lista os modelos para validar a conexão (aceita `{ baseUrl?, apiKey? }` do formulário, ainda não salvos): `{ ok, models }` ou `{ ok: false, error }` |
 | `GET/PUT /api/settings/notifications` | Preferências de aviso: `approvalPending`, `agentError`, `handoff` |
+| `GET /api/map` | Grafo do Mapa: `{ nodes, edges, interactions }`. `nodes` = agentes com status, carga e `position?`; `edges` = `{ from, to, count, lastAt, active }` (`active` = handoff nos últimos 30 min), agregadas dos handoffs das tarefas e do audit log sem contar o mesmo evento duas vezes; `interactions` = últimos handoffs com o contexto |
+| `PUT /api/map/positions` | Salva a posição dos nós: `{ positions: { [agentId]: { x, y } } }` (mescla com as já salvas) |
 | `GET /api/audit?agent=&kind=&from=&to=&cursor=&limit=` | Audit log, mais recentes primeiro: `{ items, nextCursor? }` (`limit` 1 a 100, padrão 30) |
 
 Regra de negócio violada responde `422`; corpo malformado, `400`.
@@ -128,7 +131,8 @@ API:
 - [x] Tela para rodar tarefas com o modelo do agente (painel "Executar" na Mesa do agente)
 - [x] Audit log: todo caso de uso (criar agente, handoff, mover etapa, execução, aprovação) registra um `AuditEvent` (tipos `run`, `handoff`, `approval_requested`, `approval_decided`, `agent_created`, `stage_moved`, `error`)
 - [x] Config e Integrações: provedores de modelo configuráveis pela interface (chave, URL, testar conexão) e preferências de notificação (os avisos em si ainda não disparam)
-- [ ] Telas restantes: Mapa de agentes, Onboarding
+- [x] Mapa de agentes: canvas com nós, conexões derivadas dos handoffs reais (tarefas + audit log), posições salvas no SQLite, painel de conversa e handoff por arraste
+- [ ] Telas restantes: Onboarding
 - [ ] Empacotamento desktop com Tauri
 
 ## Contribuindo

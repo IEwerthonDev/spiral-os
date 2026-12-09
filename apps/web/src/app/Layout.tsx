@@ -6,6 +6,7 @@ import { WorkspaceGate } from "../shared/state/WorkspaceGate.tsx";
 const TABS = [
   { to: "/", label: "Home", end: true },
   { to: "/agentes", label: "Agentes", end: false },
+  { to: "/mapa", label: "Mapa", end: false },
   { to: "/fluxos", label: "Fluxos", end: false },
   { to: "/audit", label: "Audit", end: false },
   { to: "/config", label: "Config", end: false },

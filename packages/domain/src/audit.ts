@@ -34,6 +34,8 @@ export interface AuditEvent {
   readonly summary: string;
   readonly reasoning?: string;
   readonly detail?: AuditDetail;
+  /** Agente de destino, nos eventos que envolvem outro agente (handoff). Alimenta o Mapa de Agentes. */
+  readonly targetId?: AgentId;
   readonly at: Date;
 }
 

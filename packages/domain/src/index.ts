@@ -8,6 +8,8 @@ export * from "./ports.ts";
 export * from "./task.ts";
 export * from "./use-cases.ts";
 export * from "./in-memory.ts";
+export * from "./map.ts";
+export * from "./map-use-cases.ts";
 export * from "./model.ts";
 export * from "./run-agent.ts";
 export * from "./settings.ts";

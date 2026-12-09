@@ -87,12 +87,26 @@ const MIGRATIONS: readonly string[] = [
     value TEXT NOT NULL
   );
   `,
+  // Mapa de Agentes: destino dos eventos de audit (handoff), com preenchimento dos já gravados
+  // a partir do texto "Handoff para <nome>: ...", e posição de cada nó no canvas.
+  `
+  ALTER TABLE audit_events ADD COLUMN target_id TEXT;
+  UPDATE audit_events
+     SET target_id = (SELECT a.id FROM agents a WHERE audit_events.summary LIKE 'Handoff para ' || a.name || ':%')
+   WHERE kind = 'handoff' AND target_id IS NULL;
+  CREATE TABLE IF NOT EXISTS map_positions (
+    agent_id TEXT PRIMARY KEY,
+    x REAL NOT NULL,
+    y REAL NOT NULL
+  );
+  `,
 ];
 
-export function migrate(db: DatabaseSync): void {
+/** Aplica as migrações pendentes. `upTo` limita quantas rodam (testes que simulam um banco antigo). */
+export function migrate(db: DatabaseSync, upTo = MIGRATIONS.length): void {
   const row = db.prepare("PRAGMA user_version").get();
   const current = Number(row?.user_version ?? 0);
-  MIGRATIONS.slice(current).forEach((sql, i) => {
+  MIGRATIONS.slice(current, upTo).forEach((sql, i) => {
     db.exec("BEGIN");
     try {
       db.exec(sql);

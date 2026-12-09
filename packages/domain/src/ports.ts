@@ -2,6 +2,7 @@ import type { ActivityItem, AgentWorkload } from "./activity.ts";
 import type { Agent, AgentId } from "./agent.ts";
 import type { Approval } from "./approval.ts";
 import type { AuditEvent, AuditPage, AuditQuery } from "./audit.ts";
+import type { MapPosition } from "./map.ts";
 import type { NotificationPreferences, ProviderConfig, ProviderId } from "./settings.ts";
 import type { Task } from "./task.ts";
 
@@ -42,6 +43,13 @@ export interface AuditRepository {
   append(event: AuditEvent): Promise<void>;
   /** Mais recentes primeiro, com filtros e paginação por cursor. */
   list(query?: AuditQuery): Promise<AuditPage>;
+}
+
+export interface MapPositionRepository {
+  /** Posição salva de cada nó do mapa, por id de agente. */
+  all(): Promise<Record<string, MapPosition>>;
+  /** Grava (ou atualiza) só as posições informadas. */
+  save(positions: Readonly<Record<string, MapPosition>>): Promise<void>;
 }
 
 export interface SettingsRepository {

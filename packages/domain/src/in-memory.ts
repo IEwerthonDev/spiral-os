@@ -1,12 +1,14 @@
 import type { ActivityItem, AgentWorkload } from "./activity.ts";
 import type { Agent, AgentId } from "./agent.ts";
 import type { Approval } from "./approval.ts";
+import type { MapPosition } from "./map.ts";
 import { clampAuditLimit, decodeAuditCursor, encodeAuditCursor, type AuditEvent, type AuditPage, type AuditQuery } from "./audit.ts";
 import type {
   ActivityRepository,
   AgentRepository,
   ApprovalRepository,
   AuditRepository,
+  MapPositionRepository,
   SettingsRepository,
   TaskRepository,
   WorkloadRepository,
@@ -76,6 +78,12 @@ export class InMemoryAuditRepository implements AuditRepository {
     const last = items[items.length - 1];
     return ordered.length > limit && last ? { items, nextCursor: encodeAuditCursor(last) } : { items };
   }
+}
+
+export class InMemoryMapPositionRepository implements MapPositionRepository {
+  private items: Record<string, MapPosition> = {};
+  async all() { return { ...this.items }; }
+  async save(positions: Readonly<Record<string, MapPosition>>) { this.items = { ...this.items, ...positions }; }
 }
 
 export class InMemorySettingsRepository implements SettingsRepository {
