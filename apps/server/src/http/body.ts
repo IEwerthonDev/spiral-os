@@ -1,4 +1,4 @@
-import { CAPABILITIES, type AgentRole, type CreateAgentInput, type PermissionLevel, type Permissions, type ProviderPatch } from "@spiral/domain";
+import { CAPABILITIES, type AgentRole, type CreateAgentInput, type MapPosition, type PermissionLevel, type Permissions, type ProviderPatch } from "@spiral/domain";
 
 /** Corpo de requisição malformado (tipos errados, campo faltando). Vira 400; regra de negócio continua no domínio (422). */
 export class BadRequest extends Error {
@@ -50,6 +50,17 @@ export function createAgentInput(raw: unknown): CreateAgentInput {
     ...(instructions !== undefined && { instructions }),
     ...(perms !== undefined && { permissions: perms }),
   };
+}
+
+/** Corpo de PUT /api/map/positions: `{ positions: { [agentId]: { x, y } } }`. Limites e existência dos agentes ficam no domínio. */
+export function mapPositionsInput(raw: unknown): Record<string, MapPosition> {
+  const out: Record<string, MapPosition> = {};
+  for (const [id, value] of Object.entries(asBody(asBody(raw).positions))) {
+    const p = asBody(value);
+    if (typeof p.x !== "number" || typeof p.y !== "number") throw new BadRequest(`Posição de "${id}" deve ter x e y numéricos`);
+    out[id] = { x: p.x, y: p.y };
+  }
+  return out;
 }
 
 /** Texto, `null` (remover) ou ausente (manter). */

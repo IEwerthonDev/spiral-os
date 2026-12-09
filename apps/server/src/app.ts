@@ -1,10 +1,20 @@
-import { DomainError, makeSettingsUseCases, ModelProviderError, ModelRegistry, type SettingsUseCases, type UseCases } from "@spiral/domain";
+import {
+  DomainError,
+  makeMapUseCases,
+  makeSettingsUseCases,
+  ModelProviderError,
+  ModelRegistry,
+  type MapUseCases,
+  type SettingsUseCases,
+  type UseCases,
+} from "@spiral/domain";
 import { Hono, type Context } from "hono";
 import { cors } from "hono/cors";
 import { auditQuery } from "./http/audit-query.ts";
 import { asBody, BadRequest, createAgentInput, str } from "./http/body.ts";
 import { envProviderConfigs } from "./infrastructure/models/registry.ts";
 import type { Repositories } from "./infrastructure/sqlite/index.ts";
+import { registerMapRoutes } from "./map-routes.ts";
 import { registerModelRoutes } from "./model-routes.ts";
 import { registerSettingsRoutes } from "./settings-routes.ts";
 
@@ -17,7 +27,9 @@ async function readBody(c: Context): Promise<unknown> {
 }
 
 /** Camada HTTP fina: traduz request → caso de uso → JSON. Nenhuma regra de negócio aqui. */
-export function createApp(deps: Repositories & { useCases: UseCases; models?: ModelRegistry; settingsUseCases?: SettingsUseCases }) {
+export function createApp(
+  deps: Repositories & { useCases: UseCases; models?: ModelRegistry; settingsUseCases?: SettingsUseCases; mapUseCases?: MapUseCases },
+) {
   const app = new Hono();
   app.use("/api/*", cors({ origin: (o) => (o?.startsWith("http://localhost") ? o : null) }));
 
@@ -54,6 +66,8 @@ export function createApp(deps: Repositories & { useCases: UseCases; models?: Mo
   app.get("/api/activity", async (c) => c.json(await deps.activity.recent()));
   app.get("/api/audit", async (c) => c.json(await deps.audit.list(auditQuery((name) => c.req.query(name)))));
   app.get("/api/workload", async (c) => c.json(await deps.workload.all()));
+
+  registerMapRoutes(app, { map: deps.mapUseCases ?? makeMapUseCases(deps) });
 
   const models = deps.models ?? new ModelRegistry();
   registerModelRoutes(app, { useCases: deps.useCases, models });

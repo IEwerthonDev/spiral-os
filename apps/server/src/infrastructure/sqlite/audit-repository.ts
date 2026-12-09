@@ -16,6 +16,7 @@ import { fromIso, oneOf, optionalText, text, toIso, type Row } from "./rows.ts";
 function toEvent(row: Row): AuditEvent {
   const reasoning = optionalText(row, "reasoning");
   const detail = optionalText(row, "detail");
+  const targetId = optionalText(row, "target_id");
   return {
     id: text(row, "id"),
     agentId: AgentId(text(row, "agent_id")),
@@ -24,6 +25,7 @@ function toEvent(row: Row): AuditEvent {
     ...(reasoning !== undefined && { reasoning }),
     // O detalhe é gravado só por este repositório, então o JSON tem o formato de AuditDetail.
     ...(detail !== undefined && { detail: JSON.parse(detail) as AuditDetail }),
+    ...(targetId !== undefined && { targetId: AgentId(targetId) }),
     at: fromIso(text(row, "at")),
   };
 }
@@ -33,7 +35,7 @@ export class SqliteAuditRepository implements AuditRepository {
 
   async append(event: AuditEvent): Promise<void> {
     this.db
-      .prepare("INSERT INTO audit_events (id, agent_id, kind, summary, reasoning, detail, at) VALUES (?, ?, ?, ?, ?, ?, ?)")
+      .prepare("INSERT INTO audit_events (id, agent_id, kind, summary, reasoning, detail, target_id, at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)")
       .run(
         event.id,
         event.agentId,
@@ -41,6 +43,7 @@ export class SqliteAuditRepository implements AuditRepository {
         event.summary,
         event.reasoning ?? null,
         event.detail ? JSON.stringify(event.detail) : null,
+        event.targetId ?? null,
         toIso(event.at),
       );
   }

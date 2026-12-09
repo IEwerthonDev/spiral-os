@@ -60,7 +60,7 @@ export function makeUseCases(deps: UseCaseDeps) {
     agentId: AgentId,
     kind: AuditKind,
     summary: string,
-    extra: { reasoning?: string; detail?: AuditDetail } = {},
+    extra: { reasoning?: string; detail?: AuditDetail; targetId?: AgentId } = {},
   ): Promise<void> {
     const event: AuditEvent = {
       id: newId(),
@@ -69,6 +69,7 @@ export function makeUseCases(deps: UseCaseDeps) {
       summary,
       ...(extra.reasoning ? { reasoning: extra.reasoning } : {}),
       ...(extra.detail ? { detail: extra.detail } : {}),
+      ...(extra.targetId ? { targetId: extra.targetId } : {}),
       at: now(),
     };
     await deps.audit.append(event);
@@ -177,7 +178,7 @@ export function makeUseCases(deps: UseCaseDeps) {
       const updated = handoffTask(task, from, to, context, at);
       await deps.tasks.save(updated);
       await deps.activity.add(handoffActivity(newId(), from, to, context, at));
-      await record(from.id, "handoff", `Handoff para ${to.name}: ${task.title}`, { reasoning: context.trim() });
+      await record(from.id, "handoff", `Handoff para ${to.name}: ${task.title}`, { reasoning: context.trim(), targetId: to.id });
       return updated;
     },
 

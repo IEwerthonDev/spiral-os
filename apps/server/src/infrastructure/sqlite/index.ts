@@ -3,6 +3,7 @@ import type {
   AgentRepository,
   ApprovalRepository,
   AuditRepository,
+  MapPositionRepository,
   SettingsRepository,
   TaskRepository,
   WorkloadRepository,
@@ -12,6 +13,7 @@ import { SqliteActivityRepository } from "./activity-repository.ts";
 import { SqliteAgentRepository } from "./agent-repository.ts";
 import { SqliteApprovalRepository } from "./approval-repository.ts";
 import { SqliteAuditRepository } from "./audit-repository.ts";
+import { SqliteMapPositionRepository } from "./map-position-repository.ts";
 import { SqliteSettingsRepository } from "./settings-repository.ts";
 import { SqliteTaskRepository } from "./task-repository.ts";
 import { SqliteWorkloadRepository } from "./workload-repository.ts";
@@ -26,6 +28,7 @@ export interface Repositories {
   audit: AuditRepository;
   workload: WorkloadRepository;
   settings: SettingsRepository;
+  mapPositions: MapPositionRepository;
 }
 
 export function createSqliteRepositories(db: DatabaseSync): Repositories {
@@ -37,5 +40,6 @@ export function createSqliteRepositories(db: DatabaseSync): Repositories {
     audit: new SqliteAuditRepository(db),
     workload: new SqliteWorkloadRepository(db),
     settings: new SqliteSettingsRepository(db),
+    mapPositions: new SqliteMapPositionRepository(db),
   };
 }
