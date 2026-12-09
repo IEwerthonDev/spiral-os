@@ -3,10 +3,9 @@ import { useId, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router";
 import { useWorkspace } from "../../shared/state/workspace.tsx";
 import { AgentAvatar, ROLE_COLOR, ROLE_LABEL } from "../../shared/ui/agent.tsx";
+import { DEFAULT_MODEL, useModelOptions } from "./modelOptions.ts";
 import { Button } from "../../shared/ui/Button.tsx";
 import { useToast } from "../../shared/ui/Toast.tsx";
-
-const MODELS = ["claude-sonnet", "claude-opus", "gpt-4.1", "ollama/llama3", "openbot-local"] as const;
 
 const CAPABILITY_LABEL: Record<Capability, string> = {
   send_email: "Enviar e-mails",
@@ -50,7 +49,9 @@ export function CreateAgentPage() {
 
   const [name, setName] = useState("");
   const [role, setRole] = useState<AgentRole>("vendas");
-  const [model, setModel] = useState<string>(MODELS[0]);
+  const [model, setModel] = useState<string>(DEFAULT_MODEL);
+  const modelList = useModelOptions();
+  const models = modelList.includes(model) ? modelList : [model, ...modelList];
   const [instructions, setInstructions] = useState("");
   const [permissions, setPermissions] = useState<Permissions>(DEFAULT_PERMISSIONS);
   const [error, setError] = useState<string | null>(null);
@@ -134,7 +135,7 @@ export function CreateAgentPage() {
               Modelo
             </label>
             <select id={`${uid}-model`} value={model} onChange={(e) => setModel(e.target.value)} className={`${fieldClass} h-9 font-mono`}>
-              {MODELS.map((m) => (
+              {models.map((m) => (
                 <option key={m} value={m}>
                   {m}
                 </option>

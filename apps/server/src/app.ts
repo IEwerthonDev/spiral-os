@@ -42,6 +42,7 @@ export function createApp(deps: Repositories & { useCases: UseCases; models?: Mo
   });
 
   app.get("/api/approvals", async (c) => c.json(await deps.approvals.pending()));
+  app.get("/api/approvals/:id", async (c) => c.json(await deps.useCases.getApproval(c.req.param("id"))));
   app.post("/api/approvals/:id/:decision{approved|rejected}", async (c) => {
     const decision = c.req.param("decision") === "approved" ? "approved" : "rejected";
     return c.json(await deps.useCases.decideApproval(c.req.param("id"), decision));
@@ -50,7 +51,7 @@ export function createApp(deps: Repositories & { useCases: UseCases; models?: Mo
   app.get("/api/activity", async (c) => c.json(await deps.activity.recent()));
   app.get("/api/workload", async (c) => c.json(await deps.workload.all()));
 
-  registerModelRoutes(app, { agents: deps.agents, models: deps.models ?? new ModelRegistry() });
+  registerModelRoutes(app, { useCases: deps.useCases, models: deps.models ?? new ModelRegistry() });
 
   return app;
 }

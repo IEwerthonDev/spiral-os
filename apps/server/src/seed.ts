@@ -7,10 +7,10 @@ function sampleData(now: Date) {
   const agent = (id: string, name: string, role: Agent["role"], model: string, instructions: string) =>
     createAgent({ id, name, role, model, instructions, now });
 
-  const vendas = changeStatus(agent("vendas", "Vendas", "vendas", "claude-sonnet", "Qualifique leads, envie propostas e acompanhe até o fechamento."), "working", now);
-  const atendimento = changeStatus(agent("atendimento", "Atendimento", "atendimento", "openbot-local", "Responda tickets em até 1h com tom cordial."), "working", now);
-  const conteudo = changeStatus(agent("conteudo", "Conteúdo", "conteudo", "claude-sonnet", "Produza posts e cases a partir de briefings aprovados."), "working", now);
-  const operacoes = agent("operacoes", "Operações", "operacoes", "openbot-local", "Cuide de contratos, faturas e onboarding.");
+  const vendas = changeStatus(agent("vendas", "Vendas", "vendas", "ollama/llama3.2", "Qualifique leads, envie propostas e acompanhe até o fechamento."), "working", now);
+  const atendimento = changeStatus(agent("atendimento", "Atendimento", "atendimento", "ollama/llama3.2", "Responda tickets em até 1h com tom cordial."), "working", now);
+  const conteudo = changeStatus(agent("conteudo", "Conteúdo", "conteudo", "ollama/llama3.2", "Produza posts e cases a partir de briefings aprovados."), "working", now);
+  const operacoes = agent("operacoes", "Operações", "operacoes", "ollama/llama3.2", "Cuide de contratos, faturas e onboarding.");
 
   const t = (id: string, title: string, owner: Agent, stage: Task["stage"], status: Task["status"] = "in_progress"): Task => ({
     id, title, ownerId: owner.id, stage, status, handoffs: [],

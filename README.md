@@ -109,6 +109,8 @@ API:
 
 - `GET /api/models`: provedores registrados e seus modelos (um provedor fora do ar aparece com `error`, sem derrubar os outros).
 - `POST /api/agents/:id/run` com `{ "input": "..." }`: executa a tarefa com o modelo do agente; o system prompt vem do papel e das instruções. Erros de regra → 422, falha do provedor → 502.
+- Com `"action"` (uma capacidade: `send_email`, `publish_content`...), a permissão do agente decide: `autonomous` executa (200), `approval` guarda o pedido numa aprovação pendente (202, corpo = aprovação) e `blocked` responde 422. Ao aprovar na Home, o servidor executa o pedido guardado e salva o resultado (`GET /api/approvals/:id`); rejeitar descarta. Sem `action` (só gerar texto) é sempre permitido.
+- Os agentes de exemplo usam `ollama/llama3.2` (Ollama local); bancos antigos com modelos `openbot-local`, `claude-*` ou `gpt-*` sem prefixo são migrados para ele.
 
 ## Roadmap
 

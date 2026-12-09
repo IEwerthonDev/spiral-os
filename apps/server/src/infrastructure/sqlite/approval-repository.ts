@@ -1,10 +1,33 @@
-import { AgentId, type Approval, type ApprovalRepository, type ApprovalState } from "@spiral/domain";
+import {
+  AgentId,
+  CAPABILITIES,
+  type AgentRunResult,
+  type Approval,
+  type ApprovalRepository,
+  type ApprovalRun,
+  type ApprovalState,
+} from "@spiral/domain";
 import type { DatabaseSync } from "node:sqlite";
-import { fromIso, oneOf, text, toIso, type Row } from "./rows.ts";
+import { fromIso, oneOf, optionalText, text, toIso, type Row } from "./rows.ts";
 
 const APPROVAL_STATES: readonly ApprovalState[] = ["pending", "approved", "rejected"];
 
+function toRun(row: Row): ApprovalRun | undefined {
+  const input = optionalText(row, "run_input");
+  if (input === undefined) return undefined;
+  const result = optionalText(row, "run_result");
+  const error = optionalText(row, "run_error");
+  return {
+    input,
+    capability: oneOf(row, "run_capability", CAPABILITIES),
+    // O resultado é gravado só por este repositório, então o JSON tem o formato de AgentRunResult.
+    ...(result !== undefined && { result: JSON.parse(result) as AgentRunResult }),
+    ...(error !== undefined && { error }),
+  };
+}
+
 function toApproval(row: Row): Approval {
+  const run = toRun(row);
   return {
     id: text(row, "id"),
     agentId: AgentId(text(row, "agent_id")),
@@ -13,6 +36,7 @@ function toApproval(row: Row): Approval {
     impact: text(row, "impact"),
     requestedAt: fromIso(text(row, "requested_at")),
     state: oneOf(row, "state", APPROVAL_STATES),
+    ...(run && { run }),
   };
 }
 
@@ -29,12 +53,15 @@ export class SqliteApprovalRepository implements ApprovalRepository {
   }
 
   async save(approval: Approval): Promise<void> {
+    const run = approval.run;
     this.db
       .prepare(
-        `INSERT INTO approvals (id, agent_id, action, reasoning, impact, requested_at, state) VALUES (?, ?, ?, ?, ?, ?, ?)
+        `INSERT INTO approvals (id, agent_id, action, reasoning, impact, requested_at, state,
+           run_input, run_capability, run_result, run_error) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
          ON CONFLICT(id) DO UPDATE SET agent_id = excluded.agent_id, action = excluded.action,
            reasoning = excluded.reasoning, impact = excluded.impact, requested_at = excluded.requested_at,
-           state = excluded.state`,
+           state = excluded.state, run_input = excluded.run_input, run_capability = excluded.run_capability,
+           run_result = excluded.run_result, run_error = excluded.run_error`,
       )
       .run(
         approval.id,
@@ -44,6 +71,10 @@ export class SqliteApprovalRepository implements ApprovalRepository {
         approval.impact,
         toIso(approval.requestedAt),
         approval.state,
+        run?.input ?? null,
+        run?.capability ?? null,
+        run?.result ? JSON.stringify(run.result) : null,
+        run?.error ?? null,
       );
   }
 }

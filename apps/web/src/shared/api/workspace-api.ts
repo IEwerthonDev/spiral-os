@@ -42,3 +42,6 @@ export const moveTask = async (taskId: string, stage: FlowStage): Promise<Task> 
 
 export const decideApproval = async (id: string, decision: "approved" | "rejected"): Promise<Approval> =>
   reviveApproval(await request<Wire<Approval>>(`/approvals/${encodeURIComponent(id)}/${decision}`, { method: "POST" }));
+
+export const fetchApprovals = async (): Promise<Approval[]> =>
+  (await request<Wire<Approval>[]>("/approvals")).map(reviveApproval);

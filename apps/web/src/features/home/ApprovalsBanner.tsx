@@ -14,7 +14,11 @@ export function ApprovalsBanner({ pending }: { pending: Approval[] }) {
 
   const decide = async (a: Approval, decision: "approved" | "rejected") => {
     try {
-      await decideApproval(a.id, decision);
+      const decided = await decideApproval(a.id, decision);
+      if (decided.run?.error) {
+        toast(`Aprovada, mas a execução falhou: ${decided.run.error}`, "error");
+        return;
+      }
       toast(decision === "approved" ? "Ação aprovada" : "Ação rejeitada", decision === "approved" ? "success" : "info");
     } catch (e) {
       toast(e instanceof Error ? e.message : "Não foi possível decidir", "error");

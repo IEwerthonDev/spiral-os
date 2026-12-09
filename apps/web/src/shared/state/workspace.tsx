@@ -54,6 +54,17 @@ function useWorkspaceState() {
   const decideApproval = useCallback(async (id: string, decision: "approved" | "rejected") => {
     const updated = await api.decideApproval(id, decision);
     setData((d) => ({ ...d, approvals: d.approvals.map((a) => (a.id === id ? updated : a)) }));
+    return updated;
+  }, []);
+
+  /** Recarrega só as aprovações pendentes (novas podem ter sido criadas pela execução de um agente). */
+  const refreshApprovals = useCallback(async () => {
+    try {
+      const approvals = await api.fetchApprovals();
+      setData((d) => ({ ...d, approvals }));
+    } catch {
+      // Falha silenciosa: a lista atual continua válida e a próxima atualização tenta de novo.
+    }
   }, []);
 
   const addAgent = useCallback(async (input: Omit<CreateAgentInput, "now">): Promise<Agent> => {
@@ -77,8 +88,8 @@ function useWorkspaceState() {
   }, []);
 
   return useMemo(
-    () => ({ ...data, status, error, reload, agentById, decideApproval, addAgent, handoff, moveTask }),
-    [data, status, error, reload, agentById, decideApproval, addAgent, handoff, moveTask],
+    () => ({ ...data, status, error, reload, agentById, decideApproval, refreshApprovals, addAgent, handoff, moveTask }),
+    [data, status, error, reload, agentById, decideApproval, refreshApprovals, addAgent, handoff, moveTask],
   );
 }
 
