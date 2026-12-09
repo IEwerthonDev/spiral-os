@@ -27,7 +27,7 @@ export function providerStatus(model: string, providers: readonly ProviderModels
     state: "unavailable",
     providerId,
     hint: env
-      ? `Provedor "${providerId}" não configurado. Defina ${env} no .env e reinicie o servidor.`
+      ? `Provedor "${providerId}" não configurado. Configure em Config > Modelos (ou defina ${env} no .env).`
       : `Provedor "${providerId}" desconhecido. Veja "Modelos suportados" no README.`,
   };
 }

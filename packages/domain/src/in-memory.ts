@@ -7,9 +7,11 @@ import type {
   AgentRepository,
   ApprovalRepository,
   AuditRepository,
+  SettingsRepository,
   TaskRepository,
   WorkloadRepository,
 } from "./ports.ts";
+import { DEFAULT_NOTIFICATIONS, type NotificationPreferences, type ProviderConfig, type ProviderId } from "./settings.ts";
 import type { Task } from "./task.ts";
 
 /** Adaptadores em memória: usados em testes, no seed da UI e como referência para novos adaptadores. */
@@ -74,4 +76,14 @@ export class InMemoryAuditRepository implements AuditRepository {
     const last = items[items.length - 1];
     return ordered.length > limit && last ? { items, nextCursor: encodeAuditCursor(last) } : { items };
   }
+}
+
+export class InMemorySettingsRepository implements SettingsRepository {
+  private readonly providers = new Map<ProviderId, ProviderConfig>();
+  private notifications: NotificationPreferences = DEFAULT_NOTIFICATIONS;
+  async listProviders() { return [...this.providers.values()]; }
+  async getProvider(id: ProviderId) { return this.providers.get(id); }
+  async saveProvider(config: ProviderConfig) { this.providers.set(config.providerId, config); }
+  async getNotifications() { return this.notifications; }
+  async saveNotifications(prefs: NotificationPreferences) { this.notifications = prefs; }
 }

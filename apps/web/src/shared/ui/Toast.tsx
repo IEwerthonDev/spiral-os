@@ -23,7 +23,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={push}>
       {children}
-      <div className="pointer-events-none fixed right-4 bottom-18 z-50 flex flex-col gap-2 md:bottom-4" role="status" aria-live="polite">
+      <div className="pointer-events-none fixed right-4 bottom-18 z-50 flex max-w-[min(24rem,calc(100vw-2rem))] flex-col gap-2 md:bottom-4" role="status" aria-live="polite">
         <AnimatePresence>
           {toasts.map((t) => (
             <motion.div

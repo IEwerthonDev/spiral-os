@@ -1,7 +1,7 @@
 import { serve } from "@hono/node-server";
-import { makeUseCases } from "@spiral/domain";
+import { makeSettingsUseCases, makeUseCases, ModelRegistry } from "@spiral/domain";
 import { createApp } from "./app.ts";
-import { createModelRegistry } from "./infrastructure/models/registry.ts";
+import { envProviderConfigs, reloadModels } from "./infrastructure/models/registry.ts";
 import { createSqliteRepositories, openDatabase, resolveDbPath } from "./infrastructure/sqlite/index.ts";
 import { seedIfEmpty } from "./seed.ts";
 
@@ -17,10 +17,13 @@ const db = openDatabase(dbPath);
 const repos = createSqliteRepositories(db);
 if (await seedIfEmpty(repos)) console.log("Banco vazio: dados de exemplo criados");
 
-const models = createModelRegistry(process.env);
+// Provedores = ambiente + config salva na interface (a salva tem prioridade). Recriados quando a config muda.
+const settingsUseCases = makeSettingsUseCases({ settings: repos.settings, envProviders: () => envProviderConfigs(process.env) });
+const models = new ModelRegistry();
+await reloadModels(models, settingsUseCases);
 console.log(`Provedores de modelo: ${models.providers().map((p) => p.id).join(", ")}`);
 
-const app = createApp({ ...repos, models, useCases: makeUseCases({ ...repos, models, newId: () => crypto.randomUUID() }) });
+const app = createApp({ ...repos, models, settingsUseCases, useCases: makeUseCases({ ...repos, models, newId: () => crypto.randomUUID() }) });
 const port = Number(process.env.PORT ?? 4317);
 
 const server = serve({ fetch: app.fetch, port, hostname: "127.0.0.1" }, () => {

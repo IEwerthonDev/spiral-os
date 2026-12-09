@@ -8,6 +8,7 @@ const TABS = [
   { to: "/agentes", label: "Agentes", end: false },
   { to: "/fluxos", label: "Fluxos", end: false },
   { to: "/audit", label: "Audit", end: false },
+  { to: "/config", label: "Config", end: false },
 ];
 
 function Clock() {

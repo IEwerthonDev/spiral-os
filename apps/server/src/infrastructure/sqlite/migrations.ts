@@ -74,6 +74,19 @@ const MIGRATIONS: readonly string[] = [
   CREATE INDEX IF NOT EXISTS audit_agent ON audit_events(agent_id, at DESC);
   CREATE INDEX IF NOT EXISTS audit_kind ON audit_events(kind, at DESC);
   `,
+  // Configuração pela interface: provedores de modelo (chave em texto, local) e preferências simples.
+  `
+  CREATE TABLE IF NOT EXISTS provider_configs (
+    provider_id TEXT PRIMARY KEY,
+    enabled INTEGER NOT NULL,
+    base_url TEXT,
+    api_key TEXT
+  );
+  CREATE TABLE IF NOT EXISTS app_settings (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL
+  );
+  `,
 ];
 
 export function migrate(db: DatabaseSync): void {

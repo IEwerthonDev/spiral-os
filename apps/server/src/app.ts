@@ -1,10 +1,12 @@
-import { DomainError, ModelProviderError, ModelRegistry, type UseCases } from "@spiral/domain";
+import { DomainError, makeSettingsUseCases, ModelProviderError, ModelRegistry, type SettingsUseCases, type UseCases } from "@spiral/domain";
 import { Hono, type Context } from "hono";
 import { cors } from "hono/cors";
 import { auditQuery } from "./http/audit-query.ts";
 import { asBody, BadRequest, createAgentInput, str } from "./http/body.ts";
+import { envProviderConfigs } from "./infrastructure/models/registry.ts";
 import type { Repositories } from "./infrastructure/sqlite/index.ts";
 import { registerModelRoutes } from "./model-routes.ts";
+import { registerSettingsRoutes } from "./settings-routes.ts";
 
 async function readBody(c: Context): Promise<unknown> {
   try {
@@ -15,7 +17,7 @@ async function readBody(c: Context): Promise<unknown> {
 }
 
 /** Camada HTTP fina: traduz request → caso de uso → JSON. Nenhuma regra de negócio aqui. */
-export function createApp(deps: Repositories & { useCases: UseCases; models?: ModelRegistry }) {
+export function createApp(deps: Repositories & { useCases: UseCases; models?: ModelRegistry; settingsUseCases?: SettingsUseCases }) {
   const app = new Hono();
   app.use("/api/*", cors({ origin: (o) => (o?.startsWith("http://localhost") ? o : null) }));
 
@@ -53,7 +55,12 @@ export function createApp(deps: Repositories & { useCases: UseCases; models?: Mo
   app.get("/api/audit", async (c) => c.json(await deps.audit.list(auditQuery((name) => c.req.query(name)))));
   app.get("/api/workload", async (c) => c.json(await deps.workload.all()));
 
-  registerModelRoutes(app, { useCases: deps.useCases, models: deps.models ?? new ModelRegistry() });
+  const models = deps.models ?? new ModelRegistry();
+  registerModelRoutes(app, { useCases: deps.useCases, models });
+  registerSettingsRoutes(app, {
+    models,
+    settings: deps.settingsUseCases ?? makeSettingsUseCases({ settings: deps.settings, envProviders: () => envProviderConfigs({}) }),
+  });
 
   return app;
 }

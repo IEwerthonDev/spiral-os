@@ -1,6 +1,7 @@
 import type { ProviderModels } from "@spiral/domain";
 import { useEffect, useState } from "react";
 import { fetchModels } from "../../shared/api/model-api.ts";
+import { useModelsVersion } from "../../shared/state/models-version.ts";
 
 export const DEFAULT_MODEL = "ollama/llama3.2";
 
@@ -17,6 +18,7 @@ export function modelOptions(providers: readonly ProviderModels[]): string[] {
 
 export function useModelOptions(): string[] {
   const [options, setOptions] = useState<string[]>([...FALLBACK_MODELS]);
+  const version = useModelsVersion();
   useEffect(() => {
     let alive = true;
     fetchModels().then(
@@ -26,6 +28,6 @@ export function useModelOptions(): string[] {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [version]);
   return options;
 }
