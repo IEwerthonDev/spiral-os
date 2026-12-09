@@ -1,8 +1,9 @@
-import { DomainError, type UseCases } from "@spiral/domain";
+import { DomainError, ModelProviderError, ModelRegistry, type UseCases } from "@spiral/domain";
 import { Hono, type Context } from "hono";
 import { cors } from "hono/cors";
 import { asBody, BadRequest, createAgentInput, str } from "./http/body.ts";
 import type { Repositories } from "./infrastructure/sqlite/index.ts";
+import { registerModelRoutes } from "./model-routes.ts";
 
 async function readBody(c: Context): Promise<unknown> {
   try {
@@ -13,13 +14,14 @@ async function readBody(c: Context): Promise<unknown> {
 }
 
 /** Camada HTTP fina: traduz request → caso de uso → JSON. Nenhuma regra de negócio aqui. */
-export function createApp(deps: Repositories & { useCases: UseCases }) {
+export function createApp(deps: Repositories & { useCases: UseCases; models?: ModelRegistry }) {
   const app = new Hono();
   app.use("/api/*", cors({ origin: (o) => (o?.startsWith("http://localhost") ? o : null) }));
 
   app.onError((err, c) => {
     if (err instanceof DomainError) return c.json({ error: err.message }, 422);
     if (err instanceof BadRequest) return c.json({ error: err.message }, 400);
+    if (err instanceof ModelProviderError) return c.json({ error: err.message }, 502);
     console.error(err);
     return c.json({ error: "Erro interno" }, 500);
   });
@@ -47,6 +49,8 @@ export function createApp(deps: Repositories & { useCases: UseCases }) {
 
   app.get("/api/activity", async (c) => c.json(await deps.activity.recent()));
   app.get("/api/workload", async (c) => c.json(await deps.workload.all()));
+
+  registerModelRoutes(app, { agents: deps.agents, models: deps.models ?? new ModelRegistry() });
 
   return app;
 }
