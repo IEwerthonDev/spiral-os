@@ -7,6 +7,7 @@ import {
   makeUseCases,
 } from "@spiral/domain";
 import { createApp } from "./app.ts";
+import { createModelRegistry } from "./infrastructure/models/registry.ts";
 
 // Composition root: o único lugar que escolhe implementações concretas.
 const agents = new InMemoryAgentRepository([
@@ -16,7 +17,15 @@ const agents = new InMemoryAgentRepository([
 const tasks = new InMemoryTaskRepository();
 const approvals = new InMemoryApprovalRepository();
 
-const app = createApp({ useCases: makeUseCases({ agents, tasks, approvals }), agents, tasks, approvals });
+try {
+  process.loadEnvFile(new URL("../../../.env", import.meta.url)); // .env na raiz do repo, opcional
+} catch {
+  // sem .env: usa só as variáveis já exportadas
+}
+const models = createModelRegistry(process.env);
+console.log(`Provedores de modelo: ${models.providers().map((p) => p.id).join(", ")}`);
+
+const app = createApp({ useCases: makeUseCases({ agents, tasks, approvals }), agents, tasks, approvals, models });
 const port = Number(process.env.PORT ?? 4317);
 
 serve({ fetch: app.fetch, port, hostname: "127.0.0.1" }, () => {

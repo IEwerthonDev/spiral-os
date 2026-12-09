@@ -1,6 +1,7 @@
-import { DomainError, type UseCases, type AgentRepository, type TaskRepository, type ApprovalRepository } from "@spiral/domain";
+import { DomainError, ModelProviderError, ModelRegistry, type UseCases, type AgentRepository, type TaskRepository, type ApprovalRepository } from "@spiral/domain";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
+import { registerModelRoutes } from "./model-routes.ts";
 
 /** Camada HTTP fina: traduz request → caso de uso → JSON. Nenhuma regra de negócio aqui. */
 export function createApp(deps: {
@@ -8,12 +9,14 @@ export function createApp(deps: {
   agents: AgentRepository;
   tasks: TaskRepository;
   approvals: ApprovalRepository;
+  models?: ModelRegistry;
 }) {
   const app = new Hono();
   app.use("/api/*", cors({ origin: (o) => (o?.startsWith("http://localhost") ? o : null) }));
 
   app.onError((err, c) => {
     if (err instanceof DomainError) return c.json({ error: err.message }, 422);
+    if (err instanceof ModelProviderError) return c.json({ error: err.message }, 502);
     console.error(err);
     return c.json({ error: "Erro interno" }, 500);
   });
@@ -30,6 +33,7 @@ export function createApp(deps: {
   app.post("/api/approvals/:id/:decision{approved|rejected}", async (c) =>
     c.json(await deps.useCases.decideApproval(c.req.param("id"), c.req.param("decision") as "approved" | "rejected")),
   );
+  registerModelRoutes(app, { agents: deps.agents, models: deps.models ?? new ModelRegistry() });
 
   return app;
 }

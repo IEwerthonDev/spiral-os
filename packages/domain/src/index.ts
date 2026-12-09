@@ -5,3 +5,5 @@ export * from "./ports.ts";
 export * from "./task.ts";
 export * from "./use-cases.ts";
 export * from "./in-memory.ts";
+export * from "./model.ts";
+export * from "./run-agent.ts";
