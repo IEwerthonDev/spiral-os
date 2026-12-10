@@ -1,6 +1,6 @@
 import type { Agent, Approval, Capability } from "@spiral/domain";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { runAgent } from "../../../shared/api/model-api.ts";
 import { useWorkspace } from "../../../shared/state/workspace.tsx";
 import { Button } from "../../../shared/ui/Button.tsx";
@@ -27,6 +27,15 @@ export function RunPanel({ agent }: { agent: Agent }) {
   const settled = useRef<string | null>(null);
   const { refreshApprovals } = useWorkspace();
   const controller = useRef<AbortController | null>(null);
+  const { hash, key } = useLocation();
+
+  // Vindo da paleta de comandos (#executar): rola até o painel e foca na instrução.
+  useEffect(() => {
+    if (hash !== "#executar") return;
+    const field = document.getElementById("run-input");
+    field?.scrollIntoView({ block: "center", behavior: "smooth" });
+    field?.focus({ preventScroll: true });
+  }, [hash, key]);
 
   // Cancela uma execução em andamento ao sair da página.
   useEffect(() => () => controller.current?.abort(), []);
@@ -98,7 +107,7 @@ export function RunPanel({ agent }: { agent: Agent }) {
   const [latest, ...older] = entries;
 
   return (
-    <section className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-4" aria-labelledby="run-title">
+    <section id="executar" className="flex flex-col gap-3 rounded-lg border border-border bg-surface p-4" aria-labelledby="run-title">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="run-title" className="font-mono text-[11px] text-tertiary">EXECUTAR</h2>
         <div className="flex items-center gap-2 text-xs">

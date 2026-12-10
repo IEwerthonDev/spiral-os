@@ -1,7 +1,7 @@
 import type { NewTaskInput } from "@spiral/domain";
 import { AnimatePresence } from "motion/react";
 import { useState } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useParams, useSearchParams } from "react-router";
 import { minutesSince, formatClock } from "../../shared/lib/time.ts";
 import { useWorkspace } from "../../shared/state/workspace.tsx";
 import { AgentAvatar, ROLE_COLOR, ROLE_LABEL, StatusBadge } from "../../shared/ui/agent.tsx";
@@ -28,6 +28,8 @@ export function AgentDeskPage() {
   const { id = "" } = useParams<{ id: string }>();
   const { agents, tasks, activity, workload, agentById, handoff, addTask } = useWorkspace();
   const toast = useToast();
+  /** Tarefa a destacar (vem da paleta de comandos: ?tarefa=id). */
+  const highlightTaskId = useSearchParams()[0].get("tarefa") ?? undefined;
   const [handoffTaskId, setHandoffTaskId] = useState<string | null>(null);
   const [newTaskOpen, setNewTaskOpen] = useState(false);
 
@@ -126,6 +128,7 @@ export function AgentDeskPage() {
           <TaskList
             agent={agent}
             tasks={myTasks}
+            highlightId={highlightTaskId}
             canHandoff={destinations.length > 0}
             onHandoff={setHandoffTaskId}
             onNew={() => setNewTaskOpen(true)}

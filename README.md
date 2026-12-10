@@ -17,6 +17,8 @@ Camada de orquestração **local, open source e sem mensalidade** que transforma
 | Config | `/config` | Abas **Modelos** (provedores com status, modelos disponíveis, chave/URL e "Testar conexão"), **Integrações** (conectados, disponíveis e "em breve") e **Notificações** (quando avisar) |
 | Audit Log | `/audit` | Timeline por dia de tudo que cada agente fez, com raciocínio e detalhes (modelo, duração, tokens); filtros por agente e tipo |
 
+**Paleta de comandos:** em qualquer tela, **Ctrl+K** (⌘K no Mac) ou o botão "Buscar..." do topo (no celular, o ícone de lupa) abre a busca global: ir para uma tela, abrir a Mesa de um agente ou de uma tarefa, aprovar/rejeitar pedidos pendentes e rodar ações (novo agente, nova tarefa, executar com um agente, refazer onboarding). Setas navegam, Enter executa, Esc fecha; a busca ignora acentos e os itens recentes aparecem quando o campo está vazio.
+
 Referências de design em [`docs/design`](docs/design).
 
 ## Instalar
@@ -181,6 +183,7 @@ API:
 - [x] Config e Integrações: provedores de modelo configuráveis pela interface (chave, URL, testar conexão) e preferências de notificação (os avisos em si ainda não disparam)
 - [x] Mapa de agentes: canvas com nós, conexões derivadas dos handoffs reais (tarefas + audit log), posições salvas no SQLite, painel de conversa e handoff por arraste
 - [x] Fila autônoma: criar tarefa (Kanban e Mesa), `autoRun` por agente, `processNextTask` com permissões e handoff automático, worker no servidor (`SPIRAL_WORKER`, `SPIRAL_WORKER_INTERVAL_MS`)
+- [x] Paleta de comandos (Ctrl/⌘ + K): busca fuzzy sem acento, recentes, aprovações e ações rápidas
 - [x] Empacotamento desktop com Tauri (sidecar Node SEA) e Releases automáticas por tag
 
 ## Contribuindo

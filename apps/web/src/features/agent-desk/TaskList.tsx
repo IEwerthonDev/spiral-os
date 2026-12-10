@@ -1,4 +1,5 @@
 import type { Agent, Task } from "@spiral/domain";
+import { useEffect } from "react";
 import { Button } from "../../shared/ui/Button.tsx";
 import { TASK_STATUS_VIEW } from "../tasks/labels.ts";
 import { TaskOutput } from "../tasks/TaskOutput.tsx";
@@ -6,13 +7,18 @@ import { TaskOutput } from "../tasks/TaskOutput.tsx";
 interface Props {
   agent: Agent;
   tasks: readonly Task[];
+  /** Tarefa para rolar até ela e destacar. */
+  highlightId?: string | undefined;
   canHandoff: boolean;
   onHandoff: (taskId: string) => void;
   onNew: () => void;
 }
 
 /** Tarefas da Mesa: status em texto, resultado/erro expansível, handoff e "Nova tarefa". */
-export function TaskList({ agent, tasks, canHandoff, onHandoff, onNew }: Props) {
+export function TaskList({ agent, tasks, highlightId, canHandoff, onHandoff, onNew }: Props) {
+  useEffect(() => {
+    if (highlightId) document.getElementById(`tarefa-${highlightId}`)?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }, [highlightId]);
   return (
     <section aria-label="Tarefas">
       <div className="mb-3 flex items-center justify-between gap-3">
@@ -32,7 +38,9 @@ export function TaskList({ agent, tasks, canHandoff, onHandoff, onNew }: Props) 
             return (
               <li
                 key={t.id}
-                className="task-row status-transition flex flex-wrap items-center gap-x-3 gap-y-2 rounded-md border border-border-subtle bg-elevated px-3 py-2.5"
+                id={`tarefa-${t.id}`}
+                className={`task-row status-transition flex flex-wrap items-center gap-x-3 gap-y-2 rounded-md border bg-elevated px-3 py-2.5 ${t.id === highlightId ? "border-accent ring-1 ring-accent" : "border-border-subtle"}`}
+                aria-current={t.id === highlightId ? "true" : undefined}
                 data-error={t.status === "error" ? "" : undefined}
               >
                 <span className="min-w-0 flex-1 truncate text-sm">{t.title}</span>
