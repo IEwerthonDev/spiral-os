@@ -19,17 +19,41 @@ Camada de orquestração **local, open source e sem mensalidade** que transforma
 
 Referências de design em [`docs/design`](docs/design).
 
-## Rodando
+## Instalar
+
+Baixe o instalador do seu sistema na página de [Releases](https://github.com/IEwerthonDev/spiral-os/releases/latest):
+
+| Sistema | Arquivo |
+|---|---|
+| Windows | `.msi` ou `-setup.exe` |
+| macOS (Apple Silicon) | `.dmg` |
+| Linux | `.AppImage`, `.deb` ou `.rpm` |
+
+Os instaladores ainda não são assinados: o Windows (SmartScreen) e o macOS (Gatekeeper) vão avisar que o app é de um desenvolvedor desconhecido. No macOS, clique com o botão direito em **Spiral OS** e escolha **Abrir** na primeira vez. O app abre uma janela com a interface e roda o servidor local por baixo (porta livre em `127.0.0.1`); os dados ficam no diretório de dados do app (SQLite). Para usar Anthropic/OpenAI, configure as chaves em **Config > Modelos**; o Ollama local funciona sem chave.
+
+## Rodar do código
 
 Requisitos: Node 22+ e pnpm.
 
 ```bash
 pnpm install
-pnpm dev          # web em http://localhost:5173 e API em http://127.0.0.1:4317
+pnpm start        # build da web + bundle do servidor; tudo em http://127.0.0.1:4317 (PORT=4338 pnpm start para outra porta)
+pnpm dev          # desenvolvimento: web em http://localhost:5173 e API em http://127.0.0.1:4317
 pnpm test         # testes de domínio e HTTP
 pnpm typecheck
 ```
 
+`pnpm start` roda num processo só: o servidor Hono serve a API e o build da web (`apps/web/dist`) com fallback SPA, pelo `SPIRAL_WEB_DIR`.
+
+### App desktop (Tauri v2)
+
+`apps/desktop` empacota a UI numa janela nativa; o servidor roda como *sidecar*, um executável único gerado com Node SEA a partir do bundle esbuild. Os instaladores são compilados no GitHub Actions (`.github/workflows/release.yml`) ao empurrar uma tag `v*`. Para compilar localmente você precisa de Rust e das [dependências do Tauri](https://v2.tauri.app/start/prerequisites/):
+
+```bash
+pnpm --filter @spiral/desktop icons         # gera os ícones a partir de apps/desktop/app-icon.png
+pnpm --filter @spiral/desktop prepare:app   # build da web + sidecar para a sua plataforma
+pnpm --filter @spiral/desktop tauri build
+```
 ### Onde ficam os dados
 
 Tudo fica num arquivo SQLite na sua máquina, usando o `node:sqlite` embutido no Node 22 (sem dependência nativa):
@@ -157,7 +181,7 @@ API:
 - [x] Config e Integrações: provedores de modelo configuráveis pela interface (chave, URL, testar conexão) e preferências de notificação (os avisos em si ainda não disparam)
 - [x] Mapa de agentes: canvas com nós, conexões derivadas dos handoffs reais (tarefas + audit log), posições salvas no SQLite, painel de conversa e handoff por arraste
 - [x] Fila autônoma: criar tarefa (Kanban e Mesa), `autoRun` por agente, `processNextTask` com permissões e handoff automático, worker no servidor (`SPIRAL_WORKER`, `SPIRAL_WORKER_INTERVAL_MS`)
-- [ ] Empacotamento desktop com Tauri
+- [x] Empacotamento desktop com Tauri (sidecar Node SEA) e Releases automáticas por tag
 
 ## Contribuindo
 

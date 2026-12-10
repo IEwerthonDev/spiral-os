@@ -1,0 +1,15 @@
+{
+  "name": "@spiral/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "App desktop (Tauri v2) do Spiral OS: janela + servidor como sidecar.",
+  "scripts": {
+    "icons": "tauri icon app-icon.png",
+    "prepare:app": "node scripts/prepare.mjs",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.13.0"
+  }
+}
