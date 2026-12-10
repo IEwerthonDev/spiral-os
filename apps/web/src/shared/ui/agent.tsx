@@ -22,6 +22,8 @@ const STATUS: Record<AgentStatus, { label: string; color: string }> = {
   error: { label: "erro", color: "var(--color-error)" },
 };
 
+export const statusLabel = (status: AgentStatus): string => STATUS[status].label;
+
 /** Status sempre com texto, nunca só cor. */
 export function StatusBadge({ status }: { status: AgentStatus }) {
   const s = STATUS[status];

@@ -1,6 +1,9 @@
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router";
+import { CommandPalette } from "../features/command-palette/CommandPalette.tsx";
+import { PaletteTrigger } from "../features/command-palette/PaletteTrigger.tsx";
+import { usePaletteShortcut } from "../features/command-palette/shortcut.ts";
 import { WorkspaceGate } from "../shared/state/WorkspaceGate.tsx";
 
 const TABS = [
@@ -23,6 +26,8 @@ function Clock() {
 
 export function Layout() {
   const location = useLocation();
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  usePaletteShortcut(useCallback(() => setPaletteOpen((o) => !o), []));
   return (
     <div className="flex min-h-screen flex-col pb-14 md:pb-0">
       <header className="sticky top-0 z-30 flex h-14 items-center gap-8 border-b border-border-subtle bg-root/90 px-4 backdrop-blur md:px-6">
@@ -45,7 +50,7 @@ export function Layout() {
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-4">
-          <span className="hidden rounded-md border border-border px-3 py-1 text-xs text-tertiary md:inline">⌘K Buscar...</span>
+          <PaletteTrigger onOpen={() => setPaletteOpen(true)} />
           <Clock />
         </div>
       </header>
@@ -77,6 +82,7 @@ export function Layout() {
           </NavLink>
         ))}
       </nav>
+      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
     </div>
   );
 }
