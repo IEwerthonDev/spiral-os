@@ -1,0 +1,56 @@
+name: Release
+
+# Ao empurrar uma tag v*, compila os instaladores (Tauri v2) nas 3 plataformas e publica a GitHub Release.
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  build:
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: ubuntu-22.04
+          - platform: windows-latest
+          - platform: macos-latest # Apple Silicon (arm64)
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Dependências do Linux (WebKitGTK)
+        if: startsWith(matrix.platform, 'ubuntu')
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf xdg-utils
+
+      - uses: pnpm/action-setup@v4
+      # Mesmo major do Node em todos os SO: o binário do Node vira o sidecar (SEA).
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: apps/desktop/src-tauri -> target
+
+      - run: pnpm install --frozen-lockfile
+      - name: Ícones, build da web e sidecar (Node SEA)
+        run: |
+          pnpm --filter @spiral/desktop icons
+          pnpm --filter @spiral/desktop prepare:app
+
+      - uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: apps/desktop
+          tagName: ${{ github.ref_name }}
+          releaseName: Spiral OS ${{ github.ref_name }}
+          releaseBody: Veja o [CHANGELOG](https://github.com/${{ github.repository }}/blob/main/CHANGELOG.md). Baixe o instalador do seu sistema nos arquivos abaixo.
+          releaseDraft: false
+          prerelease: false

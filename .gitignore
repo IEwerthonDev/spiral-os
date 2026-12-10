@@ -8,3 +8,11 @@ dist
 *.db-journal
 .DS_Store
 coverage
+
+# Desktop (Tauri)
+target
+apps/desktop/.sea
+apps/desktop/src-tauri/binaries
+apps/desktop/src-tauri/resources
+apps/desktop/src-tauri/icons
+apps/desktop/src-tauri/gen

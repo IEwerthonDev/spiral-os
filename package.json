@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "pnpm --parallel --filter @spiral/web --filter @spiral/server dev",
     "build": "pnpm --filter @spiral/web build",
+    "start": "node scripts/start.mjs",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck"
   }
