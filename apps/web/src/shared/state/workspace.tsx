@@ -1,9 +1,20 @@
-import { EMPTY_WORKLOAD, type Agent, type AgentDeletion, type CreateAgentInput, type FlowStage, type Task, type UpdateAgentInput } from "@spiral/domain";
+import {
+  EMPTY_WORKLOAD,
+  type Agent,
+  type AgentDeletion,
+  type CreateAgentInput,
+  type FlowStage,
+  type NewTaskInput,
+  type Task,
+  type UpdateAgentInput,
+} from "@spiral/domain";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import * as api from "../api/workspace-api.ts";
 import type { WorkspaceData } from "../api/workspace-api.ts";
 
 export type LoadStatus = "loading" | "ready" | "error";
+
+const POLL_MS = 5_000;
 
 const EMPTY: WorkspaceData = { agents: [], tasks: [], approvals: [], activity: [], workload: {} };
 
@@ -23,6 +34,8 @@ function useWorkspaceState() {
   const [error, setError] = useState<string | null>(null);
 
   const [attempt, setAttempt] = useState(0);
+  /** Agentes com "Processar próxima" em andamento (a chamada espera o modelo terminar). */
+  const [processing, setProcessing] = useState<string[]>([]);
 
   useEffect(() => {
     let active = true;
@@ -120,9 +133,70 @@ function useWorkspaceState() {
     setData(withTask(await api.moveTask(taskId, stage)));
   }, []);
 
+  const addTask = useCallback(
+    async (input: NewTaskInput): Promise<Task> => {
+      const task = await api.createTask(input);
+      await refresh(); // a carga (fila) do agente também mudou
+      return task;
+    },
+    [refresh],
+  );
+
+  const setAutoRun = useCallback(async (id: string, enabled: boolean): Promise<Agent> => {
+    const agent = await api.setAutoRun(id, enabled);
+    setData((d) => ({ ...d, agents: d.agents.map((a) => (a.id === agent.id ? agent : a)) }));
+    return agent;
+  }, []);
+
+  /** "Processar próxima": roda a tarefa agora. Enquanto espera o modelo, a tela se atualiza sozinha. */
+  const processNext = useCallback(
+    async (id: string) => {
+      setProcessing((p) => (p.includes(id) ? p : [...p, id]));
+      const early = setTimeout(() => void refresh(), 600); // já mostra a tarefa como "em andamento"
+      try {
+        return await api.processNextTask(id);
+      } finally {
+        clearTimeout(early);
+        setProcessing((p) => p.filter((x) => x !== id));
+        await refresh();
+      }
+    },
+    [refresh],
+  );
+
+  // Polling leve (5 s) enquanto há trabalho acontecendo: tarefa em andamento, execução manual ou fila de quem trabalha sozinho.
+  const autoRunning = new Set(data.agents.filter((a) => a.autoRun).map((a) => a.id));
+  const busy =
+    processing.length > 0 || data.tasks.some((t) => t.status === "in_progress" || (t.status === "todo" && autoRunning.has(t.ownerId)));
+  useEffect(() => {
+    if (!busy || status !== "ready") return;
+    const timer = setInterval(() => {
+      if (document.visibilityState === "visible") void refresh();
+    }, POLL_MS);
+    return () => clearInterval(timer);
+  }, [busy, status, refresh]);
+
   return useMemo(
-    () => ({ ...data, status, error, reload, agentById, decideApproval, refreshApprovals, addAgent, updateAgent, removeAgent, applyTemplate, handoff, moveTask }),
-    [data, status, error, reload, agentById, decideApproval, refreshApprovals, addAgent, updateAgent, removeAgent, applyTemplate, handoff, moveTask],
+    () => ({
+      ...data,
+      status,
+      error,
+      processing,
+      reload,
+      agentById,
+      decideApproval,
+      refreshApprovals,
+      addAgent,
+      updateAgent,
+      removeAgent,
+      applyTemplate,
+      handoff,
+      moveTask,
+      addTask,
+      setAutoRun,
+      processNext,
+    }),
+    [data, status, error, processing, reload, agentById, decideApproval, refreshApprovals, addAgent, updateAgent, removeAgent, applyTemplate, handoff, moveTask, addTask, setAutoRun, processNext],
   );
 }
 

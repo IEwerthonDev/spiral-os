@@ -1,4 +1,4 @@
-import { can, type Agent, type AgentId } from "./agent.ts";
+import { AgentId, can, CAPABILITIES, type Agent, type Capability } from "./agent.ts";
 import { DomainError } from "./errors.ts";
 
 export const FLOW_STAGES = ["lead", "qualificacao", "proposta", "contrato", "cliente"] as const;
@@ -21,6 +21,52 @@ export interface Task {
   readonly stage: FlowStage;
   readonly status: TaskStatus;
   readonly handoffs: readonly Handoff[];
+  /** Instrução detalhada para o agente (o título sozinho é o mínimo). */
+  readonly description?: string;
+  /** Ação da tarefa: a permissão do agente para ela decide se executa, pede aprovação ou recusa. */
+  readonly action?: Capability;
+  /** Quem recebe a tarefa quando o agente terminar (handoff automático). */
+  readonly nextAgentId?: AgentId;
+  /** Saída do agente na última execução. */
+  readonly result?: string;
+  /** Motivo da falha (erro do modelo, ação bloqueada, aprovação rejeitada). */
+  readonly error?: string;
+}
+
+export interface CreateTaskInput {
+  id: string;
+  title: string;
+  ownerId: string;
+  stage: string;
+  description?: string;
+  action?: string;
+  nextAgentId?: string;
+}
+
+/** Factory: única porta de entrada para uma Task nova válida (sempre começa em "todo"). */
+export function createTask(input: CreateTaskInput): Task {
+  const title = input.title.trim();
+  if (title.length < 2) throw new DomainError("O título da tarefa precisa de ao menos 2 caracteres");
+  if (!isFlowStage(input.stage)) throw new DomainError(`Etapa inválida: ${input.stage}`);
+  const ownerId = AgentId(input.ownerId);
+  const description = input.description?.trim();
+  const rawAction = input.action?.trim();
+  const action = rawAction ? CAPABILITIES.find((c) => c === rawAction) : undefined;
+  if (rawAction && !action) throw new DomainError(`Ação inválida: ${rawAction}`);
+  const nextAgentId = input.nextAgentId?.trim() ? AgentId(input.nextAgentId) : undefined;
+  if (nextAgentId === ownerId) throw new DomainError("O próximo agente precisa ser outro");
+
+  return {
+    id: input.id,
+    title,
+    ownerId,
+    stage: input.stage,
+    status: "todo",
+    handoffs: [],
+    ...(description ? { description } : {}),
+    ...(action ? { action } : {}),
+    ...(nextAgentId ? { nextAgentId } : {}),
+  };
 }
 
 /**
@@ -63,4 +109,24 @@ export function moveToStage(task: Task, stage: FlowStage): Task {
   const next = FLOW_STAGES.indexOf(stage);
   if (Math.abs(next - current) > 1) throw new DomainError("Uma tarefa avança ou volta uma etapa por vez");
   return { ...task, stage };
+}
+
+/** Etapa seguinte do fluxo (undefined na última). */
+export function nextStageOf(stage: FlowStage): FlowStage | undefined {
+  return FLOW_STAGES[FLOW_STAGES.indexOf(stage) + 1];
+}
+
+/** Dono padrão de uma etapa: o agente que tem mais tarefas nela (empate: o primeiro a aparecer). */
+export function stageOwner(tasks: readonly Task[], stage: FlowStage): AgentId | undefined {
+  const counts = new Map<AgentId, number>();
+  for (const t of tasks) if (t.stage === stage) counts.set(t.ownerId, (counts.get(t.ownerId) ?? 0) + 1);
+  let best: AgentId | undefined;
+  let max = 0;
+  for (const [id, n] of counts) {
+    if (n > max) {
+      best = id;
+      max = n;
+    }
+  }
+  return best;
 }

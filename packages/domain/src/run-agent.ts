@@ -1,4 +1,5 @@
 import type { Agent, AgentRole } from "./agent.ts";
+import type { AuditDetail } from "./audit.ts";
 import { DomainError } from "./errors.ts";
 import type { AbortSignalLike, ModelRegistry, TokenUsage } from "./model.ts";
 
@@ -24,6 +25,18 @@ export interface AgentRunResult {
   readonly model: string;
   readonly text: string;
   readonly usage?: TokenUsage;
+}
+
+/** Detalhes técnicos de uma execução para o audit log. */
+export function runAuditDetail(input: string, result: AgentRunResult, durationMs: number): AuditDetail {
+  return {
+    model: result.model,
+    durationMs,
+    ...(result.usage?.inputTokens !== undefined ? { inputTokens: result.usage.inputTokens } : {}),
+    ...(result.usage?.outputTokens !== undefined ? { outputTokens: result.usage.outputTokens } : {}),
+    input,
+    output: result.text,
+  };
 }
 
 /** Caso de uso: executa uma tarefa pontual com o modelo configurado no agente. */

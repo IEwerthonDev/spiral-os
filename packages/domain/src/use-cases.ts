@@ -6,7 +6,8 @@ import type { AuditDetail, AuditEvent, AuditKind, AuditPage, AuditQuery } from "
 import { DomainError } from "./errors.ts";
 import { requestAgentRun, type RunRequestOutcome } from "./execution.ts";
 import { ModelRegistry, type AbortSignalLike } from "./model.ts";
-import { runAgentTask, type AgentRunResult } from "./run-agent.ts";
+import { runAgentTask, runAuditDetail } from "./run-agent.ts";
+import { makeTaskQueue } from "./task-queue.ts";
 import type {
   ActivityRepository,
   AgentRepository,
@@ -79,16 +80,18 @@ export function makeUseCases(deps: UseCaseDeps) {
     await deps.audit.append(event);
   }
 
-  function runDetail(input: string, result: AgentRunResult, durationMs: number): AuditDetail {
-    return {
-      model: result.model,
-      durationMs,
-      ...(result.usage?.inputTokens !== undefined ? { inputTokens: result.usage.inputTokens } : {}),
-      ...(result.usage?.outputTokens !== undefined ? { outputTokens: result.usage.outputTokens } : {}),
-      input,
-      output: result.text,
-    };
-  }
+  const queue = makeTaskQueue({
+    agents: deps.agents,
+    tasks: deps.tasks,
+    approvals: deps.approvals,
+    activity: deps.activity,
+    workload: deps.workload,
+    models,
+    newId,
+    now,
+    findAgent,
+    record,
+  });
 
   /** Executa o run guardado numa aprovação já aprovada e guarda resultado ou erro. */
   async function executeApprovedRun(approval: Approval): Promise<Approval> {
@@ -100,7 +103,7 @@ export function makeUseCases(deps: UseCaseDeps) {
       const result = await runAgentTask(agent, run.input, { models });
       await record(agent.id, "run", `Executou o pedido aprovado: ${approval.action}`, {
         reasoning: approval.reasoning,
-        detail: runDetail(run.input, result, now().getTime() - startedAt),
+        detail: runAuditDetail(run.input, result, now().getTime() - startedAt),
       });
       return { ...approval, run: { ...run, result } };
     } catch (err) {
@@ -147,7 +150,7 @@ export function makeUseCases(deps: UseCaseDeps) {
         });
       } else {
         await record(agent.id, "run", `Executou: ${summarizeText(input)}`, {
-          detail: runDetail(input.trim(), outcome.result, now().getTime() - startedAt),
+          detail: runAuditDetail(input.trim(), outcome.result, now().getTime() - startedAt),
         });
       }
       return outcome;
@@ -173,6 +176,21 @@ export function makeUseCases(deps: UseCaseDeps) {
       findAgent,
       record,
     }),
+
+    createTask: queue.createTask,
+    processNextTask: queue.processNextTask,
+
+    /** Liga ou desliga o trabalho autônomo do agente (o worker só pega tarefas de quem está ligado). */
+    async setAutoRun(agentId: string, enabled: boolean): Promise<Agent> {
+      const before = await findAgent(agentId);
+      if (before.autoRun === enabled) return before;
+      const after = { ...before, autoRun: enabled };
+      await deps.agents.save(after);
+      await record(after.id, "agent_updated", `Agente ${after.name} editado: trabalho autônomo ${enabled ? "ligado" : "desligado"}`, {
+        detail: { model: after.model },
+      });
+      return after;
+    },
 
     async handoff(taskId: string, toId: string, context: string): Promise<Task> {
       const task = await findTask(taskId);
@@ -207,9 +225,13 @@ export function makeUseCases(deps: UseCaseDeps) {
         `${decision === "approved" ? "Aprovado" : "Rejeitado"}: ${updated.action}`,
         { reasoning: updated.reasoning },
       );
-      if (decision !== "approved" || !updated.run) return updated;
+      if (decision !== "approved" || !updated.run) {
+        await queue.settleTaskAfterApproval(updated);
+        return updated;
+      }
       const executed = await executeApprovedRun(updated);
       await deps.approvals.save(executed);
+      await queue.settleTaskAfterApproval(executed);
       return executed;
     },
   };

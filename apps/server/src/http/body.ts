@@ -1,4 +1,5 @@
-import { CAPABILITIES, type AgentRole, type CreateAgentInput, type MapPosition, type PermissionLevel, type Permissions, type ProviderPatch, type UpdateAgentInput } from "@spiral/domain";
+import { CAPABILITIES, type AgentRole, type CreateAgentInput, type MapPosition, type NewTaskInput, type PermissionLevel, type Permissions, type ProviderPatch, type UpdateAgentInput } from "@spiral/domain";
+import type { Context } from "hono";
 
 /** Corpo de requisição malformado (tipos errados, campo faltando). Vira 400; regra de negócio continua no domínio (422). */
 export class BadRequest extends Error {
@@ -6,6 +7,14 @@ export class BadRequest extends Error {
 }
 
 type Body = Record<string, unknown>;
+
+export async function readBody(c: Context): Promise<unknown> {
+  try {
+    return await c.req.json();
+  } catch {
+    throw new BadRequest("Corpo JSON inválido");
+  }
+}
 
 export function asBody(value: unknown): Body {
   if (typeof value !== "object" || value === null || Array.isArray(value)) throw new BadRequest("Corpo JSON inválido");
@@ -20,6 +29,36 @@ export function str(body: Body, key: string): string {
 
 function optionalStr(body: Body, key: string): string | undefined {
   return body[key] === undefined ? undefined : str(body, key);
+}
+
+function optionalBool(body: Body, key: string): boolean | undefined {
+  const value = body[key];
+  if (value === undefined) return undefined;
+  if (typeof value !== "boolean") throw new BadRequest(`Campo "${key}" deve ser verdadeiro ou falso`);
+  return value;
+}
+
+/** Corpo de PUT /api/agents/:id/autorun: `{ enabled: boolean }`. */
+export function autoRunInput(raw: unknown): boolean {
+  const enabled = optionalBool(asBody(raw), "enabled");
+  if (enabled === undefined) throw new BadRequest('Campo "enabled" deve ser verdadeiro ou falso');
+  return enabled;
+}
+
+/** Corpo de POST /api/tasks. Etapa, ação e agentes inválidos passam adiante: o domínio recusa (422). */
+export function createTaskInput(raw: unknown): NewTaskInput {
+  const body = asBody(raw);
+  const description = optionalStr(body, "description");
+  const action = body.action === null ? undefined : optionalStr(body, "action");
+  const nextAgentId = body.nextAgentId === null ? undefined : optionalStr(body, "nextAgentId");
+  return {
+    title: str(body, "title"),
+    ownerId: str(body, "ownerId"),
+    stage: str(body, "stage"),
+    ...(description !== undefined && { description }),
+    ...(action !== undefined && { action }),
+    ...(nextAgentId !== undefined && { nextAgentId }),
+  };
 }
 
 const LEVELS: readonly PermissionLevel[] = ["autonomous", "approval", "blocked"];
@@ -41,6 +80,7 @@ export function createAgentInput(raw: unknown): CreateAgentInput {
   const role = str(body, "role");
   const instructions = optionalStr(body, "instructions");
   const perms = permissions(body.permissions);
+  const autoRun = optionalBool(body, "autoRun");
   return {
     id: str(body, "id"),
     name: str(body, "name"),
@@ -49,6 +89,7 @@ export function createAgentInput(raw: unknown): CreateAgentInput {
     model: str(body, "model"),
     ...(instructions !== undefined && { instructions }),
     ...(perms !== undefined && { permissions: perms }),
+    ...(autoRun !== undefined && { autoRun }),
   };
 }
 
@@ -60,12 +101,14 @@ export function updateAgentInput(raw: unknown): UpdateAgentInput {
   const model = optionalStr(body, "model");
   const instructions = optionalStr(body, "instructions");
   const perms = permissions(body.permissions);
+  const autoRun = optionalBool(body, "autoRun");
   return {
     ...(name !== undefined && { name }),
     ...(role !== undefined && { role: role as AgentRole }),
     ...(model !== undefined && { model }),
     ...(instructions !== undefined && { instructions }),
     ...(perms !== undefined && { permissions: perms }),
+    ...(autoRun !== undefined && { autoRun }),
   };
 }
 

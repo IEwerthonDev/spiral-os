@@ -100,6 +100,17 @@ const MIGRATIONS: readonly string[] = [
     y REAL NOT NULL
   );
   `,
+  // Fila autônoma: política por agente (auto_run), campos da tarefa (instrução, ação, próximo agente,
+  // resultado/erro) e o vínculo da aprovação com a tarefa que espera por ela.
+  `
+  ALTER TABLE agents ADD COLUMN auto_run INTEGER NOT NULL DEFAULT 0;
+  ALTER TABLE tasks ADD COLUMN description TEXT;
+  ALTER TABLE tasks ADD COLUMN action TEXT;
+  ALTER TABLE tasks ADD COLUMN next_agent_id TEXT;
+  ALTER TABLE tasks ADD COLUMN result TEXT;
+  ALTER TABLE tasks ADD COLUMN error TEXT;
+  ALTER TABLE approvals ADD COLUMN task_id TEXT;
+  `,
 ];
 
 /** Aplica as migrações pendentes. `upTo` limita quantas rodam (testes que simulam um banco antigo). */

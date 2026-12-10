@@ -10,6 +10,7 @@ export const AUDIT_KINDS = [
   "agent_updated",
   "agent_deleted",
   "stage_moved",
+  "task_created",
   "error",
 ] as const;
 export type AuditKind = (typeof AUDIT_KINDS)[number];

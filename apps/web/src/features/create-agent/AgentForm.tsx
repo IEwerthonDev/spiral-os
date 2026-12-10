@@ -2,6 +2,7 @@ import { AGENT_ROLES, DEFAULT_PERMISSIONS, type Agent, type AgentRole, type Capa
 import { useId, useState, type FormEvent } from "react";
 import { ROLE_COLOR, ROLE_LABEL } from "../../shared/ui/agent.tsx";
 import { Button } from "../../shared/ui/Button.tsx";
+import { Switch } from "../../shared/ui/Switch.tsx";
 import { useToast } from "../../shared/ui/Toast.tsx";
 import { fieldClass, ROLE_HINT, slugify } from "./agentFormData.ts";
 import { AgentPreview } from "./AgentPreview.tsx";
@@ -15,6 +16,7 @@ export interface AgentFormValues {
   model: string;
   instructions: string;
   permissions: Permissions;
+  autoRun: boolean;
 }
 
 interface Props {
@@ -38,6 +40,7 @@ export function AgentForm({ agent, onSubmit, onCancel }: Props) {
   const models = modelList.includes(model) ? modelList : [model, ...modelList];
   const [instructions, setInstructions] = useState(agent?.instructions ?? "");
   const [permissions, setPermissions] = useState<Permissions>(agent?.permissions ?? DEFAULT_PERMISSIONS);
+  const [autoRun, setAutoRun] = useState(agent?.autoRun ?? false);
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
@@ -49,7 +52,7 @@ export function AgentForm({ agent, onSubmit, onCancel }: Props) {
     setSaving(true);
     try {
       if (!id) throw new Error("Dê um nome ao agente");
-      await onSubmit({ id, name, role, model, instructions, permissions });
+      await onSubmit({ id, name, role, model, instructions, permissions, autoRun });
     } catch (err) {
       const message = err instanceof Error ? err.message : editing ? "Não foi possível salvar o agente" : "Não foi possível criar o agente";
       setError(message);
@@ -143,6 +146,18 @@ export function AgentForm({ agent, onSubmit, onCancel }: Props) {
           </div>
 
           <PermissionsField idPrefix={uid} value={permissions} onChange={setLevel} />
+
+          <div className="flex items-start gap-3 rounded-md border border-border bg-surface p-3">
+            <Switch checked={autoRun} onChange={setAutoRun} label="Trabalhar sozinho" />
+            <div>
+              <p className="text-sm text-primary">
+                Trabalhar sozinho <span className="ml-1 font-mono text-[11px] text-secondary">{autoRun ? "ligado" : "desligado"}</span>
+              </p>
+              <p className="text-xs text-tertiary">
+                Ligado, o agente pega as tarefas da fila por conta própria, respeitando as permissões acima. Desligado, só executa quando você pedir.
+              </p>
+            </div>
+          </div>
 
           {error && (
             <p id={`${uid}-error`} role="alert" className="rounded-md border border-error px-3 py-2 text-sm text-error">

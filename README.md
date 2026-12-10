@@ -10,9 +10,9 @@ Camada de orquestração **local, open source e sem mensalidade** que transforma
 |---|---|---|
 | Home (command center) | `/` | Status do time, aprovações pendentes com raciocínio do agente, estações, handoffs recentes |
 | Agentes (roster) | `/agentes` | O elenco: papel, modelo, status, carga |
-| Mesa do agente | `/agentes/:id` | Responsabilidades, tarefas, timeline e handoff explícito |
+| Mesa do agente | `/agentes/:id` | Responsabilidades, tarefas (com resultado/erro expansível e **Nova tarefa**), timeline e handoff explícito; **Trabalhar sozinho** (liga a fila autônoma) e **Processar próxima** |
 | Mapa de Agentes | `/mapa` | Canvas com os agentes como nós (glow quando trabalhando, status em texto) e conexões pelo volume de handoffs; arraste nós (a posição é salva), dê zoom/pan, clique num nó para ver a conversa (handoffs e eventos) e use **Abrir mesa** / **Intervir**; arrastar um nó sobre outro abre o handoff da tarefa atual. No celular vira uma lista |
-| Fluxos (kanban) | `/fluxos` | Pipeline Lead → Cliente com o agente dono de cada etapa |
+| Fluxos (kanban) | `/fluxos` | Pipeline Lead → Cliente com o agente dono de cada etapa e **Nova tarefa** por coluna; as telas se atualizam a cada 5 s enquanto há tarefa em andamento |
 | Criar agente | `/agentes/novo` | Papel, modelo, instruções e permissões (autônomo / aprovação / bloqueado) |
 | Config | `/config` | Abas **Modelos** (provedores com status, modelos disponíveis, chave/URL e "Testar conexão"), **Integrações** (conectados, disponíveis e "em breve") e **Notificações** (quando avisar) |
 | Audit Log | `/audit` | Timeline por dia de tudo que cada agente fez, com raciocínio e detalhes (modelo, duração, tokens); filtros por agente e tipo |
@@ -47,7 +47,10 @@ A web não guarda estado próprio: carrega tudo de `/api` (o Vite faz proxy para
 | `PUT /api/agents/:id` | Edita nome, papel, modelo, instruções e permissões (`{ name?, role?, model?, instructions?, permissions? }`); registra `agent_updated` |
 | `DELETE /api/agents/:id?reassignTo=` | Exclui o agente. Com tarefas abertas, `reassignTo` (outro agente) é obrigatório (422 sem ele): cada tarefa vira um handoff registrado na tarefa e no audit, aprovações pendentes dele são rejeitadas e as concluídas acompanham quem recebe. Registra `agent_deleted` |
 | `POST /api/onboarding/template` | Cria o time de um modelo (`{ template: "agencia" \| "freelancer" \| "ecommerce" \| "zero", model? }`); sem `model`, usa `ollama/llama3.2`. Agentes que já existem são mantidos: `{ created, skipped }` |
-| `GET /api/tasks` | Lista tarefas |
+| `GET /api/tasks` · `POST /api/tasks` | Lista e cria tarefas (`{ title, ownerId, stage, description?, action?, nextAgentId? }`); nascem em `todo` e registram `task_created`. `action` é uma permissão (`send_email`, `edit_crm`...) que decide se o agente executa, pede aprovação ou recusa; `nextAgentId` recebe a tarefa quando ela terminar |
+| `POST /api/agents/:id/process` | Roda agora a próxima tarefa `todo` do agente (a mais antiga): `{ outcome: "idle" \| "done" \| "awaiting_approval" \| "error", task?, approval?, handedOffTo? }`. 422 se o agente já está processando |
+| `PUT /api/agents/:id/autorun` | Liga/desliga "trabalhar sozinho" (`{ enabled }`); também aceito em `POST`/`PUT /api/agents` como `autoRun` |
+| `GET /api/worker` | Status do worker: `{ enabled, running, intervalMs, taskTimeoutMs, busyAgents, lastTickAt?, processed, failed, lastError? }` |
 | `POST /api/tasks/:id/handoff` | Transfere a tarefa (`{ to, context }`) |
 | `POST /api/tasks/:id/stage` | Move a tarefa uma etapa (`{ stage }`) |
 | `GET /api/approvals` · `POST /api/approvals/:id/approved\|rejected` | Aprovações pendentes e decisão |
@@ -60,6 +63,23 @@ A web não guarda estado próprio: carrega tudo de `/api` (o Vite faz proxy para
 | `GET /api/audit?agent=&kind=&from=&to=&cursor=&limit=` | Audit log, mais recentes primeiro: `{ items, nextCursor? }` (`limit` 1 a 100, padrão 30) |
 
 Regra de negócio violada responde `422`; corpo malformado, `400`.
+
+### Fila autônoma e worker
+
+Cada agente tem a política `autoRun` (padrão desligado; editável no formulário do agente e na Mesa, em **Trabalhar sozinho**). O caso de uso `processNextTask(agentId)` pega a tarefa `todo` mais antiga do agente, marca `in_progress` (carga e progresso na Mesa/Home), executa com o modelo do agente e salva `result` ou `error` na tarefa:
+
+- sem `action`, ou ação **autônoma**: executa e conclui;
+- ação com **aprovação**: cria uma Approval vinculada à tarefa (`awaiting_approval`); aprovar executa e conclui a tarefa, rejeitar a deixa com erro explicando;
+- ação **bloqueada**: a tarefa vira `error` com o motivo, sem chamar o modelo;
+- ao concluir, se a tarefa tem `nextAgentId` (ou a próxima etapa do fluxo tem um dono padrão, o agente com mais cards nela), há handoff automático com o resultado como contexto e a tarefa avança uma etapa. Sem permissão de handoff, a tarefa fica concluída e o motivo vai para o audit.
+
+Tudo é registrado no audit log (`task_created`, `run`, `approval_requested`, `handoff`, `stage_moved`, `error`). O worker (`apps/server/src/infrastructure/worker.ts`) roda uma rodada a cada intervalo e processa no máximo uma tarefa por agente com `autoRun`, sem sobreposição; erros e timeouts ficam na tarefa e nunca derrubam o servidor.
+
+| Variável | Padrão | O que faz |
+|---|---|---|
+| `SPIRAL_WORKER` | ligado | `0` desliga o loop (o "Processar próxima" manual continua funcionando) |
+| `SPIRAL_WORKER_INTERVAL_MS` | `5000` | Intervalo entre rodadas |
+| `SPIRAL_WORKER_TASK_TIMEOUT_MS` | `300000` | Tempo máximo de uma tarefa; depois disso o modelo é cancelado e a tarefa vira erro |
 
 ## Stack e por quê
 
@@ -132,10 +152,11 @@ API:
 - [x] Conectores de modelo: Anthropic, OpenAI, Ollama e qualquer endpoint OpenAI-compatível
 - [x] Web consumindo a API local em vez do seed
 - [x] Tela para rodar tarefas com o modelo do agente (painel "Executar" na Mesa do agente)
-- [x] Audit log: todo caso de uso (criar, editar e excluir agente, handoff, mover etapa, execução, aprovação) registra um `AuditEvent` (tipos `run`, `handoff`, `approval_requested`, `approval_decided`, `agent_created`, `agent_updated`, `agent_deleted`, `stage_moved`, `error`)
+- [x] Audit log: todo caso de uso (criar, editar e excluir agente, handoff, mover etapa, execução, aprovação) registra um `AuditEvent` (tipos `run`, `handoff`, `approval_requested`, `approval_decided`, `agent_created`, `agent_updated`, `agent_deleted`, `stage_moved`, `task_created`, `error`)
 - [x] Onboarding com modelos de time (Agência, Freelancer, E-commerce, do zero), edição de agente (`/agentes/:id/editar`) e exclusão com confirmação e reatribuição das tarefas abertas
 - [x] Config e Integrações: provedores de modelo configuráveis pela interface (chave, URL, testar conexão) e preferências de notificação (os avisos em si ainda não disparam)
 - [x] Mapa de agentes: canvas com nós, conexões derivadas dos handoffs reais (tarefas + audit log), posições salvas no SQLite, painel de conversa e handoff por arraste
+- [x] Fila autônoma: criar tarefa (Kanban e Mesa), `autoRun` por agente, `processNextTask` com permissões e handoff automático, worker no servidor (`SPIRAL_WORKER`, `SPIRAL_WORKER_INTERVAL_MS`)
 - [ ] Empacotamento desktop com Tauri
 
 ## Contribuindo

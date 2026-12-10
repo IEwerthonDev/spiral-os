@@ -9,6 +9,7 @@ export const KIND_LABEL: Record<AuditKind, string> = {
   agent_updated: "agente editado",
   agent_deleted: "agente excluído",
   stage_moved: "etapa movida",
+  task_created: "tarefa criada",
   error: "erro",
 };
 
@@ -22,6 +23,7 @@ export const KIND_FILTER_LABEL: Record<AuditKind, string> = {
   agent_updated: "Edições",
   agent_deleted: "Exclusões",
   stage_moved: "Etapas",
+  task_created: "Tarefas criadas",
   error: "Erros",
 };
 

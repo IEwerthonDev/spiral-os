@@ -28,6 +28,7 @@ function toRun(row: Row): ApprovalRun | undefined {
 
 function toApproval(row: Row): Approval {
   const run = toRun(row);
+  const taskId = optionalText(row, "task_id");
   return {
     id: text(row, "id"),
     agentId: AgentId(text(row, "agent_id")),
@@ -37,6 +38,7 @@ function toApproval(row: Row): Approval {
     requestedAt: fromIso(text(row, "requested_at")),
     state: oneOf(row, "state", APPROVAL_STATES),
     ...(run && { run }),
+    ...(taskId !== undefined && { taskId }),
   };
 }
 
@@ -57,11 +59,11 @@ export class SqliteApprovalRepository implements ApprovalRepository {
     this.db
       .prepare(
         `INSERT INTO approvals (id, agent_id, action, reasoning, impact, requested_at, state,
-           run_input, run_capability, run_result, run_error) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+           run_input, run_capability, run_result, run_error, task_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
          ON CONFLICT(id) DO UPDATE SET agent_id = excluded.agent_id, action = excluded.action,
            reasoning = excluded.reasoning, impact = excluded.impact, requested_at = excluded.requested_at,
            state = excluded.state, run_input = excluded.run_input, run_capability = excluded.run_capability,
-           run_result = excluded.run_result, run_error = excluded.run_error`,
+           run_result = excluded.run_result, run_error = excluded.run_error, task_id = excluded.task_id`,
       )
       .run(
         approval.id,
@@ -75,6 +77,7 @@ export class SqliteApprovalRepository implements ApprovalRepository {
         run?.capability ?? null,
         run?.result ? JSON.stringify(run.result) : null,
         run?.error ?? null,
+        approval.taskId ?? null,
       );
   }
 }
