@@ -7,6 +7,7 @@ export * from "./errors.ts";
 export * from "./execution.ts";
 export * from "./ports.ts";
 export * from "./task.ts";
+export * from "./task-queue.ts";
 export * from "./team-templates.ts";
 export * from "./use-cases.ts";
 export * from "./in-memory.ts";

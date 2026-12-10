@@ -25,6 +25,8 @@ export interface RunRequestDeps {
   newId: () => string;
   now: () => Date;
   signal?: AbortSignalLike;
+  /** Pedido que vem de uma tarefa da fila: a aprovação guarda o vínculo e usa o título no texto. */
+  task?: { id: string; title: string };
 }
 
 function summarize(text: string, max: number): string {
@@ -54,12 +56,13 @@ export async function requestAgentRun(
     const approval: Approval = {
       id: deps.newId(),
       agentId: agent.id,
-      action: `${CAPABILITY_LABELS[action]}: ${summarize(content, 80)}`,
+      action: `${CAPABILITY_LABELS[action]}: ${deps.task ? summarize(deps.task.title, 80) : summarize(content, 80)}`,
       reasoning: summarize(content, 240),
       impact: CAPABILITY_LABELS[action],
       requestedAt: deps.now(),
       state: "pending",
       run: { input: content, capability: action },
+      ...(deps.task ? { taskId: deps.task.id } : {}),
     };
     await deps.approvals.save(approval);
     return { status: "approval_required", approval };

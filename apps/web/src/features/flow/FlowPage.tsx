@@ -1,17 +1,12 @@
-import { FLOW_STAGES, type Agent, type FlowStage, type Task, type TaskStatus } from "@spiral/domain";
-import { motion } from "motion/react";
+import { FLOW_STAGES, stageOwner, type FlowStage, type NewTaskInput, type Task, type TaskStatus } from "@spiral/domain";
+import { AnimatePresence, motion } from "motion/react";
 import { useMemo, useState, type DragEvent } from "react";
 import { AgentTag } from "../../shared/ui/agent.tsx";
 import { useToast } from "../../shared/ui/Toast.tsx";
 import { useWorkspace } from "../../shared/state/workspace.tsx";
-
-const STAGE_LABEL: Record<FlowStage, string> = {
-  lead: "Lead",
-  qualificacao: "Qualificação",
-  proposta: "Proposta",
-  contrato: "Contrato",
-  cliente: "Cliente",
-};
+import { STAGE_LABEL } from "../tasks/labels.ts";
+import { NewTaskModal } from "../tasks/NewTaskModal.tsx";
+import { TaskOutput } from "../tasks/TaskOutput.tsx";
 
 const STATUS_VIEW: Record<TaskStatus, { label: string; color: string }> = {
   todo: { label: "a fazer", color: "var(--color-tertiary)" },
@@ -23,26 +18,19 @@ const STATUS_VIEW: Record<TaskStatus, { label: string; color: string }> = {
 
 const DRAG_TYPE = "text/x-task-id";
 
-/** Agente responsável pela coluna: dono da maioria dos cards. */
-function columnOwner(tasks: readonly Task[], agents: readonly Agent[]): Agent | undefined {
-  const counts = new Map<string, number>();
-  for (const t of tasks) counts.set(t.ownerId, (counts.get(t.ownerId) ?? 0) + 1);
-  let best: string | undefined;
-  let max = 0;
-  for (const [id, n] of counts) {
-    if (n > max) {
-      best = id;
-      max = n;
-    }
-  }
-  return best ? agents.find((a) => a.id === best) : undefined;
-}
-
 export function FlowPage() {
-  const { tasks, agents, agentById, moveTask } = useWorkspace();
+  const { tasks, agents, agentById, moveTask, addTask } = useWorkspace();
   const toast = useToast();
   const [dragging, setDragging] = useState<Task | null>(null);
   const [over, setOver] = useState<FlowStage | null>(null);
+  /** Etapa para a qual o modal "Nova tarefa" está aberto. */
+  const [newTaskStage, setNewTaskStage] = useState<FlowStage | null>(null);
+
+  const createNewTask = async (input: NewTaskInput) => {
+    const task = await addTask(input);
+    toast(`Tarefa "${task.title}" criada`, "success");
+    setNewTaskStage(null);
+  };
 
   const byStage = useMemo(() => {
     const map = new Map<FlowStage, Task[]>(FLOW_STAGES.map((s) => [s, []]));
@@ -77,7 +65,8 @@ export function FlowPage() {
       <div className="-mx-4 flex flex-1 snap-x gap-3 overflow-x-auto px-4 pb-4 md:mx-0 md:px-0">
         {FLOW_STAGES.map((stage, idx) => {
           const items = byStage.get(stage) ?? [];
-          const owner = columnOwner(items, agents);
+          const ownerId = stageOwner(items, stage);
+          const owner = ownerId ? agentById(ownerId) : undefined;
           const droppable = canDrop(stage);
           const highlight = over === stage && droppable;
           const prev = FLOW_STAGES[idx - 1];
@@ -103,8 +92,17 @@ export function FlowPage() {
                   <h2 className="text-sm font-semibold">{STAGE_LABEL[stage]}</h2>
                   <span className="rounded-full bg-elevated px-2 font-mono text-xs text-secondary">{items.length}</span>
                 </div>
-                <div className="mt-1 min-h-5 text-secondary">
+                <div className="mt-1 flex min-h-5 items-center justify-between gap-2 text-secondary">
                   {owner ? <AgentTag name={owner.name} role={owner.role} /> : <span className="text-sm text-tertiary">sem responsável</span>}
+                  <button
+                    type="button"
+                    disabled={agents.length === 0}
+                    onClick={() => setNewTaskStage(stage)}
+                    aria-label={`Nova tarefa em ${STAGE_LABEL[stage]}`}
+                    className="btn shrink-0 rounded-[5px] border border-border px-2 py-0.5 text-xs text-secondary hover:bg-hover hover:text-primary disabled:opacity-50"
+                  >
+                    + Nova tarefa
+                  </button>
                 </div>
               </header>
               <div className="flex flex-1 flex-col gap-2 p-2">
@@ -159,6 +157,9 @@ export function FlowPage() {
                           </button>
                         </span>
                       </div>
+                      <div className="mt-2 empty:hidden">
+                        <TaskOutput task={task} />
+                      </div>
                     </motion.article>
                   );
                 })}
@@ -167,6 +168,18 @@ export function FlowPage() {
           );
         })}
       </div>
+      <AnimatePresence>
+        {newTaskStage && (
+          <NewTaskModal
+            key="new-task"
+            agents={agents}
+            initialStage={newTaskStage}
+            initialOwnerId={stageOwner(byStage.get(newTaskStage) ?? [], newTaskStage)}
+            onClose={() => setNewTaskStage(null)}
+            onSubmit={createNewTask}
+          />
+        )}
+      </AnimatePresence>
     </div>
   );
 }

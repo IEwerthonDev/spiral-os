@@ -3,6 +3,7 @@ import { makeSettingsUseCases, makeUseCases, ModelRegistry } from "@spiral/domai
 import { createApp } from "./app.ts";
 import { envProviderConfigs, reloadModels } from "./infrastructure/models/registry.ts";
 import { createSqliteRepositories, openDatabase, resolveDbPath } from "./infrastructure/sqlite/index.ts";
+import { createWorker, DEFAULT_TASK_TIMEOUT_MS, DEFAULT_WORKER_INTERVAL_MS, positiveInt } from "./infrastructure/worker.ts";
 import { seedIfEmpty } from "./seed.ts";
 
 // Composition root: o único lugar que escolhe implementações concretas.
@@ -24,14 +25,25 @@ const models = new ModelRegistry();
 await reloadModels(models, settingsUseCases);
 console.log(`Provedores de modelo: ${models.providers().map((p) => p.id).join(", ")}`);
 
-const app = createApp({ ...repos, models, settingsUseCases, useCases: makeUseCases({ ...repos, models, newId: () => crypto.randomUUID() }) });
+const useCases = makeUseCases({ ...repos, models, newId: () => crypto.randomUUID() });
+// Worker de tarefas: SPIRAL_WORKER=0 desliga o loop (o "Processar próxima" manual continua funcionando).
+const worker = createWorker({
+  agents: repos.agents,
+  useCases,
+  enabled: process.env.SPIRAL_WORKER !== "0",
+  intervalMs: positiveInt(process.env.SPIRAL_WORKER_INTERVAL_MS, DEFAULT_WORKER_INTERVAL_MS),
+  taskTimeoutMs: positiveInt(process.env.SPIRAL_WORKER_TASK_TIMEOUT_MS, DEFAULT_TASK_TIMEOUT_MS),
+});
+const app = createApp({ ...repos, models, settingsUseCases, useCases, worker });
 const port = Number(process.env.PORT ?? 4317);
 
 const server = serve({ fetch: app.fetch, port, hostname: "127.0.0.1" }, () => {
   console.log(`Spiral OS server em http://127.0.0.1:${port} (dados em ${dbPath})`);
 });
+worker.start();
 
 const shutdown = () => {
+  worker.stop();
   server.close();
   db.close();
   process.exit(0);

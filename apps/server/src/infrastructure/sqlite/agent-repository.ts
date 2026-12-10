@@ -1,6 +1,6 @@
 import { AGENT_ROLES, AGENT_STATUSES, AgentId, type Agent, type AgentRepository, type Permissions } from "@spiral/domain";
 import type { DatabaseSync } from "node:sqlite";
-import { fromIso, oneOf, text, toIso, type Row } from "./rows.ts";
+import { fromIso, num, oneOf, text, toIso, type Row } from "./rows.ts";
 
 function toAgent(row: Row): Agent {
   return {
@@ -11,6 +11,7 @@ function toAgent(row: Row): Agent {
     instructions: text(row, "instructions"),
     status: oneOf(row, "status", AGENT_STATUSES),
     permissions: JSON.parse(text(row, "permissions")) as Permissions,
+    autoRun: num(row, "auto_run") === 1,
     lastActivityAt: fromIso(text(row, "last_activity_at")),
   };
 }
@@ -30,11 +31,11 @@ export class SqliteAgentRepository implements AgentRepository {
   async save(agent: Agent): Promise<void> {
     this.db
       .prepare(
-        `INSERT INTO agents (id, name, role, model, instructions, status, permissions, last_activity_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        `INSERT INTO agents (id, name, role, model, instructions, status, permissions, auto_run, last_activity_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
          ON CONFLICT(id) DO UPDATE SET name = excluded.name, role = excluded.role, model = excluded.model,
            instructions = excluded.instructions, status = excluded.status, permissions = excluded.permissions,
-           last_activity_at = excluded.last_activity_at`,
+           auto_run = excluded.auto_run, last_activity_at = excluded.last_activity_at`,
       )
       .run(
         agent.id,
@@ -44,6 +45,7 @@ export class SqliteAgentRepository implements AgentRepository {
         agent.instructions,
         agent.status,
         JSON.stringify(agent.permissions),
+        agent.autoRun ? 1 : 0,
         toIso(agent.lastActivityAt),
       );
   }

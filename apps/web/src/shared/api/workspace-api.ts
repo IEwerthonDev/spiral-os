@@ -6,6 +6,8 @@ import type {
   Approval,
   CreateAgentInput,
   FlowStage,
+  NewTaskInput,
+  ProcessResult,
   Task,
   UpdateAgentInput,
 } from "@spiral/domain";
@@ -59,6 +61,16 @@ export const applyTeamTemplate = async (template: string, model?: string): Promi
   });
   return { created: out.created.map(reviveAgent), skipped: out.skipped };
 };
+
+export const createTask = async (input: NewTaskInput): Promise<Task> =>
+  reviveTask(await request<Wire<Task>>("/tasks", { method: "POST", body: input }));
+
+/** Roda a próxima tarefa do agente agora; só devolve o resumo (a tela recarrega o resto). */
+export const processNextTask = (agentId: string): Promise<{ outcome: ProcessResult["outcome"]; handedOffTo?: string; task?: { title: string } }> =>
+  request(`/agents/${encodeURIComponent(agentId)}/process`, { method: "POST" });
+
+export const setAutoRun = async (agentId: string, enabled: boolean): Promise<Agent> =>
+  reviveAgent(await request<Wire<Agent>>(`/agents/${encodeURIComponent(agentId)}/autorun`, { method: "PUT", body: { enabled } }));
 
 export const handoff = async (taskId: string, to: string, context: string): Promise<Task> =>
   reviveTask(await request<Wire<Task>>(`/tasks/${encodeURIComponent(taskId)}/handoff`, { method: "POST", body: { to, context } }));

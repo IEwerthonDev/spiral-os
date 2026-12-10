@@ -26,8 +26,8 @@ export function EditAgentPage() {
       key={agent.id}
       agent={agent}
       onCancel={() => void navigate(`/agentes/${agent.id}`)}
-      onSubmit={async ({ name, role, model, instructions, permissions }) => {
-        const updated = await updateAgent(agent.id, { name, role, model, instructions, permissions });
+      onSubmit={async ({ name, role, model, instructions, permissions, autoRun }) => {
+        const updated = await updateAgent(agent.id, { name, role, model, instructions, permissions, autoRun });
         toast(`Agente ${updated.name} atualizado`, "success");
         void navigate(`/agentes/${updated.id}`);
       }}

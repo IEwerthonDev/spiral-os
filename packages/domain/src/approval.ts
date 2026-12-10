@@ -23,6 +23,8 @@ export interface Approval {
   readonly state: ApprovalState;
   /** Presente quando a aprovação nasceu de um pedido de execução (POST /api/agents/:id/run). */
   readonly run?: ApprovalRun;
+  /** Tarefa da fila que está esperando esta decisão (nasceu de processNextTask). */
+  readonly taskId?: string;
 }
 
 export function decide(approval: Approval, decision: "approved" | "rejected"): Approval {

@@ -43,6 +43,8 @@ export interface Agent {
   readonly instructions: string;
   readonly status: AgentStatus;
   readonly permissions: Permissions;
+  /** Política: quando ligada, o worker do servidor pega e executa sozinho as tarefas "todo" deste agente. */
+  readonly autoRun: boolean;
   readonly lastActivityAt: Date;
 }
 
@@ -53,6 +55,7 @@ export interface CreateAgentInput {
   model: string;
   instructions?: string;
   permissions?: Partial<Permissions>;
+  autoRun?: boolean;
   now?: Date;
 }
 
@@ -69,6 +72,7 @@ export interface UpdateAgentInput {
   model?: string;
   instructions?: string;
   permissions?: Partial<Permissions>;
+  autoRun?: boolean;
 }
 
 /** Aplica uma edição validando com as mesmas regras da criação. */
@@ -84,6 +88,7 @@ export function updateAgent(agent: Agent, patch: UpdateAgentInput): Agent {
     model,
     instructions: patch.instructions === undefined ? agent.instructions : patch.instructions.trim(),
     permissions: { ...agent.permissions, ...patch.permissions },
+    autoRun: patch.autoRun ?? agent.autoRun,
   };
 }
 
@@ -96,6 +101,7 @@ export function changedAgentFields(before: Agent, after: Agent): string[] {
     before.model !== after.model && "modelo",
     before.instructions !== after.instructions && "instruções",
     !samePermissions && "permissões",
+    before.autoRun !== after.autoRun && "trabalho autônomo",
   ].filter((field): field is string => field !== false);
 }
 
@@ -112,6 +118,7 @@ export function createAgent(input: CreateAgentInput): Agent {
     instructions: input.instructions?.trim() ?? "",
     status: "idle",
     permissions: { ...DEFAULT_PERMISSIONS, ...input.permissions },
+    autoRun: input.autoRun ?? false,
     lastActivityAt: input.now ?? new Date(),
   };
 }

@@ -1,4 +1,4 @@
-import type { TaskStatus } from "@spiral/domain";
+import type { NewTaskInput } from "@spiral/domain";
 import { AnimatePresence } from "motion/react";
 import { useState } from "react";
 import { Link, useParams } from "react-router";
@@ -7,17 +7,12 @@ import { useWorkspace } from "../../shared/state/workspace.tsx";
 import { AgentAvatar, ROLE_COLOR, ROLE_LABEL, StatusBadge } from "../../shared/ui/agent.tsx";
 import { Button } from "../../shared/ui/Button.tsx";
 import { useToast } from "../../shared/ui/Toast.tsx";
+import { NewTaskModal } from "../tasks/NewTaskModal.tsx";
+import { AutoWorkPanel } from "./AutoWorkPanel.tsx";
 import { DangerZone } from "./DangerZone.tsx";
 import { HandoffModal } from "./HandoffModal.tsx";
 import { RunPanel } from "./run/RunPanel.tsx";
-
-const TASK_STATUS: Record<TaskStatus, { label: string; color: string }> = {
-  todo: { label: "na fila", color: "var(--color-tertiary)" },
-  in_progress: { label: "em andamento", color: "var(--color-working)" },
-  awaiting_approval: { label: "aguardando aprovação", color: "var(--color-approval)" },
-  done: { label: "concluída", color: "var(--color-secondary)" },
-  error: { label: "erro", color: "var(--color-error)" },
-};
+import { TaskList } from "./TaskList.tsx";
 
 function ago(date: Date): string {
   const m = minutesSince(date);
@@ -31,9 +26,10 @@ const toPercent = (p: number) => Math.max(0, Math.min(100, Math.round(p <= 1 ? p
 
 export function AgentDeskPage() {
   const { id = "" } = useParams<{ id: string }>();
-  const { agents, tasks, activity, workload, agentById, handoff } = useWorkspace();
+  const { agents, tasks, activity, workload, agentById, handoff, addTask } = useWorkspace();
   const toast = useToast();
   const [handoffTaskId, setHandoffTaskId] = useState<string | null>(null);
+  const [newTaskOpen, setNewTaskOpen] = useState(false);
 
   const agent = agentById(id);
   if (!agent) {
@@ -57,6 +53,12 @@ export function AgentDeskPage() {
     .map((s) => s.trim())
     .filter(Boolean);
   const canHandoff = openTasks.length > 0 && destinations.length > 0;
+
+  async function createNewTask(input: NewTaskInput) {
+    const task = await addTask(input);
+    toast(`Tarefa "${task.title}" criada`, "success");
+    setNewTaskOpen(false);
+  }
 
   async function submit(taskId: string, toId: string, context: string) {
     try {
@@ -117,40 +119,17 @@ export function AgentDeskPage() {
             )}
           </section>
 
+          <AutoWorkPanel agent={agent} queued={myTasks.filter((t) => t.status === "todo").length} />
+
           <RunPanel key={agent.id} agent={agent} />
 
-          <section>
-            <h2 className="mb-3 font-mono text-[11px] text-tertiary">TAREFAS ({myTasks.length})</h2>
-            {myTasks.length === 0 ? (
-              <div className="rounded-lg border border-dashed border-border p-8 text-center text-sm text-tertiary">
-                {agent.name} não tem tarefas no momento.
-              </div>
-            ) : (
-              <ul className="flex flex-col gap-2">
-                {myTasks.map((t) => {
-                  const s = TASK_STATUS[t.status];
-                  return (
-                    <li
-                      key={t.id}
-                      className="task-row status-transition flex flex-wrap items-center gap-3 rounded-md border border-border-subtle bg-elevated px-3 py-2.5"
-                      data-error={t.status === "error" ? "" : undefined}
-                    >
-                      <span className="min-w-0 flex-1 truncate text-sm">{t.title}</span>
-                      <span className="font-mono text-[11px]" style={{ color: s.color }}>{s.label}</span>
-                      <Button
-                        variant="ghost"
-                        className="h-7 text-xs"
-                        disabled={t.status === "done" || destinations.length === 0}
-                        onClick={() => setHandoffTaskId(t.id)}
-                      >
-                        Fazer handoff
-                      </Button>
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
-          </section>
+          <TaskList
+            agent={agent}
+            tasks={myTasks}
+            canHandoff={destinations.length > 0}
+            onHandoff={setHandoffTaskId}
+            onNew={() => setNewTaskOpen(true)}
+          />
 
           <DangerZone agent={agent} />
         </div>
@@ -191,6 +170,9 @@ export function AgentDeskPage() {
       </div>
 
       <AnimatePresence>
+        {newTaskOpen && (
+          <NewTaskModal key="new-task" agents={agents} initialOwnerId={agent.id} onClose={() => setNewTaskOpen(false)} onSubmit={createNewTask} />
+        )}
         {handoffTaskId && (
           <HandoffModal
             key="handoff"
